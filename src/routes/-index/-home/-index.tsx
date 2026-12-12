@@ -65,8 +65,6 @@ export function HomeAlerts() {
         />
       </ul>
 
-      <FreeGamesSection />
-
       <div className="space-y-1">
         {loading.isFetching ? (
           <div className="mt-6 space-y-6">
@@ -84,6 +82,7 @@ export function HomeAlerts() {
         ) : (
           <>
             <VBucksSection data={vbucks} />
+            <FreeGamesSection />
             <SurvivorsSection data={survivors} />
             <EndgameTwinePeaksSection data={endgame.twinePeaks} />
             <EndgameVenturesSection data={endgame.ventures} />

@@ -13,6 +13,7 @@
   "not-claimed": "Not claimed",
   "unknown": "Couldn't check",
   "claimed-count": "Claimed on {{claimed}} of {{total}} accounts",
+  "claimed-short": "{{claimed}}/{{total}} claimed",
   "notifications": {
     "claim-opened": "Opened Epic's checkout for {{game}} as {{account}}. Click \"Place Order\" there, then Refresh.",
     "claim-failed": "Couldn't open Epic's checkout for {{game}}."

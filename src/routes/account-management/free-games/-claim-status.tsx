@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 
 import { cn } from '../../../lib/utils'
 
-function statusKey(claimed: boolean | null) {
+export function statusKey(claimed: boolean | null) {
   if (claimed === true) {
     return 'claimed'
   }

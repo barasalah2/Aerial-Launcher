@@ -2,13 +2,13 @@ import { Link } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 
 import { TitleSection } from '../-components/-title'
-import { ClaimStatus } from '../../account-management/free-games/-claim-status'
+import { statusKey } from '../../account-management/free-games/-claim-status'
 
 import { useGetAccounts } from '../../../hooks/accounts'
 import { useFreeGamesStore } from '../../../state/free-games'
 
 import { getShortDateFormat } from '../../../lib/dates'
-import { parseCustomDisplayName } from '../../../lib/utils'
+import { cn, parseCustomDisplayName } from '../../../lib/utils'
 
 export function FreeGamesSection() {
   const { t } = useTranslation(['free-games'])
@@ -21,17 +21,14 @@ export function FreeGamesSection() {
   }
 
   return (
-    <section
-      aria-labelledby="title-free-games"
-      className="mt-6"
-    >
+    <section aria-labelledby="title-free-games">
       <TitleSection
         deps={data}
         id="title-free-games"
       >
         {t('home-title')}
       </TitleSection>
-      <div className="mt-2 space-y-2">
+      <div className="mt-2 space-y-1.5">
         {games.map((game) => {
           const claimed = accountsArray.filter(
             (account) => data.claimed[account.accountId]?.[game.offerId],
@@ -39,40 +36,46 @@ export function FreeGamesSection() {
 
           return (
             <div
-              className="border p-3 rounded space-y-2"
+              className="border px-3 py-2 rounded space-y-1.5"
               key={game.offerId}
             >
-              <div className="flex flex-wrap gap-x-3 gap-y-1 items-baseline justify-between">
+              <div className="flex gap-3 items-baseline text-sm">
                 <Link
                   to="/account-management/free-games"
-                  className="font-medium hover:underline"
+                  className="font-medium hover:underline truncate"
                 >
                   {game.title}
                 </Link>
-                <span className="text-muted-foreground text-sm">
+                <span className="ml-auto shrink-0 text-muted-foreground text-xs">
                   {t('free-until', {
                     date: getShortDateFormat(game.endDate),
                   })}{' '}
-                  · {t('claimed-count', {
+                  · {t('claimed-short', {
                     claimed,
                     total: accountsArray.length,
                   })}
                 </span>
               </div>
-              <ul className="flex flex-wrap gap-x-4 gap-y-1.5">
-                {accountsArray.map((account) => (
-                  <li
-                    className="flex gap-2 items-center text-sm"
-                    key={account.accountId}
-                  >
-                    {parseCustomDisplayName(account)}
-                    <ClaimStatus
-                      claimed={
-                        data.claimed[account.accountId]?.[game.offerId] ?? null
-                      }
-                    />
-                  </li>
-                ))}
+              <ul className="flex flex-wrap gap-1">
+                {accountsArray.map((account) => {
+                  const status =
+                    data.claimed[account.accountId]?.[game.offerId] ?? null
+
+                  return (
+                    <li
+                      className={cn(
+                        'border leading-none px-1.5 py-1 rounded text-xs',
+                        status === true && 'border-green-600 text-green-600',
+                        status === false && 'border-yellow-600 text-yellow-600',
+                        status === null && 'text-muted-foreground',
+                      )}
+                      key={account.accountId}
+                      title={t(statusKey(status))}
+                    >
+                      {parseCustomDisplayName(account)}
+                    </li>
+                  )
+                })}
               </ul>
             </div>
           )

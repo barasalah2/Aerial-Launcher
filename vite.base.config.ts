@@ -1,7 +1,6 @@
 import type { Rolldown, UserConfig } from 'vite'
 
 import path from 'node:path'
-import { TanStackRouterVite } from '@tanstack/router-vite-plugin'
 
 /**
  * Native modules can't be bundled, forge.config.ts copies them into the
@@ -33,7 +32,6 @@ export const nodeBuildConfig: UserConfig = {
       onwarn,
     },
   },
-  plugins: [TanStackRouterVite()],
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
