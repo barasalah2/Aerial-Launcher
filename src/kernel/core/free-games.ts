@@ -27,6 +27,17 @@ import { getExchangeCodeUsingAccessToken } from '../../services/endpoints/oauth'
 const reminderFile = 'free-games.json'
 const reminderInterval = 60 * 60_000
 
+/**
+ * Epic's CDN keeps offer images under the offer's namespace
+ * (cdn1.epicgames.com/offer/<namespace>/...). For a revealed mystery game
+ * that's the only place the list shows the real game
+ */
+function imageNamespace(keyImages?: Array<{ url: string }>) {
+  return keyImages
+    ?.map((image) => image.url.match(/\/offer\/([0-9a-f]{32})\//)?.[1])
+    .find(Boolean)
+}
+
 function findFreeOffer(groups?: Array<PromotionalOfferGroup>) {
   return groups
     ?.flatMap((group) => group.promotionalOffers)
@@ -54,6 +65,7 @@ export class FreeGames {
         const image =
           element.keyImages?.find((item) => item.type === 'OfferImageWide') ??
           element.keyImages?.[0]
+        const realNamespace = imageNamespace(element.keyImages)
 
         return [
           {
@@ -65,6 +77,10 @@ export class FreeGames {
                 ? element.productSlug
                 : null,
             itemIds: (element.items ?? []).map((item) => item.id),
+            gameNamespace:
+              realNamespace && realNamespace !== element.namespace
+                ? realNamespace
+                : null,
             startDate: offer.startDate,
             endDate: offer.endDate,
             upcoming: !current,
@@ -84,12 +100,16 @@ export class FreeGames {
 
     await Promise.all(
       accounts.map(async (account) => {
-        const owned = await FreeGames.ownedItemIds(account).catch(() => null)
+        const owned = await FreeGames.ownedLibrary(account).catch(() => null)
 
         claimed[account.accountId] = Object.fromEntries(
           claimable.map((game) => [
             game.offerId,
-            owned ? game.itemIds.every((itemId) => owned.has(itemId)) : null,
+            owned
+              ? game.gameNamespace
+                ? owned.namespaces.has(game.gameNamespace)
+                : game.itemIds.every((itemId) => owned.itemIds.has(itemId))
+              : null,
           ]),
         )
       }),
@@ -199,7 +219,7 @@ export class FreeGames {
     })
   }
 
-  private static async ownedItemIds(account: AccountData) {
+  private static async ownedLibrary(account: AccountData) {
     const accessToken = await Authentication.verifyAccessToken(account)
 
     if (!accessToken) {
@@ -212,7 +232,8 @@ export class FreeGames {
       return null
     }
 
-    const owned = new Set<string>()
+    const itemIds = new Set<string>()
+    const namespaces = new Set<string>()
     let cursor: string | undefined
 
     do {
@@ -221,10 +242,13 @@ export class FreeGames {
         cursor,
       })
 
-      data.records.forEach((record) => owned.add(record.catalogItemId))
+      data.records.forEach((record) => {
+        itemIds.add(record.catalogItemId)
+        namespaces.add(record.namespace)
+      })
       cursor = data.responseMetadata?.nextCursor
     } while (cursor)
 
-    return owned
+    return { itemIds, namespaces }
   }
 }

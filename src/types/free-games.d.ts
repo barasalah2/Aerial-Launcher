@@ -6,6 +6,12 @@ export type FreeGame = {
   pageSlug: string | null
   /** Catalog items the offer grants; claimed means the library has all */
   itemIds: Array<string>
+  /**
+   * Set for holiday mystery games instead: their offer stays a placeholder
+   * after the reveal, so claimed means the library has anything from the
+   * real game's namespace
+   */
+  gameNamespace: string | null
   startDate: string
   endDate: string
   upcoming: boolean
@@ -52,6 +58,6 @@ export type FreeGamesPromotionsResponse = {
 }
 
 export type LibraryItemsResponse = {
-  records: Array<{ catalogItemId: string }>
+  records: Array<{ catalogItemId: string; namespace: string }>
   responseMetadata?: { nextCursor?: string }
 }
