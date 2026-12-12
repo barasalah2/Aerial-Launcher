@@ -1,8 +1,9 @@
 export type FreeGame = {
   offerId: string
-  namespace: string
   title: string
   imageUrl: string | null
+  /** Store page slug (store.epicgames.com/p/<slug>), null until revealed */
+  pageSlug: string | null
   /** Catalog items the offer grants; claimed means the library has all */
   itemIds: Array<string>
   startDate: string
@@ -37,6 +38,8 @@ export type FreeGamesPromotionsResponse = {
           namespace: string
           title: string
           keyImages?: Array<{ type: string; url: string }>
+          /** A string, or an empty array for unrevealed mystery games */
+          productSlug?: string | []
           items?: Array<{ id: string }>
           promotions?: {
             promotionalOffers?: Array<PromotionalOfferGroup>

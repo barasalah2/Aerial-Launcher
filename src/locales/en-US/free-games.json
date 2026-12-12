@@ -1,7 +1,7 @@
 {
   "title": "Free Games",
   "home-title": "Free on Epic",
-  "description": "Epic's weekly free games. Claim opens Epic's checkout in your browser, signed in as that account: click \"Place Order\" there, then Refresh here.",
+  "description": "Epic's weekly free games. Claim opens the game's store page in your browser, signed in as that account: click \"Get\", then \"Place Order\", then Refresh here.",
   "refresh": "Refresh",
   "loading": "Checking accounts...",
   "failed": "Couldn't load Epic's free games list.",
@@ -15,7 +15,7 @@
   "claimed-count": "Claimed on {{claimed}} of {{total}} accounts",
   "claimed-short": "{{claimed}}/{{total}} claimed",
   "notifications": {
-    "claim-opened": "Opened Epic's checkout for {{game}} as {{account}}. Click \"Place Order\" there, then Refresh.",
-    "claim-failed": "Couldn't open Epic's checkout for {{game}}."
+    "claim-opened": "Opened {{game}} on the Epic store as {{account}}. Click \"Get\", then \"Place Order\", then Refresh.",
+    "claim-failed": "Couldn't open {{game}} on the Epic store."
   }
 }

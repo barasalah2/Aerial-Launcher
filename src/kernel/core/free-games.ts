@@ -58,9 +58,12 @@ export class FreeGames {
         return [
           {
             offerId: element.id,
-            namespace: element.namespace,
             title: element.title,
             imageUrl: image?.url ?? null,
+            pageSlug:
+              typeof element.productSlug === 'string' && element.productSlug
+                ? element.productSlug
+                : null,
             itemIds: (element.items ?? []).map((item) => item.id),
             startDate: offer.startDate,
             endDate: offer.endDate,
@@ -96,9 +99,10 @@ export class FreeGames {
   }
 
   /**
-   * Opens Epic's checkout for the game in the browser, signed in as the
-   * account with a one-time code. The user places the order there: the
-   * checkout isn't a public API and is protected against bots
+   * Opens the game's store page in the browser, signed in as the account
+   * with a one-time code. The user clicks Get and places the order there:
+   * the checkout isn't a public API and is protected against bots. (Opening
+   * the checkout link directly made Epic's checkout fail to add the game)
    */
   static async claim(account: AccountData, offerId: string) {
     try {
@@ -106,7 +110,7 @@ export class FreeGames {
         (item) => item.offerId === offerId && !item.upcoming,
       )
 
-      if (!game) {
+      if (!game?.pageSlug) {
         return false
       }
 
@@ -122,10 +126,10 @@ export class FreeGames {
         return false
       }
 
-      const checkoutURL = `https://store.epicgames.com/purchase?offers=1-${game.namespace}-${game.offerId}`
+      const storePageURL = `https://store.epicgames.com/p/${game.pageSlug}`
 
       await shell.openExternal(
-        `${epicGamesAccountSettingsURL(exchange.data.code)}&redirectUrl=${encodeURIComponent(checkoutURL)}`,
+        `${epicGamesAccountSettingsURL(exchange.data.code)}&redirectUrl=${encodeURIComponent(storePageURL)}`,
       )
 
       return true
