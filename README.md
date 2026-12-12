@@ -13,7 +13,7 @@
 
 This is [barasalah2/Aerial-Launcher](https://github.com/barasalah2/Aerial-Launcher), a fork of [Ciensprog/Aerial-Launcher](https://github.com/Ciensprog/Aerial-Launcher) 1.12.3. It fixes what broke with the Epic Games Launcher v2 update (October 2026) and adds features from [Mikro900ytpl's fork](https://github.com/Mikro900ytpl/Aerial-Launcher), which were reviewed and hardened before merging.
 
-**Download:** `Aerial.Launcher-1.14.0.Setup.exe` from this fork's [releases](https://github.com/barasalah2/Aerial-Launcher/releases). It uses the same data folder as the original (`%APPDATA%\aerial-launcher-data`), so your accounts and settings carry over.
+**Download:** `Aerial.Launcher-1.15.0.Setup.exe` from this fork's [releases](https://github.com/barasalah2/Aerial-Launcher/releases). It uses the same data folder as the original (`%APPDATA%\aerial-launcher-data`), so your accounts and settings carry over.
 
 > [!IMPORTANT]
 > Keep **Epic Games Launcher running** when you launch Fortnite from Aerial. With EGL v2 the game needs it, and Aerial tells you if it isn't running.
@@ -34,6 +34,7 @@ This is [barasalah2/Aerial-Launcher](https://github.com/barasalah2/Aerial-Launch
 - **Item Shop:** browse the Battle Royale shop, set a creator code, buy and gift items. The confirmation shows the total across all selected accounts, and every offer is checked against Epic's own catalog and price before anything is sent.
 - **Party friend requests:** look up players (Epic, PSN, Xbox, Nintendo, Steam) and send or accept friend requests per account.
 - **Games Launcher:** launch your other installed Epic games with a selected account, with each game's icon. Fortnite and Unreal Engine are excluded.
+- **Free Games:** see Epic's weekly free games and which of your accounts have claimed them, also on the Alerts page. Claim opens the game's store page signed in as that account (you click Get and Place Order), and a notification lists the accounts that haven't claimed a new free game.
 - **STW Shop:** buy items from the Save the World event and weekly shops.
 - **DQ Weapons:** find your schematics with 6 perks and chain lightning.
 - **Account Info, Storm Shields and Ban Status.** Homebase Name and Unlock are tabs on the Storm Shields page.
@@ -50,6 +51,7 @@ Left out on purpose: Mission swap, the custom proxy launch option, the copy-laun
 ### Privacy
 
 - Aerial talks to Epic's own servers (`*.epicgames.com`).
+- It also reads Epic's public free games list and each account's Epic library (both on Epic's servers).
 - It also contacts [fortnite-api.com](https://fortnite-api.com) for the public Item Shop list and item icons, a public shop snapshot on GitHub when fortnite-api.com is down, `api.miadsc.xyz` for STW item images, and this fork on GitHub for update checks. No account data, tokens or names are sent to any of them.
 - Everything Aerial saves stays in `%APPDATA%\aerial-launcher-data`, except files you export or download yourself (Account Export, Cloud Storage, World Info), which go where you choose.
 
