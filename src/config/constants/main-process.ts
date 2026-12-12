@@ -108,6 +108,9 @@ export enum ElectronAPIEventKeys {
   LauncherStart = 'launcher:start',
   LauncherNotification = 'launcher:notification',
 
+  FreeGamesLoad = 'free-games:load',
+  FreeGamesClaim = 'free-games:claim',
+  FreeGamesUpdated = 'free-games:updated',
   GamesLauncherScan = 'games-launcher:scan',
   GamesLauncherStart = 'games-launcher:start',
   GamesLauncherNotification = 'games-launcher:notification',

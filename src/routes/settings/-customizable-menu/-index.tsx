@@ -384,6 +384,19 @@ function AccountManagementSection() {
         <div className="item">
           <Label
             className="title"
+            htmlFor="free-games"
+          >
+            {t('account-management.options.free-games')}
+          </Label>
+          <Switch
+            id="free-games"
+            checked={getMenuOptionVisibility('freeGames')}
+            onCheckedChange={updateMenuOption('freeGames')}
+          />
+        </div>
+        <div className="item">
+          <Label
+            className="title"
             htmlFor="cloud-storage"
           >
             {t('account-management.options.cloud-storage')}

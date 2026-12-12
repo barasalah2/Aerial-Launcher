@@ -73,6 +73,7 @@ import { CollectionBookManager } from './core/collection-book'
 import { DevicesAuthManager } from './core/devices-auth'
 import { EULATracking } from './core/eula-tracking'
 import { FortniteLauncher } from './core/launcher'
+import { FreeGames } from './core/free-games'
 import { GamesLauncher } from './core/games-launcher'
 import { ItemShop } from './core/item-shop'
 import {
@@ -243,6 +244,7 @@ void (() => {
     })
 
     MainWindow.setInstance(await createWindow())
+    FreeGames.startReminder()
 
     /**
      * Paths
@@ -444,6 +446,20 @@ void (() => {
       ElectronAPIEventKeys.LauncherStart,
       async (_, account: AccountData) => {
         await FortniteLauncher.start(account)
+      },
+    )
+
+    ipcMain.handle(
+      ElectronAPIEventKeys.FreeGamesLoad,
+      async (_, accounts: Array<AccountData>) => {
+        return FreeGames.load(accounts)
+      },
+    )
+
+    ipcMain.handle(
+      ElectronAPIEventKeys.FreeGamesClaim,
+      async (_, account: AccountData, offerId: string) => {
+        return FreeGames.claim(account, offerId)
       },
     )
 

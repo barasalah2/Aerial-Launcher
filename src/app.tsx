@@ -27,6 +27,7 @@ import { LoadAccountExport } from './bootstrap/components/load-account-export'
 import { LoadCloudStorage } from './bootstrap/components/load-cloud-storage'
 import { LoadAccountInfo } from './bootstrap/components/load-account-info'
 import { LoadStormShields } from './bootstrap/components/load-storm-shields'
+import { LoadFreeGames } from './bootstrap/components/load-free-games'
 import { LoadFriends } from './bootstrap/components/load-friends'
 import { LoadItemShop } from './bootstrap/components/load-item-shop'
 import { LoadStwShop } from './bootstrap/components/load-stw-shop'
@@ -61,6 +62,7 @@ root.render(
       <LoadGroups />
       <LoadAccounts />
       <LoadFriends />
+      <LoadFreeGames />
       <LoadItemShop />
       <LoadStwShop />
       <LoadHomeWorldInfo />

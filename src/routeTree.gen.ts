@@ -17,6 +17,7 @@ import { Route as AccountManagementBanStatusRouteRouteImport } from './routes/ac
 import { Route as AccountManagementDevicesAuthRouteRouteImport } from './routes/account-management/devices-auth/route'
 import { Route as AccountManagementEpicGamesSettingsRouteRouteImport } from './routes/account-management/epic-games-settings/route'
 import { Route as AccountManagementEulaRouteRouteImport } from './routes/account-management/eula/route'
+import { Route as AccountManagementFreeGamesRouteRouteImport } from './routes/account-management/free-games/route'
 import { Route as AccountManagementRedeemCodesRouteRouteImport } from './routes/account-management/redeem-codes/route'
 import { Route as AccountManagementVbucksInformationRouteRouteImport } from './routes/account-management/vbucks-information/route'
 import { Route as AccountsRemoveRouteRouteImport } from './routes/accounts/remove/route'
@@ -86,6 +87,12 @@ const AccountManagementEulaRouteRoute =
   AccountManagementEulaRouteRouteImport.update({
     id: '/account-management/eula',
     path: '/account-management/eula',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const AccountManagementFreeGamesRouteRoute =
+  AccountManagementFreeGamesRouteRouteImport.update({
+    id: '/account-management/free-games',
+    path: '/account-management/free-games',
     getParentRoute: () => rootRouteImport,
   } as any)
 const AccountManagementRedeemCodesRouteRoute =
@@ -243,6 +250,7 @@ export interface FileRoutesByFullPath {
   '/account-management/devices-auth': typeof AccountManagementDevicesAuthRouteRoute
   '/account-management/epic-games-settings': typeof AccountManagementEpicGamesSettingsRouteRoute
   '/account-management/eula': typeof AccountManagementEulaRouteRoute
+  '/account-management/free-games': typeof AccountManagementFreeGamesRouteRoute
   '/account-management/redeem-codes': typeof AccountManagementRedeemCodesRouteRoute
   '/account-management/vbucks-information': typeof AccountManagementVbucksInformationRouteRoute
   '/accounts/remove': typeof AccountsRemoveRouteRoute
@@ -278,6 +286,7 @@ export interface FileRoutesByTo {
   '/account-management/devices-auth': typeof AccountManagementDevicesAuthRouteRoute
   '/account-management/epic-games-settings': typeof AccountManagementEpicGamesSettingsRouteRoute
   '/account-management/eula': typeof AccountManagementEulaRouteRoute
+  '/account-management/free-games': typeof AccountManagementFreeGamesRouteRoute
   '/account-management/redeem-codes': typeof AccountManagementRedeemCodesRouteRoute
   '/account-management/vbucks-information': typeof AccountManagementVbucksInformationRouteRoute
   '/accounts/remove': typeof AccountsRemoveRouteRoute
@@ -314,6 +323,7 @@ export interface FileRoutesById {
   '/account-management/devices-auth': typeof AccountManagementDevicesAuthRouteRoute
   '/account-management/epic-games-settings': typeof AccountManagementEpicGamesSettingsRouteRoute
   '/account-management/eula': typeof AccountManagementEulaRouteRoute
+  '/account-management/free-games': typeof AccountManagementFreeGamesRouteRoute
   '/account-management/redeem-codes': typeof AccountManagementRedeemCodesRouteRoute
   '/account-management/vbucks-information': typeof AccountManagementVbucksInformationRouteRoute
   '/accounts/remove': typeof AccountsRemoveRouteRoute
@@ -351,6 +361,7 @@ export interface FileRouteTypes {
     | '/account-management/devices-auth'
     | '/account-management/epic-games-settings'
     | '/account-management/eula'
+    | '/account-management/free-games'
     | '/account-management/redeem-codes'
     | '/account-management/vbucks-information'
     | '/accounts/remove'
@@ -386,6 +397,7 @@ export interface FileRouteTypes {
     | '/account-management/devices-auth'
     | '/account-management/epic-games-settings'
     | '/account-management/eula'
+    | '/account-management/free-games'
     | '/account-management/redeem-codes'
     | '/account-management/vbucks-information'
     | '/accounts/remove'
@@ -421,6 +433,7 @@ export interface FileRouteTypes {
     | '/account-management/devices-auth'
     | '/account-management/epic-games-settings'
     | '/account-management/eula'
+    | '/account-management/free-games'
     | '/account-management/redeem-codes'
     | '/account-management/vbucks-information'
     | '/accounts/remove'
@@ -457,6 +470,7 @@ export interface RootRouteChildren {
   AccountManagementDevicesAuthRouteRoute: typeof AccountManagementDevicesAuthRouteRoute
   AccountManagementEpicGamesSettingsRouteRoute: typeof AccountManagementEpicGamesSettingsRouteRoute
   AccountManagementEulaRouteRoute: typeof AccountManagementEulaRouteRoute
+  AccountManagementFreeGamesRouteRoute: typeof AccountManagementFreeGamesRouteRoute
   AccountManagementRedeemCodesRouteRoute: typeof AccountManagementRedeemCodesRouteRoute
   AccountManagementVbucksInformationRouteRoute: typeof AccountManagementVbucksInformationRouteRoute
   AccountsRemoveRouteRoute: typeof AccountsRemoveRouteRoute
@@ -540,6 +554,13 @@ declare module '@tanstack/react-router' {
       path: '/account-management/eula'
       fullPath: '/account-management/eula'
       preLoaderRoute: typeof AccountManagementEulaRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/account-management/free-games': {
+      id: '/account-management/free-games'
+      path: '/account-management/free-games'
+      fullPath: '/account-management/free-games'
+      preLoaderRoute: typeof AccountManagementFreeGamesRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/account-management/redeem-codes': {
@@ -732,6 +753,7 @@ const rootRouteChildren: RootRouteChildren = {
   AccountManagementEpicGamesSettingsRouteRoute:
     AccountManagementEpicGamesSettingsRouteRoute,
   AccountManagementEulaRouteRoute: AccountManagementEulaRouteRoute,
+  AccountManagementFreeGamesRouteRoute: AccountManagementFreeGamesRouteRoute,
   AccountManagementRedeemCodesRouteRoute:
     AccountManagementRedeemCodesRouteRoute,
   AccountManagementVbucksInformationRouteRoute:

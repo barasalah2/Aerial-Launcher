@@ -1,5 +1,6 @@
 import { LoadingMissions } from '../-components/-loading'
 import { EndgameTwinePeaksSection } from './endgame-twine-peaks'
+import { FreeGamesSection } from './free-games'
 import { EndgameVenturesSection } from './endgame-ventures'
 import { SurvivorsSection } from './survivors'
 import { UncommonPerkUpSection } from './uncommon-perk-up'
@@ -63,6 +64,8 @@ export function HomeAlerts() {
           title="Uncommon PERK-UP!"
         />
       </ul>
+
+      <FreeGamesSection />
 
       <div className="space-y-1">
         {loading.isFetching ? (

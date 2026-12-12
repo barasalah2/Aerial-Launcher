@@ -19,6 +19,7 @@ import {
   Download,
   FileText,
   Gamepad2,
+  Gift,
   Globe,
   Key,
   KeyRound,
@@ -536,6 +537,24 @@ export function SidebarMenu({
                         {t(
                           'account-management.options.vbucks-information',
                         )}
+                      </span>
+                    </Link>
+                  </li>
+                )}
+                {getMenuOptionVisibility('freeGames') && (
+                  <li className="item">
+                    <Link
+                      to="/account-management/free-games"
+                      className={currentClassNameHover}
+                      activeProps={{
+                        className: cn(activeClassName),
+                      }}
+                      onClick={goToPage}
+                      onAuxClick={whatIsThis()}
+                    >
+                      <span className="flex gap-2 items-center">
+                        <Gift className="size-3.5 shrink-0 opacity-80" />
+                        {t('account-management.options.free-games')}
                       </span>
                     </Link>
                   </li>

@@ -5,7 +5,7 @@ import {
   getExchangeCodeUsingAccessToken,
 } from '../../services/endpoints/oauth'
 
-export async function getLauncherExchangeCode(
+export async function getLauncherAccessToken(
   accountAccessToken: string,
 ): Promise<string | null> {
   const accountExchange = await getExchangeCodeUsingAccessToken(accountAccessToken)
@@ -19,11 +19,18 @@ export async function getLauncherExchangeCode(
       },
     },
   )
-  if (!launcherAccessToken.data.access_token) return null
 
-  const launcherExchange = await getExchangeCodeUsingAccessToken(
-    launcherAccessToken.data.access_token,
-  )
+  return launcherAccessToken.data.access_token ?? null
+}
+
+export async function getLauncherExchangeCode(
+  accountAccessToken: string,
+): Promise<string | null> {
+  const launcherAccessToken = await getLauncherAccessToken(accountAccessToken)
+  if (!launcherAccessToken) return null
+
+  const launcherExchange =
+    await getExchangeCodeUsingAccessToken(launcherAccessToken)
 
   return launcherExchange.data.code ?? null
 }

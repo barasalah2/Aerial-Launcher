@@ -57,6 +57,7 @@ export const customizableMenuSettingsRelations: Record<
   ],
   accountManagement: [
     'vbucksInformation',
+    'freeGames',
     'cloudStorage',
     'accountExport',
     'banStatus',

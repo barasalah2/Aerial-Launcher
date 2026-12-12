@@ -43,11 +43,13 @@ import enUS_myAccounts_ExchangeCode from './en-US/accounts/exchange-code.json'
 import enUS_myAccounts_DeviceAuth from './en-US/accounts/device-auth.json'
 import enUS_myAccounts_RemoveAccount from './en-US/accounts/remove-account.json'
 import enUS_gamesLauncher from './en-US/games-launcher.json'
+import enUS_freeGames from './en-US/free-games.json'
 
 const enUS = {
   sidebar: enUS_sidebar,
   general: enUS_general,
   'games-launcher': enUS_gamesLauncher,
+  'free-games': enUS_freeGames,
   history: enUS_history,
   settings: enUS_settings,
   alerts: enUS_alerts,

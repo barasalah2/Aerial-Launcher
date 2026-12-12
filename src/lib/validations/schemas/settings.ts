@@ -75,6 +75,7 @@ export const customizableMenuSettingsSchema = z
 
     accountManagement: z.boolean().default(true),
     vbucksInformation: z.boolean().default(true),
+    freeGames: z.boolean().default(true),
     cloudStorage: z.boolean().default(true),
     accountExport: z.boolean().default(true),
     banStatus: z.boolean().default(true),
