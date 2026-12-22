@@ -36,6 +36,7 @@ import { Input } from '../../../components/ui/input'
 import { Label } from '../../../components/ui/label'
 
 import { OfferFilters } from './-filters'
+import { GiftCheckList } from './-gift-check'
 import { useItemShopPage } from './-hooks'
 import { OfferGrid } from './-offer-grid'
 import { GiftReceiverInfo } from './-receiver-info'
@@ -81,6 +82,8 @@ function Content() {
     buyOffer,
     catalog,
     creatorCode,
+    giftAccounts,
+    giftChecks,
     giftLookup,
     giftOffer,
     giftSearch,
@@ -375,10 +378,16 @@ function Content() {
               )}
             </form>
           )}
-          {giftOffer?.giftable && (
+          {giftOffer?.giftable && giftLookup?.success && (
+            <GiftCheckList
+              accounts={selectedAccountData}
+              checks={giftChecks}
+            />
+          )}
+          {giftOffer?.giftable && giftAccounts.length > 0 && (
             <ConfirmCost
               accountsKey="item-shop.confirm-gift-accounts"
-              accounts={selectedAccountData}
+              accounts={giftAccounts}
               price={giftOffer.price}
             />
           )}
@@ -388,8 +397,8 @@ function Content() {
               disabled={
                 isActing ||
                 !giftOffer?.giftable ||
-                !giftLookup?.success ||
-                selectedAccountData.length <= 0
+                !giftChecks ||
+                giftAccounts.length <= 0
               }
             >
               {isActing ? (

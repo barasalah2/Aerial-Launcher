@@ -4,6 +4,8 @@ import type {
   ItemShopActionResult,
   ItemShopCatalogResponse,
   ItemShopCreatorCodeRequest,
+  ItemShopGiftCheck,
+  ItemShopGiftCheckRequest,
   ItemShopGiftHistoryEntry,
   ItemShopGiftRequest,
   ItemShopGiftResultPayload,
@@ -38,6 +40,12 @@ export function itemShopApplyCreatorCode(data: ItemShopCreatorCodeRequest) {
 
 export function itemShopPurchase(data: ItemShopPurchaseRequest) {
   ipcRenderer.send(ElectronAPIEventKeys.ItemShopPurchase, data)
+}
+
+export function itemShopCheckGift(
+  data: ItemShopGiftCheckRequest
+): Promise<Array<ItemShopGiftCheck>> {
+  return ipcRenderer.invoke(ElectronAPIEventKeys.ItemShopCheckGift, data)
 }
 
 export function itemShopGift(data: ItemShopGiftRequest) {

@@ -48,6 +48,15 @@
   "receiver": "Odbiorca",
   "receiver-search": "Szukaj gracza",
   "message": "Wiadomość",
+  "gift-check": {
+    "checking": "Sprawdzanie, czy gracz może to otrzymać...",
+    "allowed": "Można wysłać ten podarunek",
+    "owned": "Gracz już to posiada",
+    "partly-owned": "Gracz posiada już część tego zestawu",
+    "gifts-disabled": "Gracz ma wyłączone podarunki",
+    "not-friend": "Zbyt krótka znajomość z tym graczem, żeby wysłać podarunek",
+    "unknown": "Epic nie potwierdził tego podarunku ({{error}})"
+  },
   "not-giftable": "Tego przedmiotu nie da się wysłać w prezencie",
   "purchase-success": "Kupiono na {{count}} kont(ach)",
   "purchase-error": "Zakup nie powiódł się na części kont",

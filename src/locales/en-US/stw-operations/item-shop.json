@@ -51,6 +51,15 @@
   "receiver": "Receiver",
   "receiver-search": "Search player",
   "message": "Gift message",
+  "gift-check": {
+    "checking": "Checking if this player can receive it...",
+    "allowed": "Can send this gift",
+    "owned": "The player already owns this",
+    "partly-owned": "The player already owns part of this bundle",
+    "gifts-disabled": "The player has gifts turned off",
+    "not-friend": "Not friends with this player for long enough to gift",
+    "unknown": "Epic didn't confirm this gift ({{error}})"
+  },
   "not-giftable": "This item cannot be gifted",
   "purchase-success": "Purchased on {{count}} account(s)",
   "purchase-error": "Purchase failed on some accounts ({{error}})",

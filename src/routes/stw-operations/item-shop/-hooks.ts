@@ -1,6 +1,6 @@
 import type { ChangeEventHandler, FormEventHandler } from 'react'
 import type { SelectOption } from '../../../components/ui/third-party/extended/input-tags'
-import type { ItemShopOffer } from '../../../types/item-shop'
+import type { ItemShopGiftCheck, ItemShopOffer } from '../../../types/item-shop'
 import type { PartyPlayerLookupResponse } from '../../../types/party'
 import type { ItemShopSort } from './-sort'
 
@@ -74,8 +74,18 @@ export function useItemShopPage() {
   const [giftLookup, setGiftLookup] =
     useState<PartyPlayerLookupResponse | null>(null)
   const [isSearchingGift, setIsSearchingGift] = useState(false)
+  const [giftChecks, setGiftChecks] =
+    useState<Array<ItemShopGiftCheck> | null>(null)
 
   const selectedAccountData = getAccounts()
+  const selectedAccountIds = selectedAccountData
+    .map(({ accountId }) => accountId)
+    .join()
+  const giftAccounts = selectedAccountData.filter(({ accountId }) => {
+    const check = giftChecks?.find((item) => item.accountId === accountId)
+
+    return !check || ['allowed', 'unknown'].includes(check.status)
+  })
   const isBusy = isActing
   const isDisabledForm = isSelectedEmpty || !areThereAccounts
 
@@ -271,6 +281,31 @@ export function useItemShopPage() {
     }
   }, [selectedAccountData, setAccountInfo, setActing, setCatalog, setLoadingAccounts, t])
 
+  useEffect(() => {
+    if (!giftOffer?.giftable || !giftLookup?.success) {
+      return
+    }
+
+    let isCurrent = true
+
+    window.electronAPI
+      .itemShopCheckGift({
+        accounts: getAccounts(),
+        offerId: giftOffer.offerId,
+        receiverAccountId: giftLookup.data.lookup.id,
+      })
+      .then((checks) => {
+        if (isCurrent) {
+          setGiftChecks(checks)
+        }
+      })
+
+    return () => {
+      isCurrent = false
+      setGiftChecks(null)
+    }
+  }, [giftOffer, giftLookup, selectedAccountIds])
+
   const updateAccounts = (value: Array<SelectOption>) => {
     storeUpdateAccounts(value.map((item) => item.value))
   }
@@ -357,7 +392,7 @@ export function useItemShopPage() {
 
     setActing(true)
     window.electronAPI.itemShopGift({
-      accounts: getAccounts(),
+      accounts: giftAccounts,
       offerId: giftOffer.offerId,
       offerTitle: giftOffer.title,
       imageUrl: giftOffer.imageUrl,
@@ -375,6 +410,8 @@ export function useItemShopPage() {
     buyOffer,
     catalog,
     creatorCode,
+    giftAccounts,
+    giftChecks,
     giftLookup,
     giftOffer,
     giftSearch,

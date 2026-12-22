@@ -25,6 +25,7 @@ import type {
 } from '../types/collection-book'
 import type {
   ItemShopCreatorCodeRequest,
+  ItemShopGiftCheckRequest,
   ItemShopGiftRequest,
   ItemShopPurchaseRequest,
 } from '../types/item-shop'
@@ -1196,6 +1197,13 @@ void (() => {
       ElectronAPIEventKeys.ItemShopPurchase,
       async (_, data: ItemShopPurchaseRequest) => {
         await ItemShop.purchase(data)
+      },
+    )
+
+    ipcMain.handle(
+      ElectronAPIEventKeys.ItemShopCheckGift,
+      async (_, data: ItemShopGiftCheckRequest) => {
+        return ItemShop.checkGift(data)
       },
     )
 

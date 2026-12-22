@@ -4,6 +4,8 @@ import type {
   ItemShopActionResult,
   ItemShopCatalogResponse,
   ItemShopCreatorCodeRequest,
+  ItemShopGiftCheck,
+  ItemShopGiftCheckRequest,
   ItemShopGiftHistoryEntry,
   ItemShopGiftRequest,
   ItemShopGiftResultPayload,
@@ -35,7 +37,10 @@ import {
   setAffiliateName,
 } from '../../services/endpoints/mcp'
 import { storeRequestAccess } from '../../services/endpoints/store'
-import { getCatalog } from '../../services/endpoints/storefront'
+import {
+  checkGiftEligibility,
+  getCatalog,
+} from '../../services/endpoints/storefront'
 
 import { getDate, getDateWithDefaultFormat } from '../../lib/dates'
 import { parseCustomDisplayName } from '../../lib/utils'
@@ -66,6 +71,14 @@ const GRANT_TYPE_LABELS: Record<string, string> = {
   sparksdrum: 'Drums',
   sparkskeyboard: 'Keytar',
   sparksmicrophone: 'Microphone',
+}
+
+/** Last part of Epic's error code */
+const GIFT_REFUSALS: Record<string, ItemShopGiftCheck['status']> = {
+  purchase_not_allowed: 'owned',
+  receiver_owns_item_from_bundle: 'partly-owned',
+  receiver_will_not_accept_gifts: 'gifts-disabled',
+  gift_recipient_is_not_eligible_friend: 'not-friend',
 }
 
 type RawPrice = {
@@ -156,15 +169,18 @@ function isNewShopAvailable(expiration: string | null) {
   return Number.isFinite(expires) && Date.now() > expires
 }
 
-function epicError(error: unknown) {
-  const response = (
-    error as { response?: { data?: Record<string, string> } }
-  )?.response?.data
+function epicErrorData(error: unknown) {
+  return (error as { response?: { data?: Record<string, string> } })?.response
+    ?.data
+}
 
+function epicErrorCode(error: unknown) {
+  return epicErrorData(error)?.errorCode?.split('.')?.at(-1)
+}
+
+function epicError(error: unknown) {
   return (
-    response?.errorMessage ??
-    response?.errorCode?.split('.')?.at(-1) ??
-    'unknown'
+    epicErrorData(error)?.errorMessage ?? epicErrorCode(error) ?? 'unknown'
   )
 }
 
@@ -1144,6 +1160,44 @@ export class ItemShop {
         results,
         gifts,
       }
+    )
+  }
+
+  static async checkGift({
+    accounts,
+    offerId,
+    receiverAccountId,
+  }: ItemShopGiftCheckRequest) {
+    return Promise.all(
+      accounts.map(async (account): Promise<ItemShopGiftCheck> => {
+        const { accountId } = account
+
+        try {
+          const accessToken = await Authentication.verifyAccessToken(account)
+
+          if (!accessToken) {
+            return {
+              accountId,
+              status: 'unknown',
+              errorMessage: 'invalid_access_token',
+            }
+          }
+
+          await checkGiftEligibility({
+            accessToken,
+            offerId,
+            receiverAccountId,
+          })
+
+          return { accountId, status: 'allowed' }
+        } catch (error) {
+          return {
+            accountId,
+            status: GIFT_REFUSALS[epicErrorCode(error) ?? ''] ?? 'unknown',
+            errorMessage: epicError(error),
+          }
+        }
+      })
     )
   }
 

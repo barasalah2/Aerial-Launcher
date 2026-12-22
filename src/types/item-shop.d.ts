@@ -78,6 +78,24 @@ export type ItemShopGiftRequest = {
   personalMessage?: string
 }
 
+export type ItemShopGiftCheckRequest = {
+  accounts: Array<AccountData>
+  offerId: string
+  receiverAccountId: string
+}
+
+export type ItemShopGiftCheck = {
+  accountId: string
+  status:
+    | 'allowed'
+    | 'owned'
+    | 'partly-owned'
+    | 'gifts-disabled'
+    | 'not-friend'
+    | 'unknown'
+  errorMessage?: string
+}
+
 export type ItemShopHistoryKind = 'gift' | 'purchase'
 
 export type ItemShopGiftHistoryEntry = {
