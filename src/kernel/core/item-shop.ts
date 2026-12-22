@@ -88,6 +88,18 @@ type RawPrice = {
   finalPrice?: number
 }
 
+/** Outfits sold with extras and bundles, their `prices` list is empty */
+type RawDynamicBundle = {
+  currencyType: string
+  currencySubType: string
+  regularBasePrice: number
+  discountedBasePrice: number
+  bundleItems: Array<{
+    regularPrice: number
+    discountedPrice: number
+  }>
+}
+
 type RawGrant = {
   templateId?: string
   quantity?: number
@@ -102,6 +114,7 @@ type RawEntry = {
   refundable?: boolean
   categories?: Array<string>
   prices?: Array<RawPrice>
+  dynamicBundleInfo?: RawDynamicBundle
   itemGrants?: Array<RawGrant>
   meta?: Record<string, unknown>
   metaInfo?: Array<{ key?: string; value?: string }>
@@ -427,6 +440,26 @@ function entryIconUrl(entry: FortniteApiShopEntry) {
   return null
 }
 
+function epicMtxPrice(entry: RawEntry): RawPrice | undefined {
+  const bundle = entry.dynamicBundleInfo
+
+  if (bundle?.currencyType === 'MtxCurrency') {
+    return {
+      currencySubType: bundle.currencySubType,
+      regularPrice: bundle.bundleItems.reduce(
+        (total, item) => total + item.regularPrice,
+        bundle.regularBasePrice
+      ),
+      finalPrice: bundle.bundleItems.reduce(
+        (total, item) => total + item.discountedPrice,
+        bundle.discountedBasePrice
+      ),
+    }
+  }
+
+  return entry.prices?.find((price) => price.currencyType === 'MtxCurrency')
+}
+
 // The offerId and price come from fortnite-api.com, so only send them to
 // Epic if this account's own storefront catalog has the same offer and price.
 async function verifyEpicOffer(
@@ -445,9 +478,7 @@ async function verifyEpicOffer(
     const entry = storefront.catalogEntries?.find(
       (item) => item.offerId === offerId
     )
-    const price = entry?.prices?.find(
-      (item) => item.currencyType === 'MtxCurrency'
-    )
+    const price = entry && epicMtxPrice(entry)
 
     if (entry?.offerId && typeof price?.finalPrice === 'number') {
       if (price.finalPrice !== confirmedPrice) {
@@ -714,9 +745,7 @@ function mergeEpicCatalog(
         return
       }
 
-      const mtxPrice = entry.prices?.find(
-        (price) => price.currencyType === 'MtxCurrency'
-      )
+      const mtxPrice = epicMtxPrice(entry)
 
       if (!mtxPrice) {
         return
