@@ -13,7 +13,7 @@
 
 This is [barasalah2/Aerial-Launcher](https://github.com/barasalah2/Aerial-Launcher), a fork of [Ciensprog/Aerial-Launcher](https://github.com/Ciensprog/Aerial-Launcher) 1.12.3. It fixes what broke with the Epic Games Launcher v2 update (October 2026) and adds features from [Mikro900ytpl's fork](https://github.com/Mikro900ytpl/Aerial-Launcher), which were reviewed and hardened before merging.
 
-**Download:** `Aerial.Launcher-1.17.0.Setup.exe` from this fork's [releases](https://github.com/barasalah2/Aerial-Launcher/releases). It uses the same data folder as the original (`%APPDATA%\aerial-launcher-data`), so your accounts and settings carry over.
+**Download:** `Aerial.Launcher-1.17.1.Setup.exe` from this fork's [releases](https://github.com/barasalah2/Aerial-Launcher/releases). It uses the same data folder as the original (`%APPDATA%\aerial-launcher-data`), so your accounts and settings carry over.
 
 > [!IMPORTANT]
 > Keep **Epic Games Launcher running** when you launch Fortnite from Aerial. With EGL v2 the game needs it, and Aerial tells you if it isn't running.
