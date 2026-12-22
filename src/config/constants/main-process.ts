@@ -355,6 +355,8 @@ export enum ElectronAPIEventKeys {
   ItemShopCheckGift = 'item-shop:gift:check',
   ItemShopGift = 'item-shop:gift',
   ItemShopGiftResult = 'item-shop:gift:result',
+  ItemShopGiftRemindersLoad = 'item-shop:gift-reminders:load',
+  ItemShopGiftRemindersSave = 'item-shop:gift-reminders:save',
 
   /**
    * Collection Book Manager

@@ -5,6 +5,7 @@ import {
 } from '@tanstack/react-router'
 import { useEffect, useRef } from 'react'
 
+import { GiftReminder } from '../components/gift-reminder'
 import { MainLayout } from '../layouts/main'
 
 export const Route = createRootRoute({
@@ -16,6 +17,7 @@ export const Route = createRootRoute({
         <MainLayout>
           <Outlet />
         </MainLayout>
+        <GiftReminder />
       </>
     )
   },

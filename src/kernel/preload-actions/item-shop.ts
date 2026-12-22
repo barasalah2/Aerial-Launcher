@@ -7,6 +7,7 @@ import type {
   ItemShopGiftCheck,
   ItemShopGiftCheckRequest,
   ItemShopGiftHistoryEntry,
+  ItemShopGiftReminder,
   ItemShopGiftRequest,
   ItemShopGiftResultPayload,
   ItemShopPurchaseRequest,
@@ -46,6 +47,18 @@ export function itemShopCheckGift(
   data: ItemShopGiftCheckRequest
 ): Promise<Array<ItemShopGiftCheck>> {
   return ipcRenderer.invoke(ElectronAPIEventKeys.ItemShopCheckGift, data)
+}
+
+export function itemShopLoadGiftReminders(): Promise<
+  Array<ItemShopGiftReminder>
+> {
+  return ipcRenderer.invoke(ElectronAPIEventKeys.ItemShopGiftRemindersLoad)
+}
+
+export function itemShopSaveGiftReminders(
+  reminders: Array<ItemShopGiftReminder>
+) {
+  ipcRenderer.send(ElectronAPIEventKeys.ItemShopGiftRemindersSave, reminders)
 }
 
 export function itemShopGift(data: ItemShopGiftRequest) {

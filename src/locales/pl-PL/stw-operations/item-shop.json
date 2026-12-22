@@ -48,6 +48,16 @@
   "receiver": "Odbiorca",
   "receiver-search": "Szukaj gracza",
   "message": "Wiadomość",
+  "gift-reminders": {
+    "title": "Pamiętaj o podarunku",
+    "description": "Te przedmioty chcesz podarować. Po wysłaniu podarunku znikają z listy.",
+    "filter": "Do podarowania",
+    "leaves": "Znika {{time}}",
+    "left": "Nie ma już w sklepie",
+    "remove": "Usuń z listy",
+    "later": "Później",
+    "open-shop": "Otwórz sklep"
+  },
   "gift-check": {
     "checking": "Sprawdzanie, czy gracz może to otrzymać...",
     "allowed": "Można wysłać ten podarunek",

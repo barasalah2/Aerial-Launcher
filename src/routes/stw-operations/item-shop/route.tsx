@@ -93,8 +93,10 @@ function Content() {
     isLoadingCatalog,
     isSearchingGift,
     offers,
+    onlyReminders,
     parsedSelectedAccounts,
     parsedSelectedTags,
+    reminders,
     search,
     section,
     selectedAccountData,
@@ -113,6 +115,7 @@ function Content() {
     setBuyOffer,
     setCreatorCode,
     setGiftOffer,
+    setOnlyReminders,
     setSearch,
     setSection,
     setSelectedTypes,
@@ -244,6 +247,8 @@ function Content() {
 
           {catalog.offers.length > 0 && (
             <OfferFilters
+              onlyReminders={onlyReminders}
+              remindersCount={reminders.length}
               search={search}
               section={section}
               sections={catalog.sections}
@@ -252,6 +257,7 @@ function Content() {
               sort={sort}
               total={catalog.offers.length}
               typeOptions={typeOptions}
+              onChangeOnlyReminders={setOnlyReminders}
               onChangeSearch={setSearch}
               onChangeSection={setSection}
               onChangeSort={setSort}

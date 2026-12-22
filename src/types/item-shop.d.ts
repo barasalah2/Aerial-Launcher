@@ -96,6 +96,11 @@ export type ItemShopGiftCheck = {
   errorMessage?: string
 }
 
+export type ItemShopGiftReminder = Pick<
+  ItemShopOffer,
+  'offerId' | 'title' | 'imageUrl' | 'price' | 'outDate'
+>
+
 export type ItemShopHistoryKind = 'gift' | 'purchase'
 
 export type ItemShopGiftHistoryEntry = {

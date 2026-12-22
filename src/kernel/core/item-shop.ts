@@ -7,6 +7,7 @@ import type {
   ItemShopGiftCheck,
   ItemShopGiftCheckRequest,
   ItemShopGiftHistoryEntry,
+  ItemShopGiftReminder,
   ItemShopGiftRequest,
   ItemShopGiftResultPayload,
   ItemShopOffer,
@@ -19,6 +20,7 @@ import path from 'node:path'
 import { ElectronAPIEventKeys } from '../../config/constants/main-process'
 
 import { MainWindow } from '../startup/windows/main'
+import { readAppJson, writeAppJson } from '../startup/app-json'
 import { DataDirectory } from '../startup/data-directory'
 import { Authentication } from './authentication'
 
@@ -44,6 +46,8 @@ import {
 
 import { getDate, getDateWithDefaultFormat } from '../../lib/dates'
 import { parseCustomDisplayName } from '../../lib/utils'
+
+const GIFT_REMINDERS_FILE = 'item-shop-gift-reminders.json'
 
 const SKIP_STOREFRONTS = new Set([
   'CardPackStorePreroll',
@@ -1190,6 +1194,18 @@ export class ItemShop {
         gifts,
       }
     )
+  }
+
+  static async loadGiftReminders() {
+    const { reminders } = await readAppJson(GIFT_REMINDERS_FILE, {
+      reminders: [] as Array<ItemShopGiftReminder>,
+    })
+
+    return reminders
+  }
+
+  static async saveGiftReminders(reminders: Array<ItemShopGiftReminder>) {
+    await writeAppJson(GIFT_REMINDERS_FILE, { reminders })
   }
 
   static async checkGift({

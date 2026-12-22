@@ -51,6 +51,16 @@
   "receiver": "Receiver",
   "receiver-search": "Search player",
   "message": "Gift message",
+  "gift-reminders": {
+    "title": "Remember to gift",
+    "description": "You saved these items to gift. Each one leaves the list once you gift it.",
+    "filter": "To gift",
+    "leaves": "Leaves {{time}}",
+    "left": "Left the shop",
+    "remove": "Remove from the list",
+    "later": "Later",
+    "open-shop": "Open Item Shop"
+  },
   "gift-check": {
     "checking": "Checking if this player can receive it...",
     "allowed": "Can send this gift",

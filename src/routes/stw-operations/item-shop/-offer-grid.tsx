@@ -1,4 +1,4 @@
-import { Gift } from 'lucide-react'
+import { Gift, Heart } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -7,6 +7,8 @@ import { Button } from '../../../components/ui/button'
 
 import { OfferContents } from './-offer-contents'
 import { ShopOfferImage } from './-offer-image'
+
+import { useGiftRemindersStore } from '../../../state/stw-operations/gift-reminders'
 
 import { numberWithCommaSeparator } from '../../../lib/parsers/numbers'
 import { cn } from '../../../lib/utils'
@@ -105,6 +107,13 @@ function OfferCard({
 }) {
   const { t } = useTranslation(['stw-operations'])
   const remaining = remainingLabel(offer.outDate || catalogExpiration, now)
+  const isReminder = useGiftRemindersStore((state) =>
+    state.reminders.some((item) => item.offerId === offer.offerId)
+  )
+  const addReminder = useGiftRemindersStore((state) => state.addReminder)
+  const removeReminder = useGiftRemindersStore(
+    (state) => state.removeReminder
+  )
 
   return (
     <article
@@ -117,6 +126,24 @@ function OfferCard({
         <Badge className="absolute bg-amber-400 hover:bg-amber-400 left-1.5 px-2 text-[11px] text-black top-1.5">
           {t('item-shop.bundle')}
         </Badge>
+      )}
+      {offer.giftable && (
+        <button
+          className="absolute bg-black/50 hover:bg-black/80 p-1.5 right-1.5 rounded-full top-1.5"
+          type="button"
+          title={t('item-shop.gift-reminders.title')}
+          aria-pressed={isReminder}
+          onClick={() =>
+            isReminder ? removeReminder(offer.offerId) : addReminder(offer)
+          }
+        >
+          <Heart
+            className={cn(
+              'size-4 text-white',
+              isReminder && 'fill-current text-rose-400'
+            )}
+          />
+        </button>
       )}
       <ShopOfferImage
         src={offer.imageUrl}

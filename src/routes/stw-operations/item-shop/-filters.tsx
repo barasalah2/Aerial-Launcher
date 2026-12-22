@@ -1,6 +1,6 @@
 import type { ItemShopSort } from './-sort'
 
-import { ArrowUpDown } from 'lucide-react'
+import { ArrowUpDown, Heart } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import { Button } from '../../../components/ui/button'
@@ -12,6 +12,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '../../../components/ui/select'
+import { Toggle } from '../../../components/ui/toggle'
 import {
   ToggleGroup,
   ToggleGroupItem,
@@ -20,6 +21,8 @@ import {
 import { itemShopSorts } from './-sort'
 
 export function OfferFilters({
+  onlyReminders,
+  remindersCount,
   search,
   section,
   sections,
@@ -28,12 +31,15 @@ export function OfferFilters({
   sort,
   total,
   typeOptions,
+  onChangeOnlyReminders,
   onChangeSearch,
   onChangeSection,
   onChangeSort,
   onChangeTypes,
   onClear,
 }: {
+  onlyReminders: boolean
+  remindersCount: number
   search: string
   section: string
   sections: Array<string>
@@ -42,6 +48,7 @@ export function OfferFilters({
   sort: ItemShopSort
   total: number
   typeOptions: Array<{ type: string; count: number }>
+  onChangeOnlyReminders: (value: boolean) => void
   onChangeSearch: (value: string) => void
   onChangeSection: (value: string) => void
   onChangeSort: (value: ItemShopSort) => void
@@ -50,7 +57,10 @@ export function OfferFilters({
 }) {
   const { t } = useTranslation(['stw-operations'])
   const isFiltered =
-    search.trim() !== '' || section !== 'all' || selectedTypes.length > 0
+    onlyReminders ||
+    search.trim() !== '' ||
+    section !== 'all' ||
+    selectedTypes.length > 0
 
   return (
     <div className="space-y-3">
@@ -134,6 +144,18 @@ export function OfferFilters({
           >
             {t('item-shop.clear-filters')}
           </Button>
+        )}
+        {remindersCount > 0 && (
+          <Toggle
+            className="gap-1.5 h-7 ml-auto px-3 rounded-full text-foreground text-xs data-[state=on]:bg-rose-500 data-[state=on]:text-white"
+            variant="outline"
+            pressed={onlyReminders}
+            onPressedChange={onChangeOnlyReminders}
+          >
+            <Heart className="size-3.5" />
+            {t('item-shop.gift-reminders.filter')}
+            <span className="opacity-60 tabular-nums">{remindersCount}</span>
+          </Toggle>
         )}
       </div>
     </div>

@@ -8,6 +8,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { useAccountSelectorData } from '../../../components/selectors/accounts/hooks'
+import { useGiftRemindersStore } from '../../../state/stw-operations/gift-reminders'
 import { useItemShopStore } from '../../../state/stw-operations/item-shop'
 
 import { sortOffers } from './-sort'
@@ -35,6 +36,7 @@ export function useItemShopPage() {
   const accounts = useItemShopStore((state) => state.accounts)
   const tags = useItemShopStore((state) => state.tags)
   const catalog = useItemShopStore((state) => state.catalog)
+  const reminders = useGiftRemindersStore((state) => state.reminders)
   const accountInfo = useItemShopStore((state) => state.accountInfo)
   const isLoadingCatalog = useItemShopStore((state) => state.isLoadingCatalog)
   const isActing = useItemShopStore((state) => state.isActing)
@@ -66,6 +68,7 @@ export function useItemShopPage() {
   const [search, setSearch] = useState('')
   const [section, setSection] = useState('all')
   const [selectedTypes, setSelectedTypes] = useState<Array<string>>([])
+  const [onlyReminders, setOnlyReminders] = useState(false)
   const [sort, setSort] = useState<ItemShopSort>('section')
   const [creatorCode, setCreatorCode] = useState('')
   const [buyOffer, setBuyOffer] = useState<ItemShopOffer | null>(null)
@@ -93,6 +96,13 @@ export function useItemShopPage() {
     const query = search.trim().toLowerCase()
 
     return catalog.offers.filter((offer) => {
+      if (
+        onlyReminders &&
+        !reminders.some((item) => item.offerId === offer.offerId)
+      ) {
+        return false
+      }
+
       if (section !== 'all' && offer.section !== section) {
         return false
       }
@@ -123,7 +133,7 @@ export function useItemShopPage() {
 
       return fields.some((value) => value.toLowerCase().includes(query))
     })
-  }, [catalog.offers, search, section])
+  }, [catalog.offers, onlyReminders, reminders, search, section])
 
   const matchingCounts = countByType(matchingOffers)
   // Ordered by the whole catalog, so the chips don't move while filtering
@@ -318,6 +328,7 @@ export function useItemShopPage() {
     setSearch('')
     setSection('all')
     setSelectedTypes([])
+    setOnlyReminders(false)
   }
 
   const handleLoad = () => {
@@ -421,8 +432,10 @@ export function useItemShopPage() {
     isLoadingCatalog,
     isSearchingGift,
     offers,
+    onlyReminders,
     parsedSelectedAccounts,
     parsedSelectedTags,
+    reminders,
     search,
     section,
     selectedAccountData,
@@ -441,6 +454,7 @@ export function useItemShopPage() {
     setBuyOffer,
     setCreatorCode,
     setGiftOffer,
+    setOnlyReminders,
     setSearch,
     setSection,
     setSelectedTypes,

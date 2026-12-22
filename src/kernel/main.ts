@@ -26,6 +26,7 @@ import type {
 import type {
   ItemShopCreatorCodeRequest,
   ItemShopGiftCheckRequest,
+  ItemShopGiftReminder,
   ItemShopGiftRequest,
   ItemShopPurchaseRequest,
 } from '../types/item-shop'
@@ -1204,6 +1205,17 @@ void (() => {
       ElectronAPIEventKeys.ItemShopCheckGift,
       async (_, data: ItemShopGiftCheckRequest) => {
         return ItemShop.checkGift(data)
+      },
+    )
+
+    ipcMain.handle(ElectronAPIEventKeys.ItemShopGiftRemindersLoad, () => {
+      return ItemShop.loadGiftReminders()
+    })
+
+    ipcMain.on(
+      ElectronAPIEventKeys.ItemShopGiftRemindersSave,
+      async (_, reminders: Array<ItemShopGiftReminder>) => {
+        await ItemShop.saveGiftReminders(reminders)
       },
     )
 
