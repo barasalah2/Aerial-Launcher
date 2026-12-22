@@ -13,7 +13,7 @@
 
 This is [barasalah2/Aerial-Launcher](https://github.com/barasalah2/Aerial-Launcher), a fork of [Ciensprog/Aerial-Launcher](https://github.com/Ciensprog/Aerial-Launcher) 1.12.3. It fixes what broke with the Epic Games Launcher v2 update (October 2026) and adds features from [Mikro900ytpl's fork](https://github.com/Mikro900ytpl/Aerial-Launcher), which were reviewed and hardened before merging.
 
-**Download:** `Aerial.Launcher-1.16.0.Setup.exe` from this fork's [releases](https://github.com/barasalah2/Aerial-Launcher/releases). It uses the same data folder as the original (`%APPDATA%\aerial-launcher-data`), so your accounts and settings carry over.
+**Download:** `Aerial.Launcher-1.17.0.Setup.exe` from this fork's [releases](https://github.com/barasalah2/Aerial-Launcher/releases). It uses the same data folder as the original (`%APPDATA%\aerial-launcher-data`), so your accounts and settings carry over.
 
 > [!IMPORTANT]
 > Keep **Epic Games Launcher running** when you launch Fortnite from Aerial. With EGL v2 the game needs it, and Aerial tells you if it isn't running.
@@ -31,7 +31,7 @@ This is [barasalah2/Aerial-Launcher](https://github.com/barasalah2/Aerial-Launch
 
 - **Llama Manager:** per-account llama shop, opening packs and choice packs, plus bulk Mini and Upgrade llama purchases across accounts. Every purchase asks for confirmation with the total cost. V-Bucks offers can't be bought here.
 - **Collection Book:** level heroes, schematics, defenders and survivors to a target level, and slot items into the Collection Book. Slotting is permanent, so it always asks first, and favorited items are never slotted.
-- **Item Shop:** browse the Battle Royale shop, filter it by type (outfits, emotes, bundles and more), sort by leave date, newest, price or name, and see what each bundle includes. Set a creator code, buy and gift items. The confirmation shows the total across all selected accounts, and every offer is checked against Epic's own catalog and price before anything is sent.
+- **Item Shop:** browse the Battle Royale shop, filter it by type (outfits, emotes, bundles and more), sort by leave date, newest, price or name, and see what each bundle includes. Set a creator code, buy and gift items. The Gift window checks with Epic first and says if the player already owns the item or can't receive it. The confirmation shows the total across all selected accounts, and every offer is checked against Epic's own catalog and price before anything is sent.
 - **Party friend requests:** look up players (Epic, PSN, Xbox, Nintendo, Steam) and send or accept friend requests per account.
 - **Games Launcher:** launch your other installed Epic games with a selected account, with each game's icon. Fortnite and Unreal Engine are excluded.
 - **Free Games:** see Epic's weekly free games and which of your accounts have claimed them, also on the Alerts page. Claim opens the game's store page signed in as that account (you click Get and Place Order), and a notification lists the accounts that haven't claimed a new free game.
