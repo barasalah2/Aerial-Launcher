@@ -34,14 +34,8 @@ import {
 } from '../../../components/ui/dialog'
 import { Input } from '../../../components/ui/input'
 import { Label } from '../../../components/ui/label'
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '../../../components/ui/select'
 
+import { OfferFilters } from './-filters'
 import { useItemShopPage } from './-hooks'
 import { OfferGrid } from './-offer-grid'
 import { GiftReceiverInfo } from './-receiver-info'
@@ -101,11 +95,15 @@ function Content() {
     search,
     section,
     selectedAccountData,
+    selectedTypes,
+    sort,
     tagOptions,
+    typeOptions,
 
     handleApplyCreatorCode,
     handleBuy,
     handleChangeGiftSearch,
+    handleClearFilters,
     handleGift,
     handleLoad,
     handleSearchGift,
@@ -114,6 +112,8 @@ function Content() {
     setGiftOffer,
     setSearch,
     setSection,
+    setSelectedTypes,
+    setSort,
     updateAccounts,
     updateTags,
   } = useItemShopPage()
@@ -236,30 +236,26 @@ function Content() {
                   })}
                 </div>
               )}
-              <div className="flex flex-col gap-2 sm:flex-row">
-                <Input
-                  value={search}
-                  onChange={(event) => setSearch(event.target.value)}
-                  placeholder={t('item-shop.search')}
-                />
-                <Select value={section} onValueChange={setSection}>
-                  <SelectTrigger className="sm:w-48">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="all">
-                      {t('item-shop.section-all')}
-                    </SelectItem>
-                    {catalog.sections.map((name) => (
-                      <SelectItem key={name} value={name}>
-                        {name}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
             </CardContent>
           </Card>
+
+          {catalog.offers.length > 0 && (
+            <OfferFilters
+              search={search}
+              section={section}
+              sections={catalog.sections}
+              selectedTypes={selectedTypes}
+              shown={offers.length}
+              sort={sort}
+              total={catalog.offers.length}
+              typeOptions={typeOptions}
+              onChangeSearch={setSearch}
+              onChangeSection={setSection}
+              onChangeSort={setSort}
+              onChangeTypes={setSelectedTypes}
+              onClear={handleClearFilters}
+            />
+          )}
 
           {catalog.offers.length <= 0 ? (
             <div className="py-10 text-center text-muted-foreground text-sm">

@@ -2,8 +2,10 @@ import { Gift } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
+import { Badge } from '../../../components/ui/badge'
 import { Button } from '../../../components/ui/button'
 
+import { OfferContents } from './-offer-contents'
 import { ShopOfferImage } from './-offer-image'
 
 import { numberWithCommaSeparator } from '../../../lib/parsers/numbers'
@@ -107,15 +109,20 @@ function OfferCard({
   return (
     <article
       className={cn(
-        'flex flex-col border rounded-lg overflow-hidden bg-muted/20',
+        'relative flex flex-col border rounded-lg overflow-hidden bg-muted/20',
         rarityBorder(offer.rarity)
       )}
     >
+      {offer.isBundle && (
+        <Badge className="absolute bg-amber-400 hover:bg-amber-400 left-1.5 px-2 text-[11px] text-black top-1.5">
+          {t('item-shop.bundle')}
+        </Badge>
+      )}
       <ShopOfferImage
         src={offer.imageUrl}
         className="h-28 w-full object-contain"
       />
-      <div className="flex flex-col gap-1 p-2">
+      <div className="flex flex-1 flex-col gap-1 p-2">
         <div className="font-medium leading-tight text-sm truncate">
           {offer.title}
         </div>
@@ -134,7 +141,8 @@ function OfferCard({
               : t('item-shop.leaves', { time: remaining })}
           </div>
         ) : null}
-        <div className="flex gap-1 mt-1">
+        {offer.items && <OfferContents items={offer.items} />}
+        <div className="flex gap-1 mt-auto pt-1">
           <Button
             size="sm"
             className="flex-1 h-8"

@@ -1,0 +1,141 @@
+import type { ItemShopSort } from './-sort'
+
+import { ArrowUpDown } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
+
+import { Button } from '../../../components/ui/button'
+import { Input } from '../../../components/ui/input'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '../../../components/ui/select'
+import {
+  ToggleGroup,
+  ToggleGroupItem,
+} from '../../../components/ui/toggle-group'
+
+import { itemShopSorts } from './-sort'
+
+export function OfferFilters({
+  search,
+  section,
+  sections,
+  selectedTypes,
+  shown,
+  sort,
+  total,
+  typeOptions,
+  onChangeSearch,
+  onChangeSection,
+  onChangeSort,
+  onChangeTypes,
+  onClear,
+}: {
+  search: string
+  section: string
+  sections: Array<string>
+  selectedTypes: Array<string>
+  shown: number
+  sort: ItemShopSort
+  total: number
+  typeOptions: Array<{ type: string; count: number }>
+  onChangeSearch: (value: string) => void
+  onChangeSection: (value: string) => void
+  onChangeSort: (value: ItemShopSort) => void
+  onChangeTypes: (value: Array<string>) => void
+  onClear: () => void
+}) {
+  const { t } = useTranslation(['stw-operations'])
+  const isFiltered =
+    search.trim() !== '' || section !== 'all' || selectedTypes.length > 0
+
+  return (
+    <div className="space-y-3">
+      <div className="flex flex-col gap-2 sm:flex-row">
+        <Input
+          value={search}
+          onChange={(event) => onChangeSearch(event.target.value)}
+          placeholder={t('item-shop.search')}
+        />
+        <Select
+          value={section}
+          onValueChange={onChangeSection}
+        >
+          <SelectTrigger className="sm:w-36 sm:shrink-0">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">{t('item-shop.section-all')}</SelectItem>
+            {sections.map((name) => (
+              <SelectItem
+                key={name}
+                value={name}
+              >
+                {name}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+        <Select
+          value={sort}
+          onValueChange={onChangeSort}
+        >
+          <SelectTrigger
+            className="sm:w-48 sm:shrink-0"
+            aria-label={t('item-shop.sort.label')}
+          >
+            <ArrowUpDown className="mr-2 shrink-0 size-4 text-muted-foreground" />
+            <span className="flex-1 text-left">
+              <SelectValue />
+            </span>
+          </SelectTrigger>
+          <SelectContent>
+            {itemShopSorts.map((value) => (
+              <SelectItem
+                key={value}
+                value={value}
+              >
+                {t(`item-shop.sort.${value}`)}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
+      <ToggleGroup
+        className="flex-wrap gap-1.5 justify-start"
+        type="multiple"
+        variant="outline"
+        value={selectedTypes}
+        onValueChange={onChangeTypes}
+        aria-label={t('item-shop.types')}
+      >
+        {typeOptions.map(({ type, count }) => (
+          <ToggleGroupItem
+            className="gap-1.5 h-7 px-3 rounded-full text-xs data-[state=on]:bg-primary data-[state=on]:text-primary-foreground"
+            key={type}
+            value={type}
+          >
+            {type}
+            <span className="opacity-60 tabular-nums">{count}</span>
+          </ToggleGroupItem>
+        ))}
+      </ToggleGroup>
+      <div className="flex gap-2 h-6 items-center text-muted-foreground text-xs">
+        {t('item-shop.results', { shown, total })}
+        {isFiltered && (
+          <Button
+            className="h-6 px-2 text-xs"
+            size="sm"
+            variant="ghost"
+            onClick={onClear}
+          >
+            {t('item-shop.clear-filters')}
+          </Button>
+        )}
+      </div>
+    </div>
+  )
+}

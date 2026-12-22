@@ -36,6 +36,7 @@ export type FortniteApiShopItem = {
     displayValue?: string
   }
   images?: {
+    small?: string
     smallIcon?: string
     icon?: string
     featured?: string
@@ -49,6 +50,10 @@ export type FortniteApiShopEntry = {
   offerId?: string
   devName?: string
   giftable?: boolean
+  bundle?: {
+    name?: string
+    image?: string
+  }
   inDate?: string
   outDate?: string
   offerDates?: {

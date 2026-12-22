@@ -1,5 +1,11 @@
 import type { AccountData } from './accounts'
 
+export type ItemShopOfferItem = {
+  name: string
+  type: string
+  imageUrl: string | null
+}
+
 export type ItemShopOffer = {
   offerId: string
   title: string
@@ -16,6 +22,9 @@ export type ItemShopOffer = {
   currencyType: string
   currencySubType: string
   giftable: boolean
+  isBundle?: boolean
+  /** Only set when the offer has more than one item */
+  items?: Array<ItemShopOfferItem>
   inDate?: string | null
   outDate?: string | null
   grants: Array<{

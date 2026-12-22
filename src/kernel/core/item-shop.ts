@@ -220,6 +220,18 @@ function firstPublicItem(entry: FortniteApiShopEntry) {
   )
 }
 
+function publicItemType(entry: FortniteApiShopEntry, item: FortniteApiShopItem) {
+  const type = item.type?.displayValue ?? item.type?.value
+
+  if (!type) {
+    // Jam tracks are the only public items without a type
+    return entry.tracks?.includes(item) ? 'Jam Track' : 'Item'
+  }
+
+  // Cars come as "Skin", "Body" or "Wheel"
+  return entry.cars?.includes(item) ? `Car ${type}` : type
+}
+
 function itemDisplayName(item: FortniteApiShopItem | null) {
   return item?.name?.trim() || item?.title?.trim() || ''
 }
@@ -257,6 +269,20 @@ function entryItemLists(entry: FortniteApiShopEntry) {
     entry.cars,
     entry.legoKits,
   ]
+}
+
+function publicEntryItems(entry: FortniteApiShopEntry) {
+  return entryItemLists(entry)
+    .flatMap((items) => items ?? [])
+    .map((item) => ({
+      name: itemDisplayName(item),
+      type: publicItemType(entry, item),
+      imageUrl:
+        item.images?.icon ??
+        item.images?.smallIcon ??
+        item.images?.small ??
+        null,
+    }))
 }
 
 function collectEntrySearchNames(entry: FortniteApiShopEntry) {
@@ -371,6 +397,7 @@ function withSearchNames(
 function entryIconUrl(entry: FortniteApiShopEntry) {
   const first = firstPublicItem(entry)
   const image =
+    entry.bundle?.image ??
     first?.images?.icon ??
     first?.images?.smallIcon ??
     first?.albumArt ??
@@ -435,11 +462,13 @@ function offersFromPublicShop(
 
   publicEntries.forEach((entry) => {
     const first = firstPublicItem(entry)
-    const title = itemDisplayName(first)
+    const title = entry.bundle?.name?.trim() || itemDisplayName(first)
 
-    if (!title) {
+    if (!first || !title) {
       return
     }
+
+    const items = publicEntryItems(entry)
 
     offers.push({
       offerId: entry.offerId ?? first?.id ?? title,
@@ -447,7 +476,7 @@ function offersFromPublicShop(
       description: first?.description ?? '',
       section: entry.layout?.name ?? entry.layoutId ?? 'Shop',
       storefront: 'BRShop',
-      type: first?.type?.displayValue ?? first?.type?.value ?? 'Item',
+      type: publicItemType(entry, first),
       rarity: first?.rarity?.value ?? first?.rarity?.displayValue ?? 'common',
       imageUrl: entryIconUrl(entry),
       searchNames: collectEntrySearchNames(entry),
@@ -456,6 +485,8 @@ function offersFromPublicShop(
       currencyType: 'MtxCurrency',
       currencySubType: '',
       giftable: entry.giftable ?? false,
+      isBundle: Boolean(entry.bundle),
+      items: items.length > 1 ? items : undefined,
       inDate: publicEntryInDate(entry),
       outDate: publicEntryOutDate(entry),
       grants: first?.id ? [{ templateId: first.id, quantity: 1 }] : [],

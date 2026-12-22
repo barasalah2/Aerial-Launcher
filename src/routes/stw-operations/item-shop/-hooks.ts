@@ -2,6 +2,7 @@ import type { ChangeEventHandler, FormEventHandler } from 'react'
 import type { SelectOption } from '../../../components/ui/third-party/extended/input-tags'
 import type { ItemShopOffer } from '../../../types/item-shop'
 import type { PartyPlayerLookupResponse } from '../../../types/party'
+import type { ItemShopSort } from './-sort'
 
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -9,7 +10,24 @@ import { useTranslation } from 'react-i18next'
 import { useAccountSelectorData } from '../../../components/selectors/accounts/hooks'
 import { useItemShopStore } from '../../../state/stw-operations/item-shop'
 
+import { sortOffers } from './-sort'
+
 import { toast } from '../../../lib/notifications'
+
+// A bundle is found by its main item's type and as a bundle
+function offerTypes(offer: ItemShopOffer) {
+  return offer.isBundle ? [offer.type, 'Bundle'] : [offer.type]
+}
+
+function countByType(offers: Array<ItemShopOffer>) {
+  const counts = new Map<string, number>()
+
+  offers.flatMap(offerTypes).forEach((type) => {
+    counts.set(type, (counts.get(type) ?? 0) + 1)
+  })
+
+  return counts
+}
 
 export function useItemShopPage() {
   const { t } = useTranslation(['stw-operations', 'general'])
@@ -47,6 +65,8 @@ export function useItemShopPage() {
 
   const [search, setSearch] = useState('')
   const [section, setSection] = useState('all')
+  const [selectedTypes, setSelectedTypes] = useState<Array<string>>([])
+  const [sort, setSort] = useState<ItemShopSort>('section')
   const [creatorCode, setCreatorCode] = useState('')
   const [buyOffer, setBuyOffer] = useState<ItemShopOffer | null>(null)
   const [giftOffer, setGiftOffer] = useState<ItemShopOffer | null>(null)
@@ -59,7 +79,7 @@ export function useItemShopPage() {
   const isBusy = isActing
   const isDisabledForm = isSelectedEmpty || !areThereAccounts
 
-  const offers = useMemo(() => {
+  const matchingOffers = useMemo(() => {
     const query = search.trim().toLowerCase()
 
     return catalog.offers.filter((offer) => {
@@ -94,6 +114,23 @@ export function useItemShopPage() {
       return fields.some((value) => value.toLowerCase().includes(query))
     })
   }, [catalog.offers, search, section])
+
+  const matchingCounts = countByType(matchingOffers)
+  // Ordered by the whole catalog, so the chips don't move while filtering
+  const typeOptions = [...countByType(catalog.offers)]
+    .sort(([, a], [, b]) => b - a)
+    .map(([type]) => ({ type, count: matchingCounts.get(type) ?? 0 }))
+
+  const offers = useMemo(() => {
+    const offersOfType =
+      selectedTypes.length > 0
+        ? matchingOffers.filter((offer) =>
+            offerTypes(offer).some((type) => selectedTypes.includes(type))
+          )
+        : matchingOffers
+
+    return sortOffers(offersOfType, sort, catalog.expiration)
+  }, [catalog.expiration, matchingOffers, selectedTypes, sort])
 
   useEffect(() => {
     const catalogListener = window.electronAPI.itemShopCatalogResponse(
@@ -242,6 +279,12 @@ export function useItemShopPage() {
     storeUpdateTags(value.map((item) => item.value))
   }
 
+  const handleClearFilters = () => {
+    setSearch('')
+    setSection('all')
+    setSelectedTypes([])
+  }
+
   const handleLoad = () => {
     if (isDisabledForm) {
       return
@@ -346,11 +389,15 @@ export function useItemShopPage() {
     search,
     section,
     selectedAccountData,
+    selectedTypes,
+    sort,
     tagOptions,
+    typeOptions,
 
     handleApplyCreatorCode,
     handleBuy,
     handleChangeGiftSearch,
+    handleClearFilters,
     handleGift,
     handleLoad,
     handleSearchGift,
@@ -359,6 +406,8 @@ export function useItemShopPage() {
     setGiftOffer,
     setSearch,
     setSection,
+    setSelectedTypes,
+    setSort,
     updateAccounts,
     updateTags,
   }
