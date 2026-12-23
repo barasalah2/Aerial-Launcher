@@ -18,6 +18,8 @@ export type DailyQuestsAccountData = {
   available: boolean
   rerolls: number
   quests: Array<DailyQuest>
+  vbucks?: number
+  earnsVBucks?: boolean
   errorMessage?: string
 }
 

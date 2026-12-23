@@ -1,4 +1,7 @@
-import type { DailyQuest } from '../../../types/daily-quests'
+import type {
+  DailyQuest,
+  DailyQuestsAccountData,
+} from '../../../types/daily-quests'
 
 import { UpdateIcon } from '@radix-ui/react-icons'
 import { createRoute } from '@tanstack/react-router'
@@ -11,17 +14,10 @@ import questRewards from '../../../data/quest-rewards.json'
 
 import { Route as RootRoute } from '../../__root'
 
-import { HomeBreadcrumb } from '../../../components/navigations/breadcrumb/home'
+import { PageTitle } from '../../../components/page-title'
 import { AccountSelectors } from '../../../components/selectors/accounts'
 import { GoToTop } from '../../../components/go-to-top'
 import { RewardIcon } from '../../../components/reward-icon'
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from '../../../components/ui/breadcrumb'
 import { Badge } from '../../../components/ui/badge'
 import { Button } from '../../../components/ui/button'
 import { Card, CardContent } from '../../../components/ui/card'
@@ -38,7 +34,9 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from '../../../components/ui/tooltip'
+import { VBucks } from '../../../components/vbucks'
 
+import { numberWithCommaSeparator } from '../../../lib/parsers/numbers'
 import { parseResource } from '../../../lib/parsers/resources'
 import { cn, parseCustomDisplayName } from '../../../lib/utils'
 import { useSettingsStore } from '../../../state/settings/main'
@@ -64,27 +62,13 @@ export const Route = createRoute({
 
     return (
       <>
-        <Breadcrumb>
-          <BreadcrumbList>
-            <HomeBreadcrumb />
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>{t('stw-operations.title')}</BreadcrumbPage>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>
-                {t('stw-operations.options.daily-quests')}
-              </BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
+        <PageTitle>{t('stw-operations.options.daily-quests')}</PageTitle>
 
         <Tabs
           defaultValue="quests"
           className="flex flex-grow flex-col"
         >
-          <div className="flex justify-center px-2">
+          <div className="flex">
             <TabsList>
               <TabsTrigger value="quests">
                 {t('stw-operations.options.daily-quests')}
@@ -139,11 +123,10 @@ function Content() {
   return (
     <TooltipProvider delayDuration={0}>
       <div className="flex flex-grow mb-10">
-        <div className="flex items-start justify-center w-full">
+        <div className="flex items-start w-full">
           <div className="max-w-4xl space-y-3 w-full">
-            <div className="flex items-center gap-2 rounded-lg border p-2">
+            <div className="flex items-start gap-2 rounded-lg border p-2">
               <AccountSelectors
-                layout="row"
                 accounts={{
                   options: accounts,
                   value: parsedSelectedAccounts,
@@ -209,6 +192,7 @@ function Content() {
                                 count: account.rerolls,
                               })}
                             </Badge>
+                            <VBucksBadge account={account} />
                           </div>
 
                           {account.errorMessage ? (
@@ -314,7 +298,7 @@ function AutoDailyQuestsContent() {
 
   return (
     <div className="flex flex-grow">
-      <div className="flex items-start justify-center w-full">
+      <div className="flex items-start w-full">
         <Card className="max-w-2xl w-full">
           <CardContent className="space-y-4 pt-6">
             <div className="flex items-center justify-between">
@@ -384,6 +368,40 @@ function AutoDailyQuestsContent() {
         </Card>
       </div>
     </div>
+  )
+}
+
+function VBucksBadge({ account }: { account: DailyQuestsAccountData }) {
+  const { t } = useTranslation(['stw-operations'])
+
+  if (account.vbucks === undefined) {
+    return null
+  }
+
+  const questVBucks = account.earnsVBucks
+    ? account.quests
+        .flatMap((quest) => QUEST_REWARDS[quest.templateId] ?? [])
+        .filter(
+          (reward) =>
+            reward.templateId === 'AccountResource:currency_mtxswap',
+        )
+        .reduce((total, reward) => total + reward.quantity, 0)
+    : 0
+
+  return (
+    <Badge
+      variant="secondary"
+      className="gap-1 font-medium text-[11px]"
+    >
+      <VBucks amount={account.vbucks} />
+      {questVBucks > 0 && (
+        <span className="text-emerald-400">
+          {t('daily-quests.list.vbucks-after-quests', {
+            total: numberWithCommaSeparator(account.vbucks + questVBucks),
+          })}
+        </span>
+      )}
+    </Badge>
   )
 }
 

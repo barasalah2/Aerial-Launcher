@@ -4,14 +4,7 @@ import { useMemo } from 'react'
 
 import { Route as RootRoute } from '../../__root'
 
-import { HomeBreadcrumb } from '../../../components/navigations/breadcrumb/home'
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from '../../../components/ui/breadcrumb'
+import { PageTitle } from '../../../components/page-title'
 
 import { AuthorizationCodePage } from './(authorization-code)/-page'
 import { DeviceAuthPage } from './(device-auth)/-page'
@@ -55,26 +48,10 @@ function ComponentRoute() {
 
   return (
     <>
-      <Breadcrumb>
-        <BreadcrumbList>
-          <HomeBreadcrumb />
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbPage>
-              {t('accounts.title', {
-                ns: 'sidebar',
-              })}
-            </BreadcrumbPage>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbPage>{currentType.title}</BreadcrumbPage>
-          </BreadcrumbItem>
-        </BreadcrumbList>
-      </Breadcrumb>
+      <PageTitle>{currentType.title}</PageTitle>
 
       <div className="flex flex-grow">
-        <div className="flex items-center justify-center w-full">
+        <div className="flex items-start w-full">
           {currentType.component}
         </div>
       </div>

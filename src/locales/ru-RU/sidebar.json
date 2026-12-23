@@ -1,4 +1,10 @@
 {
+  "search": {
+    "title": "Поиск",
+    "placeholder": "Поиск страниц и аккаунтов",
+    "empty": "Ничего не найдено",
+    "switch-account": "Сменить аккаунт"
+  },
   "games-launcher": {
     "title": "Games Launcher"
   },

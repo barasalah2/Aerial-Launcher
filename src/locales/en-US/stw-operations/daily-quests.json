@@ -16,7 +16,8 @@
     "empty": "No data loaded yet.",
     "no-quests": "No active daily quests found.",
     "rerolls": "Rerolls: {{count}}",
-    "state": "State: {{state}}"
+    "state": "State: {{state}}",
+    "vbucks-after-quests": "→ {{total}} after quests"
   },
   "progress": {
     "empty": "Progress data not available."

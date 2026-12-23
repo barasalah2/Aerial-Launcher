@@ -1,4 +1,10 @@
 {
+  "search": {
+    "title": "搜索",
+    "placeholder": "搜索页面和账户",
+    "empty": "未找到结果",
+    "switch-account": "切换账户"
+  },
   "games-launcher": {
     "title": "Games Launcher"
   },

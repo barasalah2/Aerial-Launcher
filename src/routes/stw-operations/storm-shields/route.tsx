@@ -2,21 +2,14 @@ import type { StormShieldZoneProgress } from '../../../lib/stw/storm-shields'
 import type { StormShieldsAccountData } from '../../../types/storm-shields'
 
 import { UpdateIcon } from '@radix-ui/react-icons'
-import { createRoute } from '@tanstack/react-router'
+import { createRoute, useNavigate } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 
 import { Route as RootRoute } from '../../__root'
 
-import { HomeBreadcrumb } from '../../../components/navigations/breadcrumb/home'
+import { PageTitle } from '../../../components/page-title'
 import { AccountSelectors } from '../../../components/selectors/accounts'
 import { GoToTop } from '../../../components/go-to-top'
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from '../../../components/ui/breadcrumb'
 import { Badge } from '../../../components/ui/badge'
 import { Button } from '../../../components/ui/button'
 import { Card, CardContent } from '../../../components/ui/card'
@@ -37,35 +30,35 @@ import { Content as HomebaseNameContent } from '../homebase-name/route'
 import { Content as UnlockContent } from '../unlock/route'
 import { useStormShieldsPage } from './-hooks'
 
+const tabs = ['shields', 'homebase', 'unlock'] as const
+
 export const Route = createRoute({
   getParentRoute: () => RootRoute,
   path: '/stw-operations/storm-shields',
+  validateSearch: ({ tab }: { tab?: string }) => ({
+    tab: tabs.find((value) => value === tab) ?? 'shields',
+  }),
   component: () => {
     const { t } = useTranslation(['sidebar', 'stw-operations'])
 
+    const navigate = useNavigate()
+    const { tab } = Route.useSearch()
+
     return (
       <>
-        <Breadcrumb>
-          <BreadcrumbList>
-            <HomeBreadcrumb />
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>{t('stw-operations.title')}</BreadcrumbPage>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>
-                {t('stw-operations.options.storm-shields')}
-              </BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
+        <PageTitle>{t('stw-operations.options.storm-shields')}</PageTitle>
 
         <Tabs
-          defaultValue="shields"
+          value={tab}
+          onValueChange={(value) =>
+            navigate({
+              to: Route.fullPath,
+              search: { tab: value as typeof tab },
+            })
+          }
           className="flex flex-grow flex-col"
         >
-          <div className="flex justify-center px-2">
+          <div className="flex">
             <TabsList className="h-auto flex-wrap">
               <TabsTrigger value="shields">
                 {t('stw-operations.options.storm-shields')}
@@ -121,11 +114,10 @@ function Content() {
 
   return (
     <div className="flex flex-grow mb-10">
-      <div className="flex items-start justify-center w-full">
+      <div className="flex items-start w-full">
         <div className="max-w-4xl space-y-3 w-full">
-          <div className="flex items-center gap-2 rounded-lg border p-2">
+          <div className="flex items-start gap-2 rounded-lg border p-2">
             <AccountSelectors
-              layout="row"
               accounts={{
                 options: accounts,
                 value: parsedSelectedAccounts,

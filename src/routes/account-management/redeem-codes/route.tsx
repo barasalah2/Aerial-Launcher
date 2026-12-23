@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 
 import { Route as RootRoute } from '../../__root'
 
-import { HomeBreadcrumb } from '../../../components/navigations/breadcrumb/home'
+import { PageTitle } from '../../../components/page-title'
 import { AccountSelectors } from '../../../components/selectors/accounts'
 import {
   Accordion,
@@ -12,13 +12,6 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from '../../../components/ui/accordion'
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from '../../../components/ui/breadcrumb'
 import { Button } from '../../../components/ui/button'
 import {
   Card,
@@ -50,19 +43,7 @@ export const Route = createRoute({
 
     return (
       <>
-        <Breadcrumb>
-          <BreadcrumbList>
-            <HomeBreadcrumb />
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>{t('title')}</BreadcrumbPage>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>{t('options.redeem-codes')}</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
+        <PageTitle>{t('options.redeem-codes')}</PageTitle>
         <Content />
       </>
     )
@@ -93,8 +74,8 @@ function Content() {
 
   return (
     <div className="flex flex-grow">
-      <div className="flex items-center justify-center w-full">
-        <div className="max-w-lg space-y-4 w-full">
+      <div className="flex items-start w-full">
+        <div className="max-w-2xl space-y-4 w-full">
           <Card className="w-full">
             <CardHeader className="border-b">
               <CardDescription>{t('description')}</CardDescription>
@@ -144,7 +125,7 @@ function Content() {
             </CardFooter>
           </Card>
 
-          <div className="max-w-lg mt-5 w-full">
+          <div className="max-w-2xl mt-5 w-full">
             <Accordion
               className="flex flex-col gap-2"
               type="multiple"

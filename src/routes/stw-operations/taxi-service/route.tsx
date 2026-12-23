@@ -24,7 +24,7 @@ import { Trans, useTranslation } from 'react-i18next'
 
 import { AutomationStatusType } from '../../../config/constants/automation'
 
-import { HomeBreadcrumb } from '../../../components/navigations/breadcrumb/home'
+import { PageTitle } from '../../../components/page-title'
 import { Combobox } from '../../../components/ui/extended/combobox'
 import {
   Accordion,
@@ -32,13 +32,6 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from '../../../components/ui/accordion'
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from '../../../components/ui/breadcrumb'
 import { Button } from '../../../components/ui/button'
 import {
   Card,
@@ -75,21 +68,7 @@ export const Route = createRoute({
 
     return (
       <>
-        <Breadcrumb>
-          <BreadcrumbList>
-            <HomeBreadcrumb />
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>{t('stw-operations.title')}</BreadcrumbPage>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>
-                {t('stw-operations.options.taxi-service')}
-              </BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
+        <PageTitle>{t('stw-operations.options.taxi-service')}</PageTitle>
         <Content />
       </>
     )
@@ -146,7 +125,7 @@ export function Content() {
       <div className="flex flex-grow">
         <div className="flex flex-col items-center justify-center mb-14 w-full">
           <Card
-            className="max-w-lg w-full"
+            className="max-w-2xl w-full"
             id="selector-card"
           >
             <CardHeader className="border-b">
@@ -252,7 +231,7 @@ export function Content() {
             </CardContent>
           </Card>
 
-          <div className="gap-4 grid grid-cols-2 max-w-lg mt-5 w-full">
+          <div className="gap-4 grid grid-cols-2 max-w-2xl mt-5 w-full">
             {accounts.map((account) => {
               const current = selectedAccounts[account.accountId]
               const isLoading =

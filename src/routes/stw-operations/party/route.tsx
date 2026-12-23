@@ -3,19 +3,9 @@ import { useTranslation } from 'react-i18next'
 
 import { Route as RootRoute } from '../../__root'
 
-import { HomeBreadcrumb } from '../../../components/navigations/breadcrumb/home'
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from '../../../components/ui/breadcrumb'
-import { KickAllPartyCard } from './-kick-all-party'
-import { ClaimRewardsCard } from './-claim-rewards'
-import { FriendRequestCard } from './-friend-request'
+import { PageTitle } from '../../../components/page-title'
 import { InviteCard } from './-invite'
-import { LeavePartyCard } from './-leave-party'
+import { PartyActionsCard } from './-party-actions'
 import { PartyStatusCard } from './-status'
 
 import { useClaimedRewardsNotifications } from './-hooks'
@@ -33,31 +23,12 @@ export function RouteComponent() {
 
   return (
     <>
-      <Breadcrumb>
-        <BreadcrumbList>
-          <HomeBreadcrumb />
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbPage>{t('stw-operations.title')}</BreadcrumbPage>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbPage>
-              {t('stw-operations.options.party')}
-            </BreadcrumbPage>
-          </BreadcrumbItem>
-        </BreadcrumbList>
-      </Breadcrumb>
+      <PageTitle>{t('stw-operations.options.party')}</PageTitle>
 
-      <div className="flex items-start justify-center w-full">
-        <div className="flex w-full max-w-lg flex-col items-stretch gap-2">
+      <div className="flex items-start w-full">
+        <div className="flex w-full max-w-2xl flex-col items-stretch gap-2">
           <PartyStatusCard />
-          <KickAllPartyCard />
-          <LeavePartyCard />
-          <div className="flex gap-2">
-            <ClaimRewardsCard />
-            <FriendRequestCard />
-          </div>
+          <PartyActionsCard />
           <InviteCard />
         </div>
       </div>

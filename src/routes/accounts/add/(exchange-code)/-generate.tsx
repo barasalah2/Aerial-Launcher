@@ -28,7 +28,7 @@ export function GenerateExchangeCodePage() {
 
   return (
     <>
-      <Card className="max-w-sm w-full">
+      <Card className="max-w-md w-full">
         <CardContent className="grid gap-4 pt-6">
           <CardDescription>
             <Trans

@@ -1,7 +1,12 @@
+import type { AccountData } from '../../../types/accounts'
+
 import { useTranslation } from 'react-i18next'
 import { useShallow } from 'zustand/react/shallow'
 
-import { useAccountSelectorData } from '../../../components/selectors/accounts/hooks'
+import {
+  useAccountSelectorData,
+  useLoadOnOpen,
+} from '../../../components/selectors/accounts/hooks'
 
 import {
   useGetStormShieldsActions,
@@ -43,6 +48,21 @@ export function useStormShieldsPage() {
   const fetchButtonIsDisabled =
     isSelectedEmpty || isLoading || !areThereAccounts
 
+  const load = (selected: Array<AccountData>) => {
+    setLoading(true)
+    window.electronAPI.requestStormShields(selected)
+  }
+
+  useLoadOnOpen({
+    accounts,
+    isPending: results.length <= 0 && !isLoading,
+    isSelectedEmpty,
+
+    getAccounts,
+    load,
+    updateAccounts: stormShieldsUpdateAccounts,
+  })
+
   const handleFetch = () => {
     if (fetchButtonIsDisabled) {
       return
@@ -60,8 +80,7 @@ export function useStormShieldsPage() {
       return
     }
 
-    setLoading(true)
-    window.electronAPI.requestStormShields(selected)
+    load(selected)
   }
 
   return {

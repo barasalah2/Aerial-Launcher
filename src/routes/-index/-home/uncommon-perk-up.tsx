@@ -4,7 +4,6 @@ import { Collection } from '@discordjs/collection'
 import { useTranslation } from 'react-i18next'
 
 import { RewardIcon } from '../../../components/reward-icon'
-import { EmptySection } from '../-components/-empty'
 import {
   MissionItem,
   MissionsContainer,
@@ -21,6 +20,10 @@ export function UncommonPerkUpSection({
 }) {
   const { t } = useTranslation(['alerts'])
 
+  if (data.size <= 0) {
+    return null
+  }
+
   return (
     <section aria-labelledby="title-uncommon-perks">
       <TitleSection
@@ -36,49 +39,47 @@ export function UncommonPerkUpSection({
           )
         </span>
       </TitleSection>
-      <EmptySection total={data.size}>
-        <MissionsContainer>
-          {data.map((mission) => {
-            const alert = mission.ui.alert.rewards.find((reward) =>
-              reward.itemId.includes('alteration_upgrade_uc')
-            )
-            const reward = mission.ui.mission.rewards.find((reward) =>
-              reward.itemId.includes('alteration_upgrade_uc')
-            )
-            const baseReward = alert ?? reward
+      <MissionsContainer>
+        {data.map((mission) => {
+          const alert = mission.ui.alert.rewards.find((reward) =>
+            reward.itemId.includes('alteration_upgrade_uc')
+          )
+          const reward = mission.ui.mission.rewards.find((reward) =>
+            reward.itemId.includes('alteration_upgrade_uc')
+          )
+          const baseReward = alert ?? reward
 
-            if (!baseReward) {
-              return null
-            }
+          if (!baseReward) {
+            return null
+          }
 
-            const quantity =
-              baseReward.quantity > 1
-                ? // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                  (baseReward as any).isBad !== undefined
-                  ? `${numberWithCommaSeparator(baseReward.quantity)}x`
-                  : numberWithCommaSeparator(baseReward.quantity)
-                : null
+          const quantity =
+            baseReward.quantity > 1
+              ? // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                (baseReward as any).isBad !== undefined
+                ? `${numberWithCommaSeparator(baseReward.quantity)}x`
+                : numberWithCommaSeparator(baseReward.quantity)
+              : null
 
-            return (
-              <MissionItem
-                data={mission}
-                key={mission.raw.mission.missionGuid}
-              >
-                <>
-                  <RewardIcon
-                    src={baseReward.imageUrl}
-                    fallback={baseReward.fallbackUrl}
-                    title={baseReward.name}
-                    className="img-type"
-                  />
-                  {quantity}
-                  <Modifiers data={mission.ui.mission.modifiers} />
-                </>
-              </MissionItem>
-            )
-          })}
-        </MissionsContainer>
-      </EmptySection>
+          return (
+            <MissionItem
+              data={mission}
+              key={mission.raw.mission.missionGuid}
+            >
+              <>
+                <RewardIcon
+                  src={baseReward.imageUrl}
+                  fallback={baseReward.fallbackUrl}
+                  title={baseReward.name}
+                  className="img-type"
+                />
+                {quantity}
+                <Modifiers data={mission.ui.mission.modifiers} />
+              </>
+            </MissionItem>
+          )
+        })}
+      </MissionsContainer>
     </section>
   )
 }

@@ -16,6 +16,8 @@ import {
   LoadHomeWorldInfo,
   LoadWorldInfoData,
 } from './bootstrap/components/advanced-mode/load-world-info'
+import { LoadBanStatus } from './bootstrap/components/load-ban-status'
+import { LoadVBucksInformation } from './bootstrap/components/load-vbucks-information'
 import { LoadAccounts } from './bootstrap/components/load-accounts'
 import { LoadAutoLlamas } from './bootstrap/components/load-auto-llamas'
 import { LoadAutomation } from './bootstrap/components/load-automation'
@@ -75,6 +77,8 @@ root.render(
       <LoadDqWeapons />
       <LoadStormShields />
       <LoadAccountInfo />
+      <LoadBanStatus />
+      <LoadVBucksInformation />
       <LoadAlertsDoneCheck />
       <LoadCloudStorage />
       <LoadAccountExport />

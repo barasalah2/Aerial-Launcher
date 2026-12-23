@@ -347,7 +347,6 @@ export enum ElectronAPIEventKeys {
   ItemShopGiftHistoryResponse = 'item-shop:gifts:response',
   ItemShopAccountsRequest = 'item-shop:accounts:request',
   ItemShopAccountResponse = 'item-shop:account:response',
-  ItemShopAccountsDone = 'item-shop:accounts:done',
   ItemShopCreatorCode = 'item-shop:creator-code',
   ItemShopCreatorCodeResult = 'item-shop:creator-code:result',
   ItemShopPurchase = 'item-shop:purchase',

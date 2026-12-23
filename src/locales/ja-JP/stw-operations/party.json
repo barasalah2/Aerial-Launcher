@@ -1,5 +1,6 @@
 {
   "kick": {
+    "single-account": "パーティー全員のキックは一度に1つのアカウントでのみ使えます。",
     "form": {
       "submit-button": "全員キック"
     },

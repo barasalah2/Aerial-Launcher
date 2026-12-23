@@ -30,7 +30,7 @@ export function ExchangeCodePage() {
   const { form, isSubmitting, selected, onSubmit } = useSetupForm()
 
   return (
-    <div className="flex flex-col gap-8 justify-center max-w-sm w-full">
+    <div className="flex flex-col gap-8 justify-center max-w-md w-full">
       {selected && (
         <>
           <GenerateExchangeCodePage />
@@ -45,7 +45,7 @@ export function ExchangeCodePage() {
       <Form {...form}>
         <form
           onSubmit={form.handleSubmit(onSubmit)}
-          className="max-w-sm w-full"
+          className="max-w-md w-full"
         >
           <Card className="w-full">
             <CardContent className="grid gap-4 pt-6">

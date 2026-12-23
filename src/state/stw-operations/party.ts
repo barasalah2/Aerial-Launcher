@@ -11,10 +11,14 @@ export type PartyCommonSelectorState = {
   setValue: (value: Array<ComboboxOption>) => void
 }
 
-export type PartyWithClaimState = PartyCommonSelectorState & {
+export type PartyActionsState = {
+  accounts: Array<string>
   claimState: boolean
+  tags: Array<string>
 
   changeClaimState: (claimState: boolean) => void
+  updateAccounts: (accountIds: Array<string>) => void
+  updateTags: (tags: Array<string>) => void
 }
 
 export type PartyFriends = {
@@ -24,20 +28,15 @@ export type PartyFriends = {
   syncFriends: (friends: FriendRecord) => void
 }
 
-export const useClaimRewardsSelectorStore =
-  create<PartyCommonSelectorState>()((set) => ({
-    value: [],
-
-    setValue: (value) => set({ value }),
-  }))
-
-export const useKickAllPartySelectorStore = create<PartyWithClaimState>()(
+export const usePartyActionsStore = create<PartyActionsState>()(
   (set) => ({
+    accounts: [],
     claimState: false,
-    value: [],
+    tags: [],
 
     changeClaimState: (claimState) => set({ claimState }),
-    setValue: (value) => set({ value }),
+    updateAccounts: (accounts) => set({ accounts }),
+    updateTags: (tags) => set({ tags }),
   })
 )
 
@@ -47,23 +46,6 @@ export const useInviteFriendsSelectorStore =
 
     setValue: (value) => set({ value }),
   }))
-
-export const useSendFriendRequestSelectorStore =
-  create<PartyCommonSelectorState>()((set) => ({
-    value: [],
-
-    setValue: (value) => set({ value }),
-  }))
-
-export const useLeavePartySelectorStore = create<PartyWithClaimState>()(
-  (set) => ({
-    claimState: false,
-    value: [],
-
-    changeClaimState: (claimState) => set({ claimState }),
-    setValue: (value) => set({ value }),
-  })
-)
 
 export const usePartyFriendsStore = create<PartyFriends>()((set, get) => ({
   friends: {},

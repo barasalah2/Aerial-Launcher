@@ -1,7 +1,6 @@
 {
   "title": "Sklep",
-  "description": "Przeglądaj aktualny sklep, nakładaj kod twórcy na wybrane konta, kupuj przedmioty i wysyłaj podarunki.",
-  "load": "Wczytaj sklep",
+  "load": "Odśwież sklep",
   "search": "Szukaj przedmiotów lub ceny",
   "section-all": "Wszystkie sekcje",
   "types": "Typy przedmiotów",
@@ -9,6 +8,7 @@
   "includes": "Przedmioty w ofercie: {{total}}",
   "results": "{{shown}} z {{total}} przedmiotów",
   "clear-filters": "Wyczyść filtry",
+  "new-today": "Nowe dzisiaj",
   "sort": {
     "label": "Sortuj według",
     "section": "Sekcja sklepu",
@@ -18,7 +18,7 @@
     "price-high": "Cena: od najwyższej",
     "name": "Nazwa A–Z"
   },
-  "empty": "Brak przedmiotów. Wybierz konta i wczytaj sklep.",
+  "empty": "Nie udało się wczytać sklepu. Dodaj konto i odśwież.",
   "empty-filter": "Brak przedmiotów dla tego filtra.",
   "show-more": "Pokaż więcej (zostało {{count}})",
   "expiration": "Zmiana {{time}}",
@@ -26,7 +26,7 @@
   "leaves-soon": "Wkrótce znika",
   "shop-date": "Sklep z {{date}}",
   "from-cache": "z pamięci",
-  "new-shop-available": "Jest nowy sklep. Wczytaj sklep, żeby go pobrać.",
+  "new-shop-available": "Jest nowy sklep. Odśwież, żeby go wczytać.",
   "gift-notification": "Wysłano {{item}} z {{from}} do {{to}} ({{price}} V) · kod {{code}}",
   "vbucks": "{{amount}} V-Dolców",
   "creator": {
@@ -43,8 +43,6 @@
   "gift": "Podarunek",
   "confirm-buy": "Kup {{name}}",
   "confirm-gift": "Wyślij {{name}}",
-  "price": "{{price}} V-Dolców",
-  "accounts": "Kupujący",
   "receiver": "Odbiorca",
   "receiver-search": "Szukaj gracza",
   "message": "Wiadomość",
@@ -56,7 +54,9 @@
     "left": "Nie ma już w sklepie",
     "remove": "Usuń z listy",
     "later": "Później",
-    "open-shop": "Otwórz sklep"
+    "open-shop": "Otwórz sklep",
+    "home-title": "Do podarowania",
+    "save": "Zapisz do podarowania"
   },
   "gift-check": {
     "checking": "Sprawdzanie, czy gracz może to otrzymać...",
@@ -65,12 +65,26 @@
     "partly-owned": "Gracz posiada już część tego zestawu",
     "gifts-disabled": "Gracz ma wyłączone podarunki",
     "not-friend": "Zbyt krótka znajomość z tym graczem, żeby wysłać podarunek",
-    "unknown": "Epic nie potwierdził tego podarunku ({{error}})"
+    "unknown": "Epic nie potwierdził tego podarunku ({{error}})",
+    "loading": "Sprawdzanie salda...",
+    "no-balance": "Nie udało się sprawdzić salda tego konta",
+    "short": "Brakuje {{amount}} V-Dolców",
+    "cannot-gift": "To konto nie może wysyłać podarunków"
   },
   "not-giftable": "Tego przedmiotu nie da się wysłać w prezencie",
   "purchase-success": "Kupiono na {{count}} kont(ach)",
   "purchase-error": "Zakup nie powiódł się na części kont",
-  "gift-success": "Podarunek wysłany z {{count}} kont(a)",
-  "gift-error": "Podarunek nie powiódł się na części kont",
-  "owned-vbucks": "{{name}}: {{amount}} V"
+  "gift-error": "Podarunek nie został wysłany ({{error}})",
+  "owned-vbucks": "{{name}}: {{amount}} V",
+  "can-afford_one": "Stać {{count}} konto",
+  "can-afford_few": "Stać {{count}} konta",
+  "can-afford_many": "Stać {{count}} kont",
+  "can-afford_other": "Stać {{count}} konta",
+  "pick-sender": "Zapłać z konta",
+  "pick-buyers": "Kup na kontach",
+  "gift-summary": "Z {{from}} do {{to}}",
+  "buy-summary_one": "Na {{count}} koncie",
+  "buy-summary_few": "Na {{count}} kontach",
+  "buy-summary_many": "Na {{count}} kontach",
+  "buy-summary_other": "Na {{count}} konta"
 }

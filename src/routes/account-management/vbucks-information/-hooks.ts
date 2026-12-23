@@ -1,7 +1,11 @@
-import { useTranslation } from 'react-i18next'
-import { useEffect } from 'react'
+import type { AccountData } from '../../../types/accounts'
 
-import { useAccountSelectorData } from '../../../components/selectors/accounts/hooks'
+import { useTranslation } from 'react-i18next'
+
+import {
+  useAccountSelectorData,
+  useLoadOnOpen,
+} from '../../../components/selectors/accounts/hooks'
 
 import { VBucksInformationData } from '../../../state/management/vbucks-information'
 
@@ -59,18 +63,22 @@ export function useVBucksInformationData() {
 
   const isDisabledForm = isSelectedEmpty || isLoading || !areThereAccounts
 
-  useEffect(() => {
-    const listener = window.electronAPI.getVBucksInformationNotification(
-      async (data) => {
-        vbucksInformationUpdateLoading(false)
-        vbucksInformationUpdateData(data)
-      }
-    )
+  const load = (selected: Array<AccountData>) => {
+    vbucksInformationUpdateLoading(true)
+    vbucksInformationUpdateData({}, true)
 
-    return () => {
-      listener.removeListener()
-    }
-  }, [])
+    window.electronAPI.getVBucksInformation(selected)
+  }
+
+  useLoadOnOpen({
+    accounts,
+    isPending: parsedData.length <= 0 && !isLoading,
+    isSelectedEmpty,
+
+    getAccounts,
+    load,
+    updateAccounts: vbucksInformationUpdateAccounts,
+  })
 
   const handleGetInfo = () => {
     if (isDisabledForm) {
@@ -85,10 +93,7 @@ export function useVBucksInformationData() {
       return
     }
 
-    vbucksInformationUpdateLoading(true)
-    vbucksInformationUpdateData({}, true)
-
-    window.electronAPI.getVBucksInformation(selectedAccounts)
+    load(selectedAccounts)
   }
 
   return {

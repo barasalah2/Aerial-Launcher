@@ -1,19 +1,21 @@
+import type { ItemShopOffer } from '../../../types/item-shop'
+
 import { Gift, Heart } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
+import { ShopOfferImage } from '../../../components/item-shop/offer-image'
 import { Badge } from '../../../components/ui/badge'
 import { Button } from '../../../components/ui/button'
+import { VBucks } from '../../../components/vbucks'
 
 import { OfferContents } from './-offer-contents'
-import { ShopOfferImage } from './-offer-image'
 
 import { useGiftRemindersStore } from '../../../state/stw-operations/gift-reminders'
+import { useItemShopStore } from '../../../state/stw-operations/item-shop'
 
 import { numberWithCommaSeparator } from '../../../lib/parsers/numbers'
 import { cn } from '../../../lib/utils'
-
-import type { ItemShopOffer } from '../../../types/item-shop'
 
 function remainingLabel(outDate: string | null | undefined, now: number) {
   if (!outDate) {
@@ -50,16 +52,10 @@ function remainingLabel(outDate: string | null | undefined, now: number) {
 
 export function OfferGrid({
   offers,
-  disabled,
   catalogExpiration,
-  onBuy,
-  onGift,
 }: {
   offers: Array<ItemShopOffer>
-  disabled: boolean
-  catalogExpiration?: string | null
-  onBuy: (offer: ItemShopOffer) => void
-  onGift: (offer: ItemShopOffer) => void
+  catalogExpiration: string | null
 }) {
   const [now, setNow] = useState(() => Date.now())
 
@@ -74,16 +70,12 @@ export function OfferGrid({
   }, [])
 
   return (
-    <div className="grid gap-2 grid-cols-2 sm:grid-cols-3">
+    <div className="gap-3 grid grid-cols-[repeat(auto-fill,minmax(10.5rem,1fr))]">
       {offers.map((offer) => (
         <OfferCard
           key={offer.offerId}
           offer={offer}
-          disabled={disabled}
-          now={now}
-          catalogExpiration={catalogExpiration}
-          onBuy={() => onBuy(offer)}
-          onGift={() => onGift(offer)}
+          remaining={remainingLabel(offer.outDate || catalogExpiration, now)}
         />
       ))}
     </div>
@@ -92,21 +84,20 @@ export function OfferGrid({
 
 function OfferCard({
   offer,
-  disabled,
-  now,
-  catalogExpiration,
-  onBuy,
-  onGift,
+  remaining,
 }: {
   offer: ItemShopOffer
-  disabled: boolean
-  now: number
-  catalogExpiration?: string | null
-  onBuy: () => void
-  onGift: () => void
+  remaining: string | null
 }) {
   const { t } = useTranslation(['stw-operations'])
-  const remaining = remainingLabel(offer.outDate || catalogExpiration, now)
+  const isActing = useItemShopStore((state) => state.isActing)
+  const setCheckout = useItemShopStore((state) => state.setCheckout)
+  const payers = useItemShopStore(
+    (state) =>
+      Object.values(state.accountInfo).filter(
+        (info) => !info.error && info.vbucks >= offer.price
+      ).length
+  )
   const isReminder = useGiftRemindersStore((state) =>
     state.reminders.some((item) => item.offerId === offer.offerId)
   )
@@ -116,22 +107,40 @@ function OfferCard({
   )
 
   return (
-    <article
-      className={cn(
-        'relative flex flex-col border rounded-lg overflow-hidden bg-muted/20',
-        rarityBorder(offer.rarity)
-      )}
-    >
-      {offer.isBundle && (
-        <Badge className="absolute bg-amber-400 hover:bg-amber-400 left-1.5 px-2 text-[11px] text-black top-1.5">
-          {t('item-shop.bundle')}
-        </Badge>
-      )}
+    <article className="bg-muted/20 border flex flex-col overflow-hidden relative rounded-xl transition-colors hover:border-muted-foreground/40">
+      <ShopOfferImage
+        src={offer.imageUrl}
+        className={cn(
+          'aspect-[4/3] bg-gradient-to-b from-transparent',
+          rarityGradient(offer.rarity)
+        )}
+      />
+      <div className="absolute flex gap-1 left-2 top-2">
+        {offer.isBundle && (
+          <Badge className="bg-amber-400 hover:bg-amber-400 px-2 text-[11px] text-black">
+            {t('item-shop.bundle')}
+          </Badge>
+        )}
+        {remaining && (
+          <Badge
+            className="bg-black/60 px-2 text-[11px]"
+            variant="secondary"
+            title={t(
+              remaining === 'soon'
+                ? 'item-shop.leaves-soon'
+                : 'item-shop.leaves',
+              { time: remaining }
+            )}
+          >
+            {remaining === 'soon' ? t('item-shop.leaves-soon') : remaining}
+          </Badge>
+        )}
+      </div>
       {offer.giftable && (
         <button
-          className="absolute bg-black/50 hover:bg-black/80 p-1.5 right-1.5 rounded-full top-1.5"
+          className="absolute bg-black/50 hover:bg-black/80 p-1.5 right-2 rounded-full top-2"
           type="button"
-          title={t('item-shop.gift-reminders.title')}
+          title={t('item-shop.gift-reminders.save')}
           aria-pressed={isReminder}
           onClick={() =>
             isReminder ? removeReminder(offer.offerId) : addReminder(offer)
@@ -145,48 +154,50 @@ function OfferCard({
           />
         </button>
       )}
-      <ShopOfferImage
-        src={offer.imageUrl}
-        className="h-28 w-full object-contain"
-      />
-      <div className="flex flex-1 flex-col gap-1 p-2">
-        <div className="font-medium leading-tight text-sm truncate">
+      <div className="flex flex-1 flex-col gap-1 p-2.5">
+        <div
+          className="font-medium leading-tight text-sm truncate"
+          title={offer.title}
+        >
           {offer.title}
         </div>
         <div className="text-[11px] text-muted-foreground truncate">
           {offer.type} · {offer.section}
         </div>
-        <div className="text-xs">
-          {t('item-shop.price', {
-            price: numberWithCommaSeparator(offer.price),
-          })}
-        </div>
-        {remaining ? (
-          <div className="text-[11px] text-muted-foreground">
-            {remaining === 'soon'
-              ? t('item-shop.leaves-soon')
-              : t('item-shop.leaves', { time: remaining })}
-          </div>
-        ) : null}
         {offer.items && <OfferContents items={offer.items} />}
-        <div className="flex gap-1 mt-auto pt-1">
+        <div className="flex flex-wrap gap-x-1.5 items-center mt-auto pt-1 text-sm">
+          <VBucks
+            amount={offer.price}
+            className="font-semibold"
+          />
+          {offer.regularPrice > offer.price && (
+            <span className="line-through text-muted-foreground text-xs">
+              {numberWithCommaSeparator(offer.regularPrice)}
+            </span>
+          )}
+          <span className="ml-auto text-[11px] text-muted-foreground">
+            {t('item-shop.can-afford', { count: payers })}
+          </span>
+        </div>
+        <div className="flex gap-1.5 pt-1">
           <Button
             size="sm"
             className="flex-1 h-8"
-            onClick={onBuy}
-            disabled={disabled || !offer.offerId}
+            onClick={() => setCheckout({ kind: 'purchase', offer })}
+            disabled={isActing}
           >
             {t('item-shop.buy')}
           </Button>
           <Button
             size="sm"
-            variant="outline"
-            className="h-8 px-2"
-            onClick={onGift}
-            disabled={disabled || !offer.giftable}
-            title={t('item-shop.gift')}
+            variant="secondary"
+            className="flex-1 gap-1.5 h-8"
+            onClick={() => setCheckout({ kind: 'gift', offer })}
+            disabled={isActing || !offer.giftable}
+            title={offer.giftable ? undefined : t('item-shop.not-giftable')}
           >
             <Gift className="size-3.5" />
+            {t('item-shop.gift')}
           </Button>
         </div>
       </div>
@@ -194,24 +205,24 @@ function OfferCard({
   )
 }
 
-function rarityBorder(rarity: string) {
+function rarityGradient(rarity: string) {
   const value = rarity.toLowerCase()
 
   if (value.includes('mythic') || value.includes('legendary')) {
-    return 'border-amber-400/70'
+    return 'to-amber-500/30'
   }
 
   if (value.includes('epic')) {
-    return 'border-purple-400/70'
-  }
-
-  if (value.includes('rare')) {
-    return 'border-sky-400/70'
+    return 'to-purple-500/30'
   }
 
   if (value.includes('uncommon')) {
-    return 'border-green-400/70'
+    return 'to-green-500/30'
   }
 
-  return 'border-border'
+  if (value.includes('rare')) {
+    return 'to-sky-500/30'
+  }
+
+  return 'to-muted-foreground/20'
 }

@@ -27,7 +27,10 @@ export const Route = createRoute({
   getParentRoute: () => RootRoute,
   path: '/stw-operations/auto-llamas',
   beforeLoad: () => {
-    throw redirect({ to: '/stw-operations/llama-manager' })
+    throw redirect({
+      to: '/stw-operations/llama-manager',
+      search: { tab: 'auto' },
+    })
   },
   component: () => null,
 })
@@ -66,8 +69,8 @@ export function Content() {
   return (
     <>
       <div className="flex flex-grow">
-        <div className="flex flex-col items-center justify-center w-full">
-          <Card className="max-w-lg w-full">
+        <div className="flex flex-col items-start w-full">
+          <Card className="max-w-2xl w-full">
             <CardHeader
               className="border-b"
               id="llamas-card-header"
@@ -189,7 +192,7 @@ export function Content() {
             </CardContent>
           </Card>
 
-          <div className="gap-4 grid grid-cols-2 max-w-lg mt-5 w-full max-[992px]:mb-14">
+          <div className="gap-4 grid grid-cols-2 max-w-2xl mt-5 w-full max-[992px]:mb-14">
             {accounts.map((account) => {
               const current = selectedAccounts[account.accountId]
 

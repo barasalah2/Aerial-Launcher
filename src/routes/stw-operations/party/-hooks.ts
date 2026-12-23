@@ -3,7 +3,6 @@ import type {
   ComboboxOption,
   ComboboxProps,
 } from '../../../components/ui/extended/combobox/hooks'
-import type { PartyCommonSelectorState } from '../../../state/stw-operations/party'
 import type { AccountData } from '../../../types/accounts'
 import type {
   PartyIncomingFriendRequest,
@@ -14,90 +13,26 @@ import { useTranslation } from 'react-i18next'
 import { useEffect, useRef, useState } from 'react'
 
 import { useGetAccounts } from '../../../hooks/accounts'
-import { useGetGroups } from '../../../hooks/groups'
 import { useClaimedRewards } from '../../../hooks/stw-operations/claimed-rewards'
 import {
   useInviteFriendsForm,
   usePartyFriendsForm,
-  useSendFriendRequestForm,
 } from '../../../hooks/stw-operations/party'
 
-import { checkIfCustomDisplayNameIsValid } from '../../../lib/validations/properties'
 import { toast } from '../../../lib/notifications'
-import {
-  // localeCompareForSorting,
-  parseCustomDisplayName,
-} from '../../../lib/utils'
-
-export function useComboboxAccounts({
-  value,
-}: Pick<PartyCommonSelectorState, 'value'>) {
-  const { accountsArray } = useGetAccounts()
-  const { getGroupTagsByAccountId } = useGetGroups()
-
-  const hasValues = value.length > 0
-
-  const options: Array<ComboboxOption> = accountsArray.map((account) => {
-    const _keys: Array<string> = [account.displayName]
-    const provider = account.provider ?? ''
-    const tags = getGroupTagsByAccountId(account.accountId)
-
-    if (checkIfCustomDisplayNameIsValid(account.customDisplayName)) {
-      _keys.push(account.customDisplayName)
-    }
-
-    if (provider !== '') {
-      _keys.push(provider)
-    }
-
-    if (tags.length > 0) {
-      tags.forEach((tagName) => {
-        _keys.push(tagName)
-      })
-    }
-
-    return {
-      label: parseCustomDisplayName(account)!,
-      value: account.accountId,
-      keywords: _keys,
-    }
-  })
-
-  const customFilter: ComboboxProps['customFilter'] = (
-    _value,
-    search,
-    keywords
-  ) => {
-    const _search = search.toLowerCase().trim()
-    const _keys =
-      keywords &&
-      keywords.some((keyword) =>
-        keyword.toLowerCase().trim().includes(_search)
-      )
-
-    return _keys ? 1 : 0
-  }
-
-  return {
-    hasValues,
-    options,
-
-    customFilter,
-  }
-}
 
 export function useKickActions({
+  accounts,
   callbackName,
   claimState,
-  value,
 }: {
+  accounts: Array<AccountData>
   callbackName: 'notificationKick' | 'notificationLeave'
   claimState: boolean
-  value: Array<ComboboxOption>
 }) {
   const { t } = useTranslation(['stw-operations'])
 
-  const { accountsArray, accountList } = useGetAccounts()
+  const { accountsArray } = useGetAccounts()
   const [isPending, setIsPending] = useState(false)
 
   useEffect(() => {
@@ -119,14 +54,6 @@ export function useKickActions({
   }, [])
 
   const onKick = (isMulti?: true) => () => {
-    if (isPending) {
-      return
-    }
-
-    const accounts = value
-      .map((option) => accountList[option.value])
-      .filter((account) => account !== undefined)
-
     setIsPending(true)
 
     if (accounts.length > 0) {
@@ -150,13 +77,12 @@ export function useKickActions({
 }
 
 export function useClaimActions({
-  value,
+  accounts,
 }: {
-  value: Array<ComboboxOption>
+  accounts: Array<AccountData>
 }) {
   const { t } = useTranslation(['stw-operations'])
 
-  const { accountList } = useGetAccounts()
   const [isPending, setIsPending] = useState(false)
 
   useEffect(() => {
@@ -174,14 +100,6 @@ export function useClaimActions({
   }, [])
 
   const onClaim = () => {
-    if (isPending) {
-      return
-    }
-
-    const accounts = value
-      .map((option) => accountList[option.value])
-      .filter((account) => account !== undefined)
-
     if (accounts.length > 0) {
       setIsPending(true)
 
@@ -387,13 +305,13 @@ export function useInviteActions({
   }
 }
 
-export function useFriendRequestActions() {
+export function useFriendRequestActions({
+  accounts,
+}: {
+  accounts: Array<AccountData>
+}) {
   const { t } = useTranslation(['stw-operations', 'general'])
   const { accountList } = useGetAccounts()
-  const { hasValues, setValue, value } = useSendFriendRequestForm()
-  const { customFilter, options } = useComboboxAccounts({
-    value,
-  })
 
   const [dialogOpen, setDialogOpen] = useState(false)
   const [sheetTab, setSheetTab] = useState<'search' | 'incoming'>('search')
@@ -414,10 +332,6 @@ export function useFriendRequestActions() {
   >(null)
   const incomingLoadedRef = useRef(false)
 
-  const selectedAccounts = value
-    .map((option) => accountList[option.value])
-    .filter((account) => account !== undefined)
-
   const isBusy =
     isSearching ||
     pendingAccountId !== null ||
@@ -426,7 +340,7 @@ export function useFriendRequestActions() {
   const inputSearchButtonIsDisabled =
     isBusy ||
     inputSearchDisplayName.trim() === '' ||
-    selectedAccounts.length <= 0
+    accounts.length <= 0
 
   useEffect(() => {
     const listener = window.electronAPI.notificationLookupPartyPlayer(
@@ -462,10 +376,6 @@ export function useFriendRequestActions() {
           )
         }
 
-        const accounts = value
-          .map((option) => accountList[option.value])
-          .filter((account) => account !== undefined)
-
         if (accounts.length > 0 && inputSearchDisplayName.trim() !== '') {
           setIsSearching(true)
           window.electronAPI.lookupPartyPlayer(
@@ -484,7 +394,7 @@ export function useFriendRequestActions() {
     return () => {
       listener.removeListener()
     }
-  }, [accountList, inputSearchDisplayName, t, value])
+  }, [accounts, inputSearchDisplayName, t])
 
   useEffect(() => {
     const listener = window.electronAPI.notificationIncomingFriendRequests(
@@ -516,7 +426,7 @@ export function useFriendRequestActions() {
     setIsSearching(true)
     setSearchedUser(null)
     window.electronAPI.lookupPartyPlayer(
-      selectedAccounts,
+      accounts,
       inputSearchDisplayName
     )
   }
@@ -551,12 +461,12 @@ export function useFriendRequestActions() {
   }
 
   const loadIncomingRequests = () => {
-    if (selectedAccounts.length <= 0) {
+    if (accounts.length <= 0) {
       return
     }
 
     setIsIncomingLoading(true)
-    window.electronAPI.requestIncomingFriendRequests(selectedAccounts)
+    window.electronAPI.requestIncomingFriendRequests(accounts)
   }
 
   const handleSheetTabChange = (tab: 'search' | 'incoming') => {
@@ -596,22 +506,17 @@ export function useFriendRequestActions() {
   }
 
   return {
-    customFilter,
     dialogOpen,
-    hasValues,
     incomingRequests,
     inputSearchButtonIsDisabled,
     inputSearchDisplayName,
     isBusy,
     isIncomingLoading,
     isSearching,
-    options,
     pendingAccountId,
     pendingIncomingKey,
     searchedUser,
-    selectedAccounts,
     sheetTab,
-    value,
 
     handleAcceptIncoming,
     handleAccountAction,
@@ -620,6 +525,5 @@ export function useFriendRequestActions() {
     handleSearchUser,
     handleSheetTabChange,
     setDialogOpen,
-    setValue,
   }
 }

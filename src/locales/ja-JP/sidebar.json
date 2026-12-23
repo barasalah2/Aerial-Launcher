@@ -1,4 +1,10 @@
 {
+  "search": {
+    "title": "検索",
+    "placeholder": "ページとアカウントを検索",
+    "empty": "見つかりませんでした",
+    "switch-account": "アカウントを切り替え"
+  },
   "current-alerts": "現在のアラート",
   "stw-operations": {
     "title": "STW操作",

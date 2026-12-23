@@ -6,16 +6,9 @@ import { useTranslation } from 'react-i18next'
 
 import { Route as RootRoute } from '../../__root'
 
-import { HomeBreadcrumb } from '../../../components/navigations/breadcrumb/home'
+import { PageTitle } from '../../../components/page-title'
 import { AccountSelectors } from '../../../components/selectors/accounts'
 import { GoToTop } from '../../../components/go-to-top'
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from '../../../components/ui/breadcrumb'
 import { Button } from '../../../components/ui/button'
 import {
   Card,
@@ -87,21 +80,9 @@ export const Route = createRoute({
 
     return (
       <>
-        <Breadcrumb>
-          <BreadcrumbList>
-            <HomeBreadcrumb />
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>{t('stw-operations.title')}</BreadcrumbPage>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>
-                {t('stw-operations.options.collection-book')}
-              </BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
+        <PageTitle>
+          {t('stw-operations.options.collection-book')}
+        </PageTitle>
         <Content />
       </>
     )
@@ -167,15 +148,9 @@ function Content() {
   return (
     <>
       <div className="flex flex-grow">
-        <div className="flex flex-col gap-4 items-center w-full px-2">
+        <div className="flex flex-col gap-4 w-full">
           <Card className="max-w-5xl w-full shadow-sm" id="collection-book-card">
             <CardHeader className="border-b space-y-2">
-              <CardTitle className="flex gap-2 items-center text-lg">
-                <span className="bg-primary/10 flex p-1.5 rounded-md">
-                  <BookOpen className="size-5 text-primary" />
-                </span>
-                {t('collection-book.title')}
-              </CardTitle>
               <CardDescription className="text-sm leading-relaxed">
                 {t('collection-book.description')}
               </CardDescription>

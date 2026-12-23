@@ -5,16 +5,9 @@ import { useTranslation } from 'react-i18next'
 
 import { Route as RootRoute } from '../../__root'
 
-import { HomeBreadcrumb } from '../../../components/navigations/breadcrumb/home'
+import { PageTitle } from '../../../components/page-title'
 import { AccountSelectors } from '../../../components/selectors/accounts'
 import { GoToTop } from '../../../components/go-to-top'
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from '../../../components/ui/breadcrumb'
 import { Badge } from '../../../components/ui/badge'
 import { Button } from '../../../components/ui/button'
 
@@ -33,19 +26,7 @@ export const Route = createRoute({
 
     return (
       <>
-        <Breadcrumb>
-          <BreadcrumbList>
-            <HomeBreadcrumb />
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>{t('title')}</BreadcrumbPage>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>{t('options.account-export')}</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
+        <PageTitle>{t('options.account-export')}</PageTitle>
         <Content />
       </>
     )
@@ -71,15 +52,14 @@ function Content() {
   return (
     <>
       <div className="flex flex-grow mb-10">
-        <div className="flex items-start justify-center w-full">
+        <div className="flex items-start w-full">
           <div className="max-w-4xl space-y-3 w-full">
             <p className="text-sm text-muted-foreground">
               {t('account-export.description')}
             </p>
 
-            <div className="flex items-center gap-2 rounded-lg border p-2">
+            <div className="flex items-start gap-2 rounded-lg border p-2">
               <AccountSelectors
-                layout="row"
                 accountsPlaceholder={t('form.accounts.select', {
                   ns: 'general',
                 })}
@@ -95,7 +75,7 @@ function Content() {
                 onUpdateTags={accountExportUpdateTags}
               />
               <Button
-                className="h-8 shrink-0 px-3"
+                className="shrink-0"
                 id="account-export-button"
                 size="sm"
                 onClick={handleExport}

@@ -796,10 +796,6 @@ export class ItemShop {
     const cached = await readCachedCatalog()
 
     if (!cached) {
-      MainWindow.instance.webContents.send(
-        ElectronAPIEventKeys.ItemShopCatalogResponse,
-        emptyCatalog()
-      )
       return
     }
 
@@ -966,10 +962,6 @@ export class ItemShop {
           info
         )
       })
-    )
-
-    MainWindow.instance.webContents.send(
-      ElectronAPIEventKeys.ItemShopAccountsDone
     )
   }
 
@@ -1246,89 +1238,70 @@ export class ItemShop {
     )
   }
 
-  static async gift(request: ItemShopGiftRequest) {
-    const results: Array<ItemShopActionResult> = []
+  static async gift({ account, ...request }: ItemShopGiftRequest) {
+    const result: ItemShopActionResult = {
+      accountId: account.accountId,
+      success: false,
+    }
     const gifts: Array<ItemShopGiftHistoryEntry> = []
 
-    await Promise.allSettled(
-      request.accounts.map(async (account) => {
-        const result: ItemShopActionResult = {
-          accountId: account.accountId,
-          success: false,
-        }
-
-        try {
-          const accessToken = await Authentication.verifyAccessToken(account)
-
-          if (!accessToken) {
-            result.error = 'auth'
-            result.errorMessage = 'invalid_access_token'
-            results.push(result)
-            return
-          }
-
-          const { offer, error } = await verifyEpicOffer(
+    try {
+      const accessToken = await Authentication.verifyAccessToken(account)
+      const { offer, error } = accessToken
+        ? await verifyEpicOffer(
             accessToken,
             request.offerId,
             request.expectedTotalPrice
           )
+        : { offer: null, error: 'invalid_access_token' }
 
-          if (!offer) {
-            result.error = 'catalog'
-            result.errorMessage = error
-            results.push(result)
-            return
-          }
+      if (!accessToken || !offer) {
+        result.error = accessToken ? 'catalog' : 'auth'
+        result.errorMessage = error ?? undefined
+      } else {
+        const info = await ItemShop.fetchAccountInfo(account)
 
-          const info = await ItemShop.fetchAccountInfo(account)
+        await giftCatalogEntry({
+          accessToken,
+          accountId: account.accountId,
+          offerId: offer.offerId,
+          receiverAccountIds: [request.receiverAccountId],
+          expectedTotalPrice: offer.price,
+          currency: 'MtxCurrency',
+          currencySubType: offer.currencySubType,
+          purchaseQuantity: 1,
+          personalMessage: request.personalMessage ?? '',
+        })
 
-          await giftCatalogEntry({
-            accessToken,
-            accountId: account.accountId,
-            offerId: offer.offerId,
-            receiverAccountIds: [request.receiverAccountId],
-            expectedTotalPrice: offer.price,
-            currency: 'MtxCurrency',
-            currencySubType: offer.currencySubType,
-            purchaseQuantity: 1,
-            personalMessage: request.personalMessage ?? '',
-          })
+        result.success = true
 
-          result.success = true
-          results.push(result)
+        gifts.push({
+          id: crypto.randomUUID(),
+          kind: 'gift',
+          createdAt: getDateWithDefaultFormat(),
+          fromAccountId: account.accountId,
+          fromDisplayName: parseCustomDisplayName(account),
+          toAccountId: request.receiverAccountId,
+          toDisplayName: request.receiverDisplayName,
+          offerId: offer.offerId,
+          title: request.offerTitle,
+          imageUrl: request.imageUrl?.startsWith('https://')
+            ? request.imageUrl
+            : null,
+          price: offer.price,
+          creatorCode: info.affiliate,
+        })
 
-          gifts.push({
-            id: crypto.randomUUID(),
-            kind: 'gift',
-            createdAt: getDateWithDefaultFormat(),
-            fromAccountId: account.accountId,
-            fromDisplayName: parseCustomDisplayName(account),
-            toAccountId: request.receiverAccountId,
-            toDisplayName: request.receiverDisplayName,
-            offerId: offer.offerId,
-            title: request.offerTitle,
-            imageUrl: request.imageUrl?.startsWith('https://')
-              ? request.imageUrl
-              : null,
-            iconFile: request.iconFile ?? null,
-            price: offer.price,
-            creatorCode: info.affiliate,
-          })
-        } catch (error) {
-          result.error = 'gift'
-          result.errorMessage = epicError(error)
-          results.push(result)
-        }
-      })
-    )
-
-    if (gifts.length > 0) {
-      const history = await readGiftHistory()
-      await writeGiftHistory([...gifts, ...history].slice(0, 500))
+        const history = await readGiftHistory()
+        await writeGiftHistory([...gifts, ...history].slice(0, 500))
+      }
+    } catch (error) {
+      result.error = 'gift'
+      result.errorMessage = epicError(error)
     }
 
     const payload: ItemShopGiftResultPayload = {
-      results,
+      results: [result],
       gifts,
     }
 

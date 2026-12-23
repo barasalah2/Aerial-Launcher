@@ -1,5 +1,6 @@
 {
   "kick": {
+    "single-account": "L'espulsione di tutto il gruppo funziona con un account alla volta.",
     "form": {
       "submit-button": "Caccia Tutto Il Party"
     },

@@ -1,7 +1,12 @@
+import type { AccountData } from '../../../types/accounts'
+
 import { useTranslation } from 'react-i18next'
 import { useShallow } from 'zustand/react/shallow'
 
-import { useAccountSelectorData } from '../../../components/selectors/accounts/hooks'
+import {
+  useAccountSelectorData,
+  useLoadOnOpen,
+} from '../../../components/selectors/accounts/hooks'
 
 import {
   useGetDailyQuestsActions,
@@ -54,6 +59,22 @@ export function useDailyQuestsData() {
   const claimAllDisabled = isClaiming || isLoading || accountsArray.length <= 0
   const rerollIsDisabled = rerollingQuest !== null || isLoading || isClaiming
 
+  const load = (selected: Array<AccountData>) => {
+    setLoading(true)
+
+    window.electronAPI.requestDailyQuests(selected)
+  }
+
+  useLoadOnOpen({
+    accounts,
+    isPending: dailyQuests.length <= 0 && !isLoading,
+    isSelectedEmpty,
+
+    getAccounts,
+    load,
+    updateAccounts: dailyQuestsUpdateAccounts,
+  })
+
   const handleFetch = () => {
     if (fetchButtonIsDisabled) {
       return
@@ -71,9 +92,7 @@ export function useDailyQuestsData() {
       return
     }
 
-    setLoading(true)
-
-    window.electronAPI.requestDailyQuests(selectedAccounts)
+    load(selectedAccounts)
   }
 
   const handleClaimAll = async () => {

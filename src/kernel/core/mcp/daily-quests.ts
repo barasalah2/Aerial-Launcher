@@ -10,6 +10,7 @@ import { ElectronAPIEventKeys } from '../../../config/constants/main-process'
 
 import { MainWindow } from '../../startup/windows/main'
 import { Authentication } from '../authentication'
+import { ItemShop } from '../item-shop'
 
 import { MCPClientQuestLogin } from './client-quest-login'
 
@@ -218,10 +219,13 @@ export class MCPDailyQuests {
         return result
       }
 
-      const profileResponse = await getQueryProfile({
-        accessToken,
-        accountId: account.accountId,
-      })
+      const [profileResponse, shopInfo] = await Promise.all([
+        getQueryProfile({
+          accessToken,
+          accountId: account.accountId,
+        }),
+        ItemShop.fetchAccountInfo(account),
+      ])
 
       const profile =
         profileResponse.data.profileChanges?.[0]?.profile ?? null
@@ -236,6 +240,11 @@ export class MCPDailyQuests {
       result.quests = parseDailyQuests(profile)
       result.rerolls =
         profile.stats?.attributes?.quest_manager?.dailyQuestRerolls ?? 0
+      result.vbucks = shopInfo.error ? undefined : shopInfo.vbucks
+      // Only founders get V-Bucks from daily quests
+      result.earnsVBucks = Object.values(profile.items).some(
+        (item) => item.templateId === 'Token:receivemtxcurrency',
+      )
 
       return result
 

@@ -21,6 +21,17 @@ export function VBucksSection({
 }) {
   const { t } = useTranslation(['alerts'])
 
+  if (data.size <= 0) {
+    return (
+      <div className="mt-4">
+        <EmptySection
+          total={data.size}
+          isVBucks
+        />
+      </div>
+    )
+  }
+
   return (
     <section aria-labelledby="title-vbucks">
       <TitleSection
@@ -29,44 +40,39 @@ export function VBucksSection({
       >
         {t('sections.vbucks.title')}
       </TitleSection>
-      <EmptySection
-        total={data.size}
-        isVBucks
-      >
-        <MissionsContainer>
-          {data.map((mission) => {
-            const alert = mission.ui.alert.rewards.find((reward) =>
-              reward.itemId.includes('currency_mtxswap')
-            )
-            const reward = mission.ui.mission.rewards.find((reward) =>
-              reward.itemId.includes('alteration_upgrade_uc')
-            )
-            const baseReward = alert ?? reward
+      <MissionsContainer>
+        {data.map((mission) => {
+          const alert = mission.ui.alert.rewards.find((reward) =>
+            reward.itemId.includes('currency_mtxswap')
+          )
+          const reward = mission.ui.mission.rewards.find((reward) =>
+            reward.itemId.includes('alteration_upgrade_uc')
+          )
+          const baseReward = alert ?? reward
 
-            if (!baseReward) {
-              return null
-            }
+          if (!baseReward) {
+            return null
+          }
 
-            return (
-              <MissionItem
-                data={mission}
-                key={mission.raw.mission.missionGuid}
-              >
-                <>
-                  <RewardIcon
-                    src={baseReward.imageUrl}
-                    fallback={baseReward.fallbackUrl}
-                    title={baseReward.name}
-                    className="img-type"
-                  />
-                  {numberWithCommaSeparator(baseReward.quantity)}
-                  <Modifiers data={mission.ui.mission.modifiers} />
-                </>
-              </MissionItem>
-            )
-          })}
-        </MissionsContainer>
-      </EmptySection>
+          return (
+            <MissionItem
+              data={mission}
+              key={mission.raw.mission.missionGuid}
+            >
+              <>
+                <RewardIcon
+                  src={baseReward.imageUrl}
+                  fallback={baseReward.fallbackUrl}
+                  title={baseReward.name}
+                  className="img-type"
+                />
+                {numberWithCommaSeparator(baseReward.quantity)}
+                <Modifiers data={mission.ui.mission.modifiers} />
+              </>
+            </MissionItem>
+          )
+        })}
+      </MissionsContainer>
     </section>
   )
 }

@@ -1,5 +1,6 @@
 {
   "kick": {
+    "single-account": "Expulsar todo o grupo funciona com uma conta por vez.",
     "form": {
       "submit-button": "Expulsar Todos do Grupo"
     },

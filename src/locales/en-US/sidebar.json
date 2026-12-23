@@ -1,4 +1,10 @@
 {
+  "search": {
+    "title": "Search",
+    "placeholder": "Search pages and accounts",
+    "empty": "Nothing found",
+    "switch-account": "Switch account"
+  },
   "games-launcher": {
     "title": "Games Launcher"
   },

@@ -2,7 +2,10 @@ import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useShallow } from 'zustand/react/shallow'
 
-import { useAccountSelectorData } from '../../../components/selectors/accounts/hooks'
+import {
+  useAccountSelectorData,
+  useLoadOnOpen,
+} from '../../../components/selectors/accounts/hooks'
 
 import {
   useGetAccountInfoActions,
@@ -169,6 +172,21 @@ export function useAccountInfoPage() {
     }
   }, [t])
 
+  const load = (selected: Array<AccountData>) => {
+    setLoading(true)
+    window.electronAPI.requestAccountInfo(selected)
+  }
+
+  useLoadOnOpen({
+    accounts,
+    isPending: results.length <= 0 && !isLoading,
+    isSelectedEmpty,
+
+    getAccounts,
+    load,
+    updateAccounts: accountInfoUpdateAccounts,
+  })
+
   const handleFetch = () => {
     if (fetchButtonIsDisabled) {
       return
@@ -186,8 +204,7 @@ export function useAccountInfoPage() {
       return
     }
 
-    setLoading(true)
-    window.electronAPI.requestAccountInfo(selected)
+    load(selected)
   }
 
   const accountForId = (accountId: string): AccountData | null => {

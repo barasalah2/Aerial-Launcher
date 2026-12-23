@@ -15,16 +15,9 @@ import {
   SearchedUserData,
 } from '../../stw-operations/xpboosts/route'
 
-import { HomeBreadcrumb } from '../../../components/navigations/breadcrumb/home'
+import { PageTitle } from '../../../components/page-title'
 import { Combobox } from '../../../components/ui/extended/combobox'
 import { SeparatorWithTitle } from '../../../components/ui/extended/separator'
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from '../../../components/ui/breadcrumb'
 import { Button } from '../../../components/ui/button'
 import {
   Card,
@@ -58,21 +51,9 @@ export const Route = createRoute({
 
     return (
       <>
-        <Breadcrumb>
-          <BreadcrumbList>
-            <HomeBreadcrumb />
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>{t('advanced-mode.title')}</BreadcrumbPage>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>
-                {t('advanced-mode.options.matchmaking-track')}
-              </BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
+        <PageTitle>
+          {t('advanced-mode.options.matchmaking-track')}
+        </PageTitle>
 
         <Content />
       </>
@@ -130,8 +111,8 @@ function Content() {
 
   return (
     <div className="flex flex-grow">
-      <div className="flex items-center justify-center w-full">
-        <div className="flex flex-col gap-5 max-w-lg w-full">
+      <div className="flex items-start w-full">
+        <div className="flex flex-col gap-5 max-w-2xl w-full">
           <Card>
             <CardHeader className="border-b">
               <CardDescription>

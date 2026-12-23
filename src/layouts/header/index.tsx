@@ -1,5 +1,15 @@
+import type { ReactElement } from 'react'
+
 import { Link } from '@tanstack/react-router'
-import { History, Menu, Minus, Rocket, Settings, X } from 'lucide-react'
+import {
+  CircleStop,
+  History,
+  Menu,
+  Minus,
+  Rocket,
+  Settings,
+  X,
+} from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import imageAerialStwNews from '../../../assets/images/aerial-stwnews.webp'
@@ -74,113 +84,90 @@ export function Header() {
                     <span className="sr-only">close navigation menu</span>
                   </SheetClose>
                 </div>
-                <SidebarMenu onOpenChange={setOpen} />
+                <SidebarMenu onNavigate={() => setOpen(false)} />
               </div>
             </SheetContent>
           </Sheet>
 
           <AccountList />
 
-          <TooltipProvider delayDuration={0}>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Button
-                  className={cn(
-                    'leading-4 not-draggable-region px-2 py-1',
-                    {
-                      'w-[7.5rem]': !isMinWith,
-                    },
-                  )}
-                  size={isMinWith ? 'icon' : 'default'}
-                  variant={
-                    customProcessIsRunning ? 'secondary' : 'outline'
-                  }
-                  disabled={isButtonDisabled}
-                  onClick={handleLaunch}
-                >
-                  {isMinWith ? (
-                    <Rocket size={20} />
-                  ) : (
-                    <span className="text-balance truncate">
-                      {t('launch-game.button')}
-                    </span>
-                  )}
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent
-                className={cn({
-                  hidden: !customProcessIsRunning,
-                })}
-              >
-                <p>{t('is-running')}</p>
-              </TooltipContent>
-            </Tooltip>
-          </TooltipProvider>
-
-          <TooltipProvider delayDuration={0}>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Button
-                  className={cn(
-                    'leading-4 not-draggable-region px-2 py-1',
-                    {
-                      'w-[7.5rem]': !isMinWith,
-                    },
-                  )}
-                  size={isMinWith ? 'icon' : 'default'}
-                  variant={
-                    customProcessIsRunning ? 'default' : 'secondary'
-                  }
-                  disabled={isButtonDisabled}
-                  onClick={handleKillProcess}
-                >
-                  {isMinWith ? (
-                    <X size={20} />
-                  ) : (
-                    <span className="text-balance truncate">
-                      {t('close-game.button')}
-                    </span>
-                  )}
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent
-                className={cn({
-                  hidden: customProcessIsRunning,
-                })}
-              >
-                <p>{t('is-not-running')}</p>
-              </TooltipContent>
-            </Tooltip>
-          </TooltipProvider>
-
-          <Button
-            className="not-draggable-region"
-            size="icon"
-            variant="ghost"
-            onAuxClick={whatIsThis()}
-            asChild
+          <HeaderTooltip
+            label={t(
+              customProcessIsRunning ? 'is-running' : 'launch-game.button'
+            )}
           >
-            <Link to="/settings">
-              <Settings />
-              <span className="sr-only">go to settings</span>
-            </Link>
-          </Button>
+            <Button
+              className={cn('leading-4 not-draggable-region px-2 py-1', {
+                'gap-1.5': !isMinWith,
+              })}
+              size={isMinWith ? 'icon' : 'default'}
+              variant={customProcessIsRunning ? 'secondary' : 'outline'}
+              disabled={isButtonDisabled}
+              onClick={handleLaunch}
+              aria-label={t('launch-game.button')}
+            >
+              <Rocket className="shrink-0 size-5" />
+              {!isMinWith && t('launch-game.button')}
+            </Button>
+          </HeaderTooltip>
+
+          <HeaderTooltip
+            label={t(
+              customProcessIsRunning
+                ? 'close-game.button'
+                : 'is-not-running'
+            )}
+          >
+            <Button
+              className={cn('leading-4 not-draggable-region px-2 py-1', {
+                'gap-1.5': !isMinWith,
+              })}
+              size={isMinWith ? 'icon' : 'default'}
+              variant={customProcessIsRunning ? 'default' : 'secondary'}
+              disabled={isButtonDisabled}
+              onClick={handleKillProcess}
+              aria-label={t('close-game.button')}
+            >
+              <CircleStop className="shrink-0 size-5" />
+              {!isMinWith && t('close-game.button')}
+            </Button>
+          </HeaderTooltip>
+
+          <HeaderTooltip label={t('settings')}>
+            <Button
+              className="not-draggable-region"
+              size="icon"
+              variant="ghost"
+              onAuxClick={whatIsThis()}
+              asChild
+            >
+              <Link
+                to="/settings"
+                aria-label={t('settings')}
+              >
+                <Settings />
+              </Link>
+            </Button>
+          </HeaderTooltip>
 
           <HistorySheet />
 
-          <Button
-            className="not-draggable-region"
-            size="icon"
-            variant="ghost"
-            disabled={isButtonDisabled}
-            onClick={handleOpenSTWNewsProfile}
-          >
-            <img
-              src={imageAerialStwNews}
-              className="w-8"
-            />
-            <span className="sr-only">go to stw news profile</span>
-          </Button>
+          <HeaderTooltip label="STW News">
+            <Button
+              className="not-draggable-region"
+              size="icon"
+              variant="ghost"
+              disabled={isButtonDisabled}
+              onClick={handleOpenSTWNewsProfile}
+              aria-label="STW News"
+            >
+              <img
+                src={imageAerialStwNews}
+                className="w-8"
+                alt=""
+              />
+            </Button>
+          </HeaderTooltip>
 
           <div className="ml-auto">
             <Button
@@ -209,6 +196,8 @@ export function Header() {
 }
 
 function HistorySheet() {
+  const { t } = useTranslation(['history'])
+
   const { changeVisibility, visibility } = useUISidebarHistory()
 
   return (
@@ -216,16 +205,18 @@ function HistorySheet() {
       open={visibility}
       onOpenChange={changeVisibility}
     >
-      <SheetTrigger asChild>
-        <Button
-          className="not-draggable-region"
-          size="icon"
-          variant="ghost"
-        >
-          <History />
-          <span className="sr-only">toggle history sidebar</span>
-        </Button>
-      </SheetTrigger>
+      <HeaderTooltip label={t('history.empty')}>
+        <SheetTrigger asChild>
+          <Button
+            className="not-draggable-region"
+            size="icon"
+            variant="ghost"
+            aria-label={t('history.empty')}
+          >
+            <History />
+          </Button>
+        </SheetTrigger>
+      </HeaderTooltip>
       <SheetContent
         className="flex flex-col p-0"
         hideCloseButton
@@ -233,5 +224,22 @@ function HistorySheet() {
         <HistoryMenu />
       </SheetContent>
     </Sheet>
+  )
+}
+
+function HeaderTooltip({
+  children,
+  label,
+}: {
+  children: ReactElement
+  label: string
+}) {
+  return (
+    <TooltipProvider delayDuration={300}>
+      <Tooltip>
+        <TooltipTrigger asChild>{children}</TooltipTrigger>
+        <TooltipContent>{label}</TooltipContent>
+      </Tooltip>
+    </TooltipProvider>
   )
 }

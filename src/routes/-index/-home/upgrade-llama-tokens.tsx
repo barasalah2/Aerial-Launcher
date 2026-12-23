@@ -4,7 +4,6 @@ import { Collection } from '@discordjs/collection'
 import { useTranslation } from 'react-i18next'
 
 import { RewardIcon } from '../../../components/reward-icon'
-import { EmptySection } from '../-components/-empty'
 import {
   MissionItem,
   MissionsContainer,
@@ -21,6 +20,10 @@ export function UpgradeLlamaTokensSection({
 }) {
   const { t } = useTranslation(['alerts'])
 
+  if (data.size <= 0) {
+    return null
+  }
+
   return (
     <section aria-labelledby="title-upgrade-llama-tokens">
       <TitleSection
@@ -29,43 +32,41 @@ export function UpgradeLlamaTokensSection({
       >
         {t('sections.llamas.title')}
       </TitleSection>
-      <EmptySection total={data.size}>
-        <MissionsContainer>
-          {data.map((mission) => {
-            const alert = mission.ui.alert.rewards.find((reward) =>
-              reward.itemId.includes('voucher_cardpack_bronze')
-            )
-            const reward = mission.ui.mission.rewards.find((reward) =>
-              reward.itemId.includes('alteration_upgrade_uc')
-            )
-            const baseReward = alert ?? reward
+      <MissionsContainer>
+        {data.map((mission) => {
+          const alert = mission.ui.alert.rewards.find((reward) =>
+            reward.itemId.includes('voucher_cardpack_bronze')
+          )
+          const reward = mission.ui.mission.rewards.find((reward) =>
+            reward.itemId.includes('alteration_upgrade_uc')
+          )
+          const baseReward = alert ?? reward
 
-            if (!baseReward) {
-              return null
-            }
+          if (!baseReward) {
+            return null
+          }
 
-            return (
-              <MissionItem
-                data={mission}
-                key={mission.raw.mission.missionGuid}
-              >
-                <>
-                  <RewardIcon
-                    src={baseReward.imageUrl}
-                    fallback={baseReward.fallbackUrl}
-                    title={baseReward.name}
-                    className="img-type"
-                  />
-                  {baseReward.quantity > 1
-                    ? numberWithCommaSeparator(baseReward.quantity)
-                    : null}
-                  <Modifiers data={mission.ui.mission.modifiers} />
-                </>
-              </MissionItem>
-            )
-          })}
-        </MissionsContainer>
-      </EmptySection>
+          return (
+            <MissionItem
+              data={mission}
+              key={mission.raw.mission.missionGuid}
+            >
+              <>
+                <RewardIcon
+                  src={baseReward.imageUrl}
+                  fallback={baseReward.fallbackUrl}
+                  title={baseReward.name}
+                  className="img-type"
+                />
+                {baseReward.quantity > 1
+                  ? numberWithCommaSeparator(baseReward.quantity)
+                  : null}
+                <Modifiers data={mission.ui.mission.modifiers} />
+              </>
+            </MissionItem>
+          )
+        })}
+      </MissionsContainer>
     </section>
   )
 }

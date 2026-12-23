@@ -8,14 +8,7 @@ import { epicGamesAccountSettingsURL } from '../../../config/fortnite/links'
 import { Route as RootRoute } from '../../__root'
 
 import { SeparatorWithTitle } from '../../../components/ui/extended/separator'
-import { HomeBreadcrumb } from '../../../components/navigations/breadcrumb/home'
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from '../../../components/ui/breadcrumb'
+import { PageTitle } from '../../../components/page-title'
 import { Button } from '../../../components/ui/button'
 import {
   Card,
@@ -42,19 +35,7 @@ export const Route = createRoute({
 
     return (
       <>
-        <Breadcrumb>
-          <BreadcrumbList>
-            <HomeBreadcrumb />
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>{t('title')}</BreadcrumbPage>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>{t('options.epic-settings')}</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
+        <PageTitle>{t('options.epic-settings')}</PageTitle>
         <Content />
       </>
     )

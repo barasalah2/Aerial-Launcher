@@ -22,15 +22,8 @@ import { stwNewsProfileURL } from '../../../config/fortnite/links'
 
 import { Route as RootRoute } from '../../__root'
 
-import { HomeBreadcrumb } from '../../../components/navigations/breadcrumb/home'
+import { PageTitle } from '../../../components/page-title'
 import { AccountSelectors } from '../../../components/selectors/accounts'
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from '../../../components/ui/breadcrumb'
 import { Button } from '../../../components/ui/button'
 import {
   Card,
@@ -86,21 +79,7 @@ export const Route = createRoute({
 
     return (
       <>
-        <Breadcrumb>
-          <BreadcrumbList>
-            <HomeBreadcrumb />
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>{t('stw-operations.title')}</BreadcrumbPage>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>
-                {t('stw-operations.options.xp-boosts')}
-              </BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
+        <PageTitle>{t('stw-operations.options.xp-boosts')}</PageTitle>
         <Content />
       </>
     )
@@ -170,8 +149,8 @@ function Content() {
   return (
     <>
       <div className="flex flex-grow">
-        <div className="flex items-center justify-center w-full">
-          <div className="flex flex-col max-w-lg w-full">
+        <div className="flex items-start w-full">
+          <div className="flex flex-col max-w-2xl w-full">
             <Card>
               <CardHeader className="border-b">
                 <CardDescription>
@@ -382,7 +361,7 @@ function Content() {
                   })}
                 </div>
 
-                <div className="flex gap-4 max-w-lg min-w-56 mx-auto mt-5 rounded">
+                <div className="flex gap-4 max-w-2xl min-w-56 mx-auto mt-5 rounded">
                   <BoostSummaryItem
                     type="teammate"
                     quantity={summary.teammate}
@@ -412,7 +391,7 @@ function Content() {
                 )}
 
                 {filteredData.length > 0 ? (
-                  <div className="gap-4 grid grid-cols-2 max-w-lg mt-5">
+                  <div className="gap-4 grid grid-cols-2 max-w-2xl mt-5">
                     {filteredData.map((currentData) => (
                       <AccountInformation
                         data={currentData}

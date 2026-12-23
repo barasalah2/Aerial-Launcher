@@ -70,7 +70,7 @@ export function InputTags({
         noOptionsMessage: () => 'py-3 text-muted-foreground',
         option: () => 'overflow-hidden px-2 py-1 text-ellipsis',
         placeholder: () => 'text-muted-foreground text-sm',
-        valueContainer: () => 'gap-1',
+        valueContainer: () => 'gap-1 max-h-20 !overflow-y-auto',
         menuPortal: () => '!z-40',
       }}
       components={{

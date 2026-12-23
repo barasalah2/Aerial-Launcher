@@ -8,14 +8,7 @@ import packageJson from '../../../../package.json'
 
 import { Route as RootRoute } from '../../__root'
 
-import { HomeBreadcrumb } from '../../../components/navigations/breadcrumb/home'
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from '../../../components/ui/breadcrumb'
+import { PageTitle } from '../../../components/page-title'
 
 import { useActions } from './-hooks'
 
@@ -51,15 +44,7 @@ export function ComponentRoute() {
 
   return (
     <>
-      <Breadcrumb>
-        <BreadcrumbList>
-          <HomeBreadcrumb />
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbPage>{t('credits')}</BreadcrumbPage>
-          </BreadcrumbItem>
-        </BreadcrumbList>
-      </Breadcrumb>
+      <PageTitle>{t('credits')}</PageTitle>
       <div className="flex flex-grow">
         <div className="flex w-full">
           <div

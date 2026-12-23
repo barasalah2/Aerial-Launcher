@@ -73,9 +73,9 @@ export function AutomationLogFileContent() {
   return (
     <>
       <div className="flex flex-grow">
-        <div className="flex flex-col items-center justify-center w-full">
+        <div className="flex flex-col items-start w-full">
           <Card
-            className="max-w-lg w-full"
+            className="max-w-2xl w-full"
             id="logfile-card"
           >
             <CardHeader className="border-b">

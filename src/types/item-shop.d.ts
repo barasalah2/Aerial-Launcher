@@ -15,7 +15,6 @@ export type ItemShopOffer = {
   type: string
   rarity: string
   imageUrl: string | null
-  iconFile?: string | null
   searchNames?: Array<string>
   price: number
   regularPrice: number
@@ -67,11 +66,10 @@ export type ItemShopPurchaseRequest = {
 }
 
 export type ItemShopGiftRequest = {
-  accounts: Array<AccountData>
+  account: AccountData
   offerId: string
   offerTitle: string
   imageUrl: string | null
-  iconFile?: string | null
   expectedTotalPrice: number
   receiverAccountId: string
   receiverDisplayName: string
@@ -103,6 +101,11 @@ export type ItemShopGiftReminder = Pick<
 
 export type ItemShopHistoryKind = 'gift' | 'purchase'
 
+export type ItemShopCheckout = {
+  kind: ItemShopHistoryKind
+  offer: ItemShopGiftReminder
+}
+
 export type ItemShopGiftHistoryEntry = {
   id: string
   kind?: ItemShopHistoryKind
@@ -114,7 +117,6 @@ export type ItemShopGiftHistoryEntry = {
   offerId: string
   title: string
   imageUrl: string | null
-  iconFile?: string | null
   price: number
   creatorCode: string
 }

@@ -77,12 +77,6 @@ export const itemShopAccountResponse = createElectronNotification<
   key: ElectronAPIEventKeys.ItemShopAccountResponse,
 })
 
-export const itemShopAccountsDone = createElectronNotification<[]>(
-  {
-    key: ElectronAPIEventKeys.ItemShopAccountsDone,
-  }
-)
-
 export const itemShopCreatorCodeResult = createElectronNotification<
   [Array<ItemShopActionResult>]
 >({

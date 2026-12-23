@@ -8,16 +8,9 @@ import { useTranslation } from 'react-i18next'
 
 import { Route as RootRoute } from '../../__root'
 
-import { HomeBreadcrumb } from '../../../components/navigations/breadcrumb/home'
+import { PageTitle } from '../../../components/page-title'
 import { AccountSelectors } from '../../../components/selectors/accounts'
 import { RewardIcon } from '../../../components/reward-icon'
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from '../../../components/ui/breadcrumb'
 import { Button } from '../../../components/ui/button'
 import { Card, CardContent } from '../../../components/ui/card'
 import { Switch } from '../../../components/ui/switch'
@@ -47,27 +40,13 @@ function StwShopPage() {
 
   return (
     <>
-      <Breadcrumb>
-        <BreadcrumbList>
-          <HomeBreadcrumb />
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbPage>{t('stw-operations.title')}</BreadcrumbPage>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbPage>
-              {t('stw-operations.options.stw-shop')}
-            </BreadcrumbPage>
-          </BreadcrumbItem>
-        </BreadcrumbList>
-      </Breadcrumb>
+      <PageTitle>{t('stw-operations.options.stw-shop')}</PageTitle>
 
       <Tabs
         defaultValue="shop"
         className="mt-4 flex flex-grow flex-col"
       >
-        <div className="flex justify-center px-2">
+        <div className="flex">
           <TabsList>
             <TabsTrigger value="shop">
               {t('stw-shop.tabs.shop', { ns: 'stw-operations' })}
@@ -115,10 +94,9 @@ function ShopPanel() {
   const weeklyOffers = offers.filter((offer) => offer.section === 'weekly')
 
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col gap-3">
-      <div className="flex items-center gap-2 rounded-lg border p-2">
+    <div className="flex w-full max-w-3xl flex-col gap-3">
+      <div className="flex items-start gap-2 rounded-lg border p-2">
         <AccountSelectors
-          layout="row"
           accounts={{
             options: selector.accounts,
             value: selector.parsedSelectedAccounts,
@@ -201,7 +179,7 @@ function AutoPanel() {
   const limited = offers.filter((offer) => offer.limit != null && offer.primaryTemplateId)
 
   return (
-    <div className="mx-auto flex w-full max-w-2xl flex-col gap-3">
+    <div className="flex w-full max-w-2xl flex-col gap-3">
       <Card>
         <CardContent className="space-y-4 pt-6">
           <div className="flex items-center justify-between gap-3">
@@ -213,7 +191,6 @@ function AutoPanel() {
           </div>
           <p className="text-muted-foreground text-sm">{t('stw-shop.auto.hint')}</p>
           <AccountSelectors
-            layout="row"
             accounts={{
               options: selector.accounts,
               value: selector.parsedSelectedAccounts,

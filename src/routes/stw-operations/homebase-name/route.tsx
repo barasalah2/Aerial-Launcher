@@ -21,7 +21,10 @@ export const Route = createRoute({
   getParentRoute: () => RootRoute,
   path: '/stw-operations/homebase-name',
   beforeLoad: () => {
-    throw redirect({ to: '/stw-operations/storm-shields' })
+    throw redirect({
+      to: '/stw-operations/storm-shields',
+      search: { tab: 'homebase' },
+    })
   },
   component: () => null,
 })
@@ -47,8 +50,8 @@ export function Content() {
 
   return (
     <div className="flex flex-grow">
-      <div className="flex items-center justify-center w-full">
-        <Card className="max-w-lg w-full">
+      <div className="flex items-start w-full">
+        <Card className="max-w-2xl w-full">
           <CardHeader className="border-b">
             <CardDescription>
               {t('homebase-name.description')}

@@ -5,14 +5,7 @@ import { Trans, useTranslation } from 'react-i18next'
 
 import { Route as RootRoute } from '../../__root'
 
-import { HomeBreadcrumb } from '../../../components/navigations/breadcrumb/home'
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from '../../../components/ui/breadcrumb'
+import { PageTitle } from '../../../components/page-title'
 import { Button } from '../../../components/ui/button'
 import { Input } from '../../../components/ui/input'
 import { GoToTop } from '../../../components/go-to-top'
@@ -31,30 +24,12 @@ import { cn, parseCustomDisplayName } from '../../../lib/utils'
 export const Route = createRoute({
   getParentRoute: () => RootRoute,
   path: '/account-management/eula',
-  component: () => {
-    const { t } = useTranslation(['sidebar'], {
-      keyPrefix: 'account-management',
-    })
-
-    return (
-      <>
-        <Breadcrumb>
-          <BreadcrumbList>
-            <HomeBreadcrumb />
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>{t('title')}</BreadcrumbPage>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>EULA</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
-        <Content />
-      </>
-    )
-  },
+  component: () => (
+    <>
+      <PageTitle>EULA</PageTitle>
+      <Content />
+    </>
+  ),
 })
 
 function Content() {
@@ -77,7 +52,7 @@ function Content() {
   return (
     <>
       <div className="flex flex-grow">
-        <div className="flex flex-col max-w-lg mx-auto w-full">
+        <div className="flex flex-col max-w-2xl w-full">
           <section
             className="border-l-8 mb-5 px-2 pt-1 text-sm"
             id="gtk-eula"

@@ -17,14 +17,7 @@ import { useTranslation } from 'react-i18next'
 import { LoadWorldInfoFiles } from '../../../bootstrap/components/advanced-mode/load-world-info-files'
 import { Route as RootRoute } from '../../__root'
 
-import { HomeBreadcrumb } from '../../../components/navigations/breadcrumb/home'
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from '../../../components/ui/breadcrumb'
+import { PageTitle } from '../../../components/page-title'
 import { Button } from '../../../components/ui/button'
 import { Card, CardContent, CardFooter } from '../../../components/ui/card'
 import { Input } from '../../../components/ui/input'
@@ -55,19 +48,7 @@ export const Route = createRoute({
 
     return (
       <>
-        <Breadcrumb>
-          <BreadcrumbList>
-            <HomeBreadcrumb />
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>{t('title')}</BreadcrumbPage>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>{t('options.world-info')}</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
+        <PageTitle>{t('options.world-info')}</PageTitle>
 
         <Content />
       </>
@@ -95,8 +76,8 @@ function Content() {
       <LoadWorldInfoFiles />
 
       <div className="flex flex-grow">
-        <div className="flex items-center justify-center w-full">
-          <div className="max-w-lg w-full">
+        <div className="flex items-start w-full">
+          <div className="max-w-2xl w-full">
             <div
               className="border flex mb-10 mt-5 mx-auto rounded w-80"
               id="form-current-world-info-container"

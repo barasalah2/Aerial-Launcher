@@ -3,15 +3,8 @@ import { createRoute } from '@tanstack/react-router'
 import { Trash2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
-import { HomeBreadcrumb } from '../../../components/navigations/breadcrumb/home'
+import { PageTitle } from '../../../components/page-title'
 import { Combobox } from '../../../components/ui/extended/combobox'
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from '../../../components/ui/breadcrumb'
 import { Button } from '../../../components/ui/button'
 import {
   Card,
@@ -37,21 +30,7 @@ export const Route = createRoute({
 
     return (
       <>
-        <Breadcrumb>
-          <BreadcrumbList>
-            <HomeBreadcrumb />
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>{t('stw-operations.title')}</BreadcrumbPage>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>
-                {t('stw-operations.options.auto-pin-urns')}
-              </BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
+        <PageTitle>{t('stw-operations.options.auto-pin-urns')}</PageTitle>
         <Content />
       </>
     )
@@ -78,8 +57,8 @@ export function Content() {
 
   return (
     <div className="flex flex-grow">
-      <div className="flex flex-col items-center justify-center w-full">
-        <Card className="max-w-lg w-full">
+      <div className="flex flex-col items-start w-full">
+        <Card className="max-w-2xl w-full">
           <CardHeader className="border-b">
             <CardDescription className="border-l-4 pl-2">
               {t('urns.note')}
@@ -124,7 +103,7 @@ export function Content() {
           </CardContent>
         </Card>
 
-        <div className="max-w-lg mt-5 w-full">
+        <div className="max-w-2xl mt-5 w-full">
           <ul className="gap-2 grid">
             {accounts.map((account) => {
               const value = selectedAccounts[account.accountId]

@@ -9,20 +9,13 @@ import { useState } from 'react'
 
 import { Route as RootRoute } from '../../__root'
 
-import { HomeBreadcrumb } from '../../../components/navigations/breadcrumb/home'
+import { PageTitle } from '../../../components/page-title'
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from '../../../components/ui/accordion'
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from '../../../components/ui/breadcrumb'
 import { Button } from '../../../components/ui/button'
 import {
   Card,
@@ -50,19 +43,7 @@ export const Route = createRoute({
 
     return (
       <>
-        <Breadcrumb>
-          <BreadcrumbList>
-            <HomeBreadcrumb />
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>{t('title')}</BreadcrumbPage>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>{t('options.devices-auth')}</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
+        <PageTitle>{t('options.devices-auth')}</PageTitle>
         <Content />
       </>
     )
@@ -85,8 +66,8 @@ function Content() {
 
   return (
     <div className="flex flex-grow">
-      <div className="flex flex-col items-center justify-center w-full">
-        <Card className="max-w-lg w-full">
+      <div className="flex flex-col items-start w-full">
+        <Card className="max-w-2xl w-full">
           <CardHeader className="border-b">
             <CardDescription>{t('description')}</CardDescription>
           </CardHeader>
@@ -119,7 +100,7 @@ function Content() {
           </CardContent>
         </Card>
 
-        <div className="max-w-lg mt-5 w-full">
+        <div className="max-w-2xl mt-5 w-full">
           {data.length > 0 && (
             <p className="leading-none mb-5 text-center uppercase">
               <Trans

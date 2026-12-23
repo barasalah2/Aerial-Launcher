@@ -1,7 +1,10 @@
+import type { AccountData } from '../../../types/accounts'
 import type {
   SelectCustomFilter,
   SelectOption,
 } from '../../../components/ui/third-party/extended/input-tags'
+
+import { useEffect } from 'react'
 
 import { defaultColor } from '../../../config/constants/colors'
 import { BulkTags, getBulkTags } from '../../../config/constants/tags'
@@ -116,6 +119,45 @@ export function useAccountSelectorData({
 
     getAccounts,
   }
+}
+
+/**
+ * Only for pages that read data: loads the current selection when the page
+ * opens without results, starting with every account selected.
+ */
+export function useLoadOnOpen({
+  accounts,
+  isPending,
+  isSelectedEmpty,
+
+  getAccounts,
+  load,
+  updateAccounts,
+}: Pick<
+  ReturnType<typeof useAccountSelectorData>,
+  'accounts' | 'getAccounts' | 'isSelectedEmpty'
+> & {
+  isPending: boolean
+
+  load: (accounts: Array<AccountData>) => void
+  updateAccounts: (value: Array<SelectOption>) => void
+}) {
+  const { accountsArray } = useGetAccounts()
+
+  useEffect(() => {
+    if (!isPending || accounts.length <= 0) {
+      return
+    }
+
+    if (isSelectedEmpty) {
+      updateAccounts(accounts)
+      load(accountsArray)
+
+      return
+    }
+
+    load(getAccounts())
+  }, [accounts.length > 0])
 }
 
 export function useAccountsInputTagsCustomFilter() {

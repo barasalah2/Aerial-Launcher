@@ -1,5 +1,6 @@
 {
   "kick": {
+    "single-account": "踢出整个队伍一次只能使用一个账户。",
     "form": {
       "submit-button": "踢出所有队员"
     },

@@ -1,5 +1,6 @@
 {
   "kick": {
+    "single-account": "Kick All Party works with one account at a time.",
     "form": {
       "submit-button": "Kick All Party"
     },

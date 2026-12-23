@@ -1,23 +1,31 @@
-import type { ChangeEventHandler, FormEventHandler } from 'react'
 import type { SelectOption } from '../../../components/ui/third-party/extended/input-tags'
-import type { ItemShopGiftCheck, ItemShopOffer } from '../../../types/item-shop'
-import type { PartyPlayerLookupResponse } from '../../../types/party'
+import type { ItemShopOffer } from '../../../types/item-shop'
 import type { ItemShopSort } from './-sort'
 
+import { useSearch } from '@tanstack/react-router'
 import { useEffect, useMemo, useState } from 'react'
-import { useTranslation } from 'react-i18next'
 
 import { useAccountSelectorData } from '../../../components/selectors/accounts/hooks'
+import { useGetAccounts } from '../../../hooks/accounts'
 import { useGiftRemindersStore } from '../../../state/stw-operations/gift-reminders'
 import { useItemShopStore } from '../../../state/stw-operations/item-shop'
 
 import { sortOffers } from './-sort'
 
-import { toast } from '../../../lib/notifications'
+const DAY_IN_MS = 24 * 60 * 60 * 1000
 
 // A bundle is found by its main item's type and as a bundle
 function offerTypes(offer: ItemShopOffer) {
   return offer.isBundle ? [offer.type, 'Bundle'] : [offer.type]
+}
+
+/** The shop rotates once a day, an offer is new when it entered in the last rotation */
+function isNewOffer({ inDate }: ItemShopOffer, expiration: string | null) {
+  return (
+    !!inDate &&
+    !!expiration &&
+    Date.parse(inDate) >= Date.parse(expiration) - DAY_IN_MS
+  )
 }
 
 function countByType(offers: Array<ItemShopOffer>) {
@@ -31,8 +39,8 @@ function countByType(offers: Array<ItemShopOffer>) {
 }
 
 export function useItemShopPage() {
-  const { t } = useTranslation(['stw-operations', 'general'])
-
+  const { item } = useSearch({ from: '/stw-operations/item-shop' })
+  const { accountsArray } = useGetAccounts()
   const accounts = useItemShopStore((state) => state.accounts)
   const tags = useItemShopStore((state) => state.tags)
   const catalog = useItemShopStore((state) => state.catalog)
@@ -42,20 +50,14 @@ export function useItemShopPage() {
   const isActing = useItemShopStore((state) => state.isActing)
   const storeUpdateAccounts = useItemShopStore((state) => state.updateAccounts)
   const storeUpdateTags = useItemShopStore((state) => state.updateTags)
-  const setCatalog = useItemShopStore((state) => state.setCatalog)
-  const setAccountInfo = useItemShopStore((state) => state.setAccountInfo)
   const setLoadingCatalog = useItemShopStore(
     (state) => state.setLoadingCatalog
-  )
-  const setLoadingAccounts = useItemShopStore(
-    (state) => state.setLoadingAccounts
   )
   const setActing = useItemShopStore((state) => state.setActing)
 
   const {
     accounts: accountOptions,
     areThereAccounts,
-    isSelectedEmpty,
     parsedSelectedAccounts,
     parsedSelectedTags,
     tags: tagOptions,
@@ -65,37 +67,24 @@ export function useItemShopPage() {
     selectedTags: tags,
   })
 
-  const [search, setSearch] = useState('')
+  const [search, setSearch] = useState(item ?? '')
   const [section, setSection] = useState('all')
   const [selectedTypes, setSelectedTypes] = useState<Array<string>>([])
+  const [onlyNew, setOnlyNew] = useState(false)
   const [onlyReminders, setOnlyReminders] = useState(false)
   const [sort, setSort] = useState<ItemShopSort>('section')
   const [creatorCode, setCreatorCode] = useState('')
-  const [buyOffer, setBuyOffer] = useState<ItemShopOffer | null>(null)
-  const [giftOffer, setGiftOffer] = useState<ItemShopOffer | null>(null)
-  const [giftSearch, setGiftSearch] = useState('')
-  const [giftLookup, setGiftLookup] =
-    useState<PartyPlayerLookupResponse | null>(null)
-  const [isSearchingGift, setIsSearchingGift] = useState(false)
-  const [giftChecks, setGiftChecks] =
-    useState<Array<ItemShopGiftCheck> | null>(null)
 
   const selectedAccountData = getAccounts()
-  const selectedAccountIds = selectedAccountData
-    .map(({ accountId }) => accountId)
-    .join()
-  const giftAccounts = selectedAccountData.filter(({ accountId }) => {
-    const check = giftChecks?.find((item) => item.accountId === accountId)
-
-    return !check || ['allowed', 'unknown'].includes(check.status)
-  })
-  const isBusy = isActing
-  const isDisabledForm = isSelectedEmpty || !areThereAccounts
 
   const matchingOffers = useMemo(() => {
     const query = search.trim().toLowerCase()
 
     return catalog.offers.filter((offer) => {
+      if (onlyNew && !isNewOffer(offer, catalog.expiration)) {
+        return false
+      }
+
       if (
         onlyReminders &&
         !reminders.some((item) => item.offerId === offer.offerId)
@@ -133,7 +122,18 @@ export function useItemShopPage() {
 
       return fields.some((value) => value.toLowerCase().includes(query))
     })
-  }, [catalog.offers, onlyReminders, reminders, search, section])
+  }, [
+    catalog.expiration,
+    catalog.offers,
+    onlyNew,
+    onlyReminders,
+    reminders,
+    search,
+    section,
+  ])
+  const newCount = catalog.offers.filter((offer) =>
+    isNewOffer(offer, catalog.expiration)
+  ).length
 
   const matchingCounts = countByType(matchingOffers)
   // Ordered by the whole catalog, so the chips don't move while filtering
@@ -152,169 +152,30 @@ export function useItemShopPage() {
     return sortOffers(offersOfType, sort, catalog.expiration)
   }, [catalog.expiration, matchingOffers, selectedTypes, sort])
 
-  useEffect(() => {
-    const catalogListener = window.electronAPI.itemShopCatalogResponse(
-      async (payload) => {
-        setCatalog(payload)
-      }
-    )
-    const giftsListener = window.electronAPI.itemShopGiftHistoryResponse(
-      async (gifts) => {
-        useItemShopStore.getState().setGifts(gifts)
-      }
-    )
-    const accountListener = window.electronAPI.itemShopAccountResponse(
-      async (info) => {
-        setAccountInfo(info)
-      }
-    )
-    const accountsDone = window.electronAPI.itemShopAccountsDone(
-      async () => {
-        setLoadingAccounts(false)
-      }
-    )
-    const creatorListener = window.electronAPI.itemShopCreatorCodeResult(
-      async (results) => {
-        setActing(false)
-        const ok = results.filter((item) => item.success).length
-
-        if (ok > 0) {
-          toast(
-            t('item-shop.creator.success', {
-              count: ok,
-            })
-          )
-        } else {
-          const firstError = results.find((item) => !item.success)
-          toast(
-            t('item-shop.creator.error-detail', {
-              error:
-                firstError?.errorMessage ??
-                firstError?.error ??
-                'unknown',
-            })
-          )
-        }
-
-        if (selectedAccountData.length > 0) {
-          setLoadingAccounts(true)
-          window.electronAPI.itemShopRequestAccounts(selectedAccountData)
-        }
-      }
-    )
-    const purchaseListener = window.electronAPI.itemShopPurchaseResult(
-      async (payload) => {
-        setActing(false)
-        const ok = payload.results.filter((item) => item.success).length
-        const failed = payload.results.find((item) => !item.success)
-
-        if (payload.gifts.length > 0) {
-          useItemShopStore.getState().prependGifts(payload.gifts)
-        }
-
-        if (ok > 0) {
-          toast(t('item-shop.purchase-success', { count: ok }))
-        }
-
-        if (failed) {
-          toast(
-            t('item-shop.purchase-error', {
-              error: failed.errorMessage ?? failed.error,
-            })
-          )
-        }
-
-        setBuyOffer(null)
-
-        if (selectedAccountData.length > 0) {
-          setLoadingAccounts(true)
-          window.electronAPI.itemShopRequestAccounts(selectedAccountData)
-        }
-      }
-    )
-    const giftListener = window.electronAPI.itemShopGiftResult(
-      async (payload) => {
-        setActing(false)
-        const failed = payload.results.find((item) => !item.success)
-
-        if (payload.gifts.length > 0) {
-          useItemShopStore.getState().prependGifts(payload.gifts)
-          payload.gifts.forEach((gift) => {
-            toast(
-              t('item-shop.gift-notification', {
-                item: gift.title,
-                from: gift.fromDisplayName,
-                to: gift.toDisplayName,
-                price: gift.price,
-                code: gift.creatorCode || '-',
-              })
-            )
-          })
-        }
-
-        if (failed) {
-          toast(
-            t('item-shop.gift-error', {
-              error: failed.errorMessage ?? failed.error,
-            })
-          )
-        }
-
-        setGiftOffer(null)
-        setGiftLookup(null)
-        setGiftSearch('')
-
-        if (selectedAccountData.length > 0) {
-          setLoadingAccounts(true)
-          window.electronAPI.itemShopRequestAccounts(selectedAccountData)
-        }
-      }
-    )
-    const lookupListener = window.electronAPI.notificationLookupPartyPlayer(
-      async (response) => {
-        setIsSearchingGift(false)
-        setGiftLookup(response)
-      }
-    )
-
-    window.electronAPI.itemShopRequestGiftHistory()
-
-    return () => {
-      catalogListener.removeListener()
-      giftsListener.removeListener()
-      accountListener.removeListener()
-      accountsDone.removeListener()
-      creatorListener.removeListener()
-      purchaseListener.removeListener()
-      giftListener.removeListener()
-      lookupListener.removeListener()
-    }
-  }, [selectedAccountData, setAccountInfo, setActing, setCatalog, setLoadingAccounts, t])
+  const handleLoad = () => {
+    setLoadingCatalog(true)
+    window.electronAPI.itemShopRequestCatalog(accountsArray[0])
+    window.electronAPI.itemShopRequestAccounts(accountsArray)
+  }
 
   useEffect(() => {
-    if (!giftOffer?.giftable || !giftLookup?.success) {
+    if (!areThereAccounts) {
       return
     }
 
-    let isCurrent = true
+    const isCurrent =
+      catalog.expiration !== null &&
+      !catalog.fromCache &&
+      Date.parse(catalog.expiration) > Date.now()
 
-    window.electronAPI
-      .itemShopCheckGift({
-        accounts: getAccounts(),
-        offerId: giftOffer.offerId,
-        receiverAccountId: giftLookup.data.lookup.id,
-      })
-      .then((checks) => {
-        if (isCurrent) {
-          setGiftChecks(checks)
-        }
-      })
-
-    return () => {
-      isCurrent = false
-      setGiftChecks(null)
+    if (isCurrent) {
+      window.electronAPI.itemShopRequestAccounts(accountsArray)
+      return
     }
-  }, [giftOffer, giftLookup, selectedAccountIds])
+
+    window.electronAPI.itemShopLoadCache()
+    handleLoad()
+  }, [areThereAccounts])
 
   const updateAccounts = (value: Array<SelectOption>) => {
     storeUpdateAccounts(value.map((item) => item.value))
@@ -328,89 +189,19 @@ export function useItemShopPage() {
     setSearch('')
     setSection('all')
     setSelectedTypes([])
+    setOnlyNew(false)
     setOnlyReminders(false)
   }
 
-  const handleLoad = () => {
-    if (isDisabledForm) {
-      return
-    }
-
-    const selected = getAccounts()
-
-    if (selected.length <= 0) {
-      return
-    }
-
-    setLoadingCatalog(true)
-    setLoadingAccounts(true)
-    window.electronAPI.itemShopLoadCache()
-    window.electronAPI.itemShopRequestCatalog(selected[0])
-    window.electronAPI.itemShopRequestAccounts(selected)
-  }
-
   const handleApplyCreatorCode = () => {
-    if (isDisabledForm || creatorCode.trim() === '') {
+    if (selectedAccountData.length <= 0 || creatorCode.trim() === '') {
       return
     }
 
     setActing(true)
     window.electronAPI.itemShopApplyCreatorCode({
-      accounts: getAccounts(),
+      accounts: selectedAccountData,
       code: creatorCode,
-    })
-  }
-
-  const handleBuy = () => {
-    if (!buyOffer || isDisabledForm) {
-      return
-    }
-
-    setActing(true)
-    window.electronAPI.itemShopPurchase({
-      accounts: getAccounts(),
-      offerId: buyOffer.offerId,
-      offerTitle: buyOffer.title,
-      imageUrl: buyOffer.imageUrl,
-      expectedTotalPrice: buyOffer.price,
-    })
-  }
-
-  const handleSearchGift: FormEventHandler<HTMLFormElement> = (event) => {
-    event.preventDefault()
-
-    const selected = getAccounts()
-
-    if (giftSearch.trim() === '' || selected.length <= 0) {
-      return
-    }
-
-    setIsSearchingGift(true)
-    setGiftLookup(null)
-    window.electronAPI.lookupPartyPlayer(selected, giftSearch)
-  }
-
-  const handleChangeGiftSearch: ChangeEventHandler<HTMLInputElement> = (
-    event
-  ) => {
-    setGiftSearch(event.target.value)
-  }
-
-  const handleGift = () => {
-    if (!giftOffer || !giftLookup?.success || isDisabledForm) {
-      return
-    }
-
-    setActing(true)
-    window.electronAPI.itemShopGift({
-      accounts: giftAccounts,
-      offerId: giftOffer.offerId,
-      offerTitle: giftOffer.title,
-      imageUrl: giftOffer.imageUrl,
-      iconFile: giftOffer.iconFile,
-      expectedTotalPrice: giftOffer.price,
-      receiverAccountId: giftLookup.data.lookup.id,
-      receiverDisplayName: giftLookup.data.lookup.displayName,
     })
   }
 
@@ -418,20 +209,13 @@ export function useItemShopPage() {
     accountInfo,
     accountOptions,
     areThereAccounts,
-    buyOffer,
     catalog,
     creatorCode,
-    giftAccounts,
-    giftChecks,
-    giftLookup,
-    giftOffer,
-    giftSearch,
     isActing,
-    isBusy,
-    isDisabledForm,
     isLoadingCatalog,
-    isSearchingGift,
+    newCount,
     offers,
+    onlyNew,
     onlyReminders,
     parsedSelectedAccounts,
     parsedSelectedTags,
@@ -445,15 +229,10 @@ export function useItemShopPage() {
     typeOptions,
 
     handleApplyCreatorCode,
-    handleBuy,
-    handleChangeGiftSearch,
     handleClearFilters,
-    handleGift,
     handleLoad,
-    handleSearchGift,
-    setBuyOffer,
     setCreatorCode,
-    setGiftOffer,
+    setOnlyNew,
     setOnlyReminders,
     setSearch,
     setSection,

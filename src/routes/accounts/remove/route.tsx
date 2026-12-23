@@ -3,14 +3,7 @@ import { Trans, useTranslation } from 'react-i18next'
 
 import { Route as RootRoute } from '../../__root'
 
-import { HomeBreadcrumb } from '../../../components/navigations/breadcrumb/home'
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from '../../../components/ui/breadcrumb'
+import { PageTitle } from '../../../components/page-title'
 import { Button } from '../../../components/ui/button'
 import {
   Card,
@@ -34,19 +27,7 @@ export const Route = createRoute({
 
     return (
       <>
-        <Breadcrumb>
-          <BreadcrumbList>
-            <HomeBreadcrumb />
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>{t('title')}</BreadcrumbPage>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>{t('options.remove')}</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
+        <PageTitle>{t('options.remove')}</PageTitle>
         <Content />
       </>
     )
@@ -63,8 +44,8 @@ function Content() {
 
   return (
     <div className="flex flex-grow">
-      <div className="flex items-center justify-center w-full">
-        <Card className="max-w-sm w-full">
+      <div className="flex items-start w-full">
+        <Card className="max-w-md w-full">
           <CardContent className="grid gap-4 pt-6">
             <CardDescription>
               <Trans

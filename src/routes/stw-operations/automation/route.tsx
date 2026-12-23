@@ -4,15 +4,8 @@ import { Trash2 } from 'lucide-react'
 
 import { AutomationStatusType } from '../../../config/constants/automation'
 
-import { HomeBreadcrumb } from '../../../components/navigations/breadcrumb/home'
+import { PageTitle } from '../../../components/page-title'
 import { Combobox } from '../../../components/ui/extended/combobox'
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from '../../../components/ui/breadcrumb'
 import { Button } from '../../../components/ui/button'
 import {
   Card,
@@ -46,26 +39,12 @@ export const Route = createRoute({
 
     return (
       <>
-        <Breadcrumb>
-          <BreadcrumbList>
-            <HomeBreadcrumb />
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>{t('stw-operations.title')}</BreadcrumbPage>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>
-                {t('stw-operations.options.auto-kick')}
-              </BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
+        <PageTitle>{t('stw-operations.options.auto-kick')}</PageTitle>
         <Tabs
           defaultValue="accounts"
           className="flex flex-grow flex-col"
         >
-          <div className="flex justify-center px-2">
+          <div className="flex">
             <TabsList>
               <TabsTrigger value="accounts">
                 {t('stw-operations.options.auto-kick')}
@@ -143,9 +122,9 @@ export function Content() {
   return (
     <>
       <div className="flex flex-grow">
-        <div className="flex flex-col items-center justify-center w-full">
+        <div className="flex flex-col items-start w-full">
           <Card
-            className="max-w-lg w-full"
+            className="max-w-2xl w-full"
             id="selector-card"
           >
             <CardHeader className="border-b">
@@ -235,7 +214,7 @@ export function Content() {
             </CardContent>
           </Card>
 
-          <div className="gap-4 grid grid-cols-2 max-w-lg mt-5 w-full">
+          <div className="gap-4 grid grid-cols-2 max-w-2xl mt-5 w-full">
             {accounts.map((account) => {
               const current = selectedAccounts[account.accountId]
               const isLoading =

@@ -1,7 +1,11 @@
-import { useEffect } from 'react'
+import type { AccountData } from '../../../types/accounts'
+
 import { useTranslation } from 'react-i18next'
 
-import { useAccountSelectorData } from '../../../components/selectors/accounts/hooks'
+import {
+  useAccountSelectorData,
+  useLoadOnOpen,
+} from '../../../components/selectors/accounts/hooks'
 
 import { useGetAccounts } from '../../../hooks/accounts'
 import {
@@ -52,16 +56,21 @@ export function useBanStatusData() {
   const clean = results.filter((item) => item.kind === 'clean').length
   const isDisabledForm = isSelectedEmpty || isLoading || !areThereAccounts
 
-  useEffect(() => {
-    const listener = window.electronAPI.notificationBanStatus(async (next) => {
-      banStatusUpdateLoading(false)
-      banStatusUpdateData(next)
-    })
+  const load = (selected: Array<AccountData>) => {
+    banStatusUpdateLoading(true)
+    banStatusUpdateData({}, true)
+    window.electronAPI.requestBanStatus(selected)
+  }
 
-    return () => {
-      listener.removeListener()
-    }
-  }, [])
+  useLoadOnOpen({
+    accounts,
+    isPending: results.length <= 0 && !isLoading,
+    isSelectedEmpty,
+
+    getAccounts,
+    load,
+    updateAccounts: banStatusUpdateAccounts,
+  })
 
   const handleCheck = () => {
     if (isDisabledForm) {
@@ -76,9 +85,7 @@ export function useBanStatusData() {
       return
     }
 
-    banStatusUpdateLoading(true)
-    banStatusUpdateData({}, true)
-    window.electronAPI.requestBanStatus(selected)
+    load(selected)
   }
 
   return {

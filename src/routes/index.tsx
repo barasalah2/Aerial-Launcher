@@ -95,7 +95,7 @@ const MainContent = memo(() => {
 
       <Tabs
         className={cn(
-          'mb-5 mt-4 max-w-lg mx-auto',
+          'mb-5 mt-4 max-w-6xl mx-auto',
           '[&_.tab-content]:mt-6'
         )}
         defaultValue={defaultTab}
@@ -108,13 +108,13 @@ const MainContent = memo(() => {
           <HomeAlerts />
         </TabsContent>
         <TabsContent
-          className="tab-content"
+          className="tab-content max-w-lg mx-auto"
           value={IndexTabs.AlertsOverview}
         >
           <AlertsOverview />
         </TabsContent>
         <TabsContent
-          className="tab-content"
+          className="tab-content max-w-lg mx-auto"
           value={IndexTabs.AlertsDone}
         >
           <AlertsDone />
@@ -136,7 +136,7 @@ function NavigationTab() {
 
   return (
     <div
-      className="flex items-center"
+      className="flex flex-wrap gap-2 items-center"
       id="alert-navigation-container"
     >
       <TabsList>

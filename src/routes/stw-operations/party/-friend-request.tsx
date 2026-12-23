@@ -2,9 +2,7 @@ import { UpdateIcon } from '@radix-ui/react-icons'
 import { X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
-import { Combobox } from '../../../components/ui/extended/combobox'
 import { Button } from '../../../components/ui/button'
-import { Card, CardContent } from '../../../components/ui/card'
 import { Input } from '../../../components/ui/input'
 import { Label } from '../../../components/ui/label'
 import {
@@ -15,7 +13,6 @@ import {
 } from '../../../components/ui/sheet'
 import { Tabs, TabsList, TabsTrigger } from '../../../components/ui/tabs'
 
-import { useCustomizableMenuSettingsVisibility } from '../../../hooks/settings'
 import { useInputPaddingButton } from '../../../hooks/ui/inputs'
 import { useFriendRequestActions } from './-hooks'
 
@@ -23,6 +20,7 @@ import { getRawDate, relativeTime } from '../../../lib/dates'
 import { assets } from '../../../lib/repository'
 import { cn } from '../../../lib/utils'
 
+import type { AccountData } from '../../../types/accounts'
 import type {
   PartyIncomingFriendRequest,
   PartyPlayerFriendship,
@@ -41,26 +39,24 @@ const PLATFORM_LABELS: Record<string, string> = {
   google: 'Google',
 }
 
-export function FriendRequestCard() {
+export function FriendRequests({
+  accounts,
+}: {
+  accounts: Array<AccountData>
+}) {
   const { t } = useTranslation(['stw-operations', 'general'])
-  const { getMenuOptionVisibility } =
-    useCustomizableMenuSettingsVisibility()
   const {
-    customFilter,
     dialogOpen,
-    hasValues,
     incomingRequests,
     inputSearchButtonIsDisabled,
     inputSearchDisplayName,
     isBusy,
     isIncomingLoading,
     isSearching,
-    options,
     pendingAccountId,
     pendingIncomingKey,
     searchedUser,
     sheetTab,
-    value,
 
     handleAcceptIncoming,
     handleAccountAction,
@@ -69,49 +65,21 @@ export function FriendRequestCard() {
     handleSearchUser,
     handleSheetTabChange,
     setDialogOpen,
-    setValue,
-  } = useFriendRequestActions()
+  } = useFriendRequestActions({ accounts })
   const [$updateInput, $updateButton] = useInputPaddingButton({
     deps: [isSearching, dialogOpen],
   })
 
   return (
     <>
-      <Card className="flex min-w-0 flex-1 flex-col justify-center">
-        <CardContent className="flex flex-col gap-2 p-2 pt-2">
-          <Combobox
-            className="h-8"
-            placeholder={t('form.accounts.select', {
-              ns: 'general',
-            })}
-            placeholderSearch={t('form.accounts.placeholder', {
-              ns: 'general',
-              context: !getMenuOptionVisibility('showTotalAccounts')
-                ? 'private'
-                : undefined,
-              total: options.length,
-            })}
-            emptyContent={t('form.accounts.search-empty', {
-              ns: 'general',
-            })}
-            options={options}
-            value={value}
-            customFilter={customFilter}
-            onChange={setValue}
-            isMulti
-          />
-          <Button
-            className="h-8 w-full px-0.5"
-            size="sm"
-            onClick={() => setDialogOpen(true)}
-            disabled={!hasValues}
-          >
-            <span className="flex-shrink-0 leading-4 text-balance truncate">
-              {t('party.friend-requests.form.submit-button')}
-            </span>
-          </Button>
-        </CardContent>
-      </Card>
+      <Button
+        size="sm"
+        variant="secondary"
+        onClick={() => setDialogOpen(true)}
+        disabled={accounts.length <= 0}
+      >
+        {t('party.friend-requests.form.submit-button')}
+      </Button>
 
       <Sheet open={dialogOpen} onOpenChange={handleDialogOpenChange}>
         <SheetContent

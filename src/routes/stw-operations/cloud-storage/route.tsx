@@ -5,17 +5,10 @@ import { useTranslation } from 'react-i18next'
 
 import { Route as RootRoute } from '../../__root'
 
-import { HomeBreadcrumb } from '../../../components/navigations/breadcrumb/home'
+import { PageTitle } from '../../../components/page-title'
 import { AccountSelectors } from '../../../components/selectors/accounts'
 import { Combobox } from '../../../components/ui/extended/combobox'
 import { GoToTop } from '../../../components/go-to-top'
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from '../../../components/ui/breadcrumb'
 import { Badge } from '../../../components/ui/badge'
 import { Button } from '../../../components/ui/button'
 import { Card, CardContent } from '../../../components/ui/card'
@@ -60,21 +53,9 @@ export const Route = createRoute({
 
     return (
       <>
-        <Breadcrumb>
-          <BreadcrumbList>
-            <HomeBreadcrumb />
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>{t('account-management.title')}</BreadcrumbPage>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>
-                {t('account-management.options.cloud-storage')}
-              </BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
+        <PageTitle>
+          {t('account-management.options.cloud-storage')}
+        </PageTitle>
 
         <Content />
       </>
@@ -125,7 +106,7 @@ function Content() {
   return (
     <>
       <div className="flex flex-grow mb-10">
-        <div className="flex items-start justify-center w-full">
+        <div className="flex items-start w-full">
           <div className="max-w-4xl space-y-3 w-full">
             <p className="text-sm text-muted-foreground">
               {t('cloud-storage.description')}
@@ -152,7 +133,7 @@ function Content() {
                 hideSelectorOnSelectItem
               />
               <Button
-                className="h-8 shrink-0 px-3"
+                className="shrink-0"
                 id="load-cloud-storage-button"
                 size="sm"
                 onClick={handleLoad}
@@ -268,7 +249,7 @@ function Content() {
 
             <div className="flex items-center gap-2 rounded-lg border p-2">
               <Button
-                className="h-8 shrink-0 px-3"
+                className="shrink-0"
                 size="sm"
                 variant="secondary"
                 onClick={handlePickLocal}
@@ -315,9 +296,8 @@ function Content() {
               )}
             </div>
 
-            <div className="flex items-center gap-2 rounded-lg border p-2">
+            <div className="flex items-start gap-2 rounded-lg border p-2">
               <AccountSelectors
-                layout="row"
                 accountsPlaceholder={t('form.accounts.select', {
                   ns: 'general',
                 })}
@@ -333,7 +313,7 @@ function Content() {
                 onUpdateTags={cloudStorageUpdateTags}
               />
               <Button
-                className="h-8 shrink-0 px-3"
+                className="shrink-0"
                 size="sm"
                 onClick={handleApply}
                 disabled={applyIsDisabled}

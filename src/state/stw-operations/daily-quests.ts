@@ -58,7 +58,7 @@ export const useDailyQuestsStore = create<DailyQuestsState>()((set) => ({
   patchAccountQuests: (value) =>
     set((state) => ({
       dailyQuests: state.dailyQuests.map((item) =>
-        item.accountId === value.accountId ? value : item,
+        item.accountId === value.accountId ? { ...item, ...value } : item,
       ),
     })),
 }))

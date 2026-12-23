@@ -1,5 +1,6 @@
 {
   "kick": {
+    "single-account": "Wyrzucanie całej drużyny działa na jednym koncie naraz.",
     "form": {
       "submit-button": "Wyrzuć całą ekipę"
     },

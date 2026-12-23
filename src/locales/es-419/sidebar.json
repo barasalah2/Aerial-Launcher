@@ -1,4 +1,10 @@
 {
+  "search": {
+    "title": "Buscar",
+    "placeholder": "Buscar páginas y cuentas",
+    "empty": "No se encontró nada",
+    "switch-account": "Cambiar de cuenta"
+  },
   "games-launcher": {
     "title": "Games Launcher"
   },

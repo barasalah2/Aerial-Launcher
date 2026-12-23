@@ -8,16 +8,9 @@ import { useTranslation } from 'react-i18next'
 
 import { Route as RootRoute } from '../../__root'
 
-import { HomeBreadcrumb } from '../../../components/navigations/breadcrumb/home'
+import { PageTitle } from '../../../components/page-title'
 import { AccountSelectors } from '../../../components/selectors/accounts'
 import { GoToTop } from '../../../components/go-to-top'
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from '../../../components/ui/breadcrumb'
 import { Badge } from '../../../components/ui/badge'
 import { Button } from '../../../components/ui/button'
 import { Card, CardContent } from '../../../components/ui/card'
@@ -60,21 +53,7 @@ export const Route = createRoute({
 
     return (
       <>
-        <Breadcrumb>
-          <BreadcrumbList>
-            <HomeBreadcrumb />
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>{t('stw-operations.title')}</BreadcrumbPage>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>
-                {t('stw-operations.options.account-info')}
-              </BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
+        <PageTitle>{t('stw-operations.options.account-info')}</PageTitle>
         <Content />
       </>
     )
@@ -550,11 +529,10 @@ function Content() {
 
   return (
     <div className="mb-10 flex flex-grow">
-      <div className="flex w-full items-start justify-center">
+      <div className="flex w-full items-start">
         <div className="w-full max-w-4xl space-y-3">
-          <div className="flex items-center gap-2 rounded-lg border p-2">
+          <div className="flex items-start gap-2 rounded-lg border p-2">
             <AccountSelectors
-              layout="row"
               accounts={{
                 options: accounts,
                 value: parsedSelectedAccounts,

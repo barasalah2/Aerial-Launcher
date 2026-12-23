@@ -7,14 +7,7 @@ import { useCallback, useEffect, useState } from 'react'
 
 import { Route as RootRoute } from '../__root'
 
-import { HomeBreadcrumb } from '../../components/navigations/breadcrumb/home'
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from '../../components/ui/breadcrumb'
+import { PageTitle } from '../../components/page-title'
 import { Button } from '../../components/ui/button'
 import {
   Card,
@@ -101,15 +94,7 @@ function GamesLauncherPage() {
 
   return (
     <>
-      <Breadcrumb>
-        <BreadcrumbList>
-          <HomeBreadcrumb />
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbPage>{t('title')}</BreadcrumbPage>
-          </BreadcrumbItem>
-        </BreadcrumbList>
-      </Breadcrumb>
+      <PageTitle>{t('title')}</PageTitle>
 
       <Card className="w-full">
         <CardHeader

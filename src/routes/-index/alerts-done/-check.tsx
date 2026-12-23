@@ -68,9 +68,8 @@ export function AlertsDoneCheck() {
 
   return (
     <div className="mb-4 space-y-3 rounded-md border bg-muted/20 p-3">
-      <div className="flex items-center gap-2">
+      <div className="flex items-start gap-2">
         <AccountSelectors
-          layout="row"
           accountsPlaceholder={t('form.accounts.select', {
             ns: 'general',
           })}
@@ -86,7 +85,7 @@ export function AlertsDoneCheck() {
           onUpdateTags={alertsDoneCheckUpdateTags}
         />
         <Button
-          className="h-8 shrink-0 px-3"
+          className="shrink-0"
           size="sm"
           onClick={handleFetch}
           disabled={fetchButtonIsDisabled}

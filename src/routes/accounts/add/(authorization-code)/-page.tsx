@@ -46,7 +46,7 @@ export function AuthorizationCodePage() {
     <Form {...form}>
       <form
         onSubmit={form.handleSubmit(onSubmit)}
-        className="max-w-sm w-full"
+        className="max-w-md w-full"
       >
         <Card className="w-full">
           <CardHeader className="pt-0">

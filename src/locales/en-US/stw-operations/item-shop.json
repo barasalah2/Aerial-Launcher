@@ -1,7 +1,6 @@
 {
   "title": "Item Shop",
-  "description": "Browse the current shop, apply a creator code to selected accounts, buy items, and send gifts.",
-  "load": "Load shop",
+  "load": "Refresh shop",
   "search": "Search items or price",
   "section-all": "All sections",
   "types": "Item types",
@@ -9,6 +8,7 @@
   "includes": "Includes {{total}} items",
   "results": "{{shown}} of {{total}} items",
   "clear-filters": "Clear filters",
+  "new-today": "New today",
   "sort": {
     "label": "Sort by",
     "section": "Shop section",
@@ -18,7 +18,7 @@
     "price-high": "Price: high to low",
     "name": "Name A–Z"
   },
-  "empty": "No shop items loaded. Select accounts and load the shop.",
+  "empty": "No shop items could be loaded. Add an account, then refresh.",
   "empty-filter": "No items match this filter.",
   "show-more": "Show more ({{count}} left)",
   "expiration": "Rotates {{time}}",
@@ -26,7 +26,7 @@
   "leaves-soon": "Leaving soon",
   "shop-date": "Shop of {{date}}",
   "from-cache": "cached",
-  "new-shop-available": "A new shop is available. Load shop to download it.",
+  "new-shop-available": "A new shop is available. Refresh to load it.",
   "gift-notification": "Gifted {{item}} from {{from}} to {{to}} ({{price}} V) · code {{code}}",
   "vbucks": "{{amount}} V-Bucks",
   "creator": {
@@ -43,11 +43,6 @@
   "gift": "Gift",
   "confirm-buy": "Buy {{name}}",
   "confirm-gift": "Gift {{name}}",
-  "confirm-buy-accounts": "One confirm buys this item once on each of the {{count}} selected account(s): {{names}}",
-  "confirm-gift-accounts": "One confirm sends this gift once from each of the {{count}} selected account(s): {{names}}",
-  "confirm-total": "Total: {{count}} × {{price}} = {{total}} V-Bucks",
-  "price": "{{price}} V-Bucks",
-  "accounts": "Buyers",
   "receiver": "Receiver",
   "receiver-search": "Search player",
   "message": "Gift message",
@@ -59,7 +54,9 @@
     "left": "Left the shop",
     "remove": "Remove from the list",
     "later": "Later",
-    "open-shop": "Open Item Shop"
+    "open-shop": "Open Item Shop",
+    "home-title": "Items to gift",
+    "save": "Save to gift later"
   },
   "gift-check": {
     "checking": "Checking if this player can receive it...",
@@ -68,11 +65,22 @@
     "partly-owned": "The player already owns part of this bundle",
     "gifts-disabled": "The player has gifts turned off",
     "not-friend": "Not friends with this player for long enough to gift",
-    "unknown": "Epic didn't confirm this gift ({{error}})"
+    "unknown": "Epic didn't confirm this gift ({{error}})",
+    "loading": "Checking balance...",
+    "no-balance": "Couldn't check this account's balance",
+    "short": "Needs {{amount}} more V-Bucks",
+    "cannot-gift": "This account isn't allowed to send gifts"
   },
   "not-giftable": "This item cannot be gifted",
   "purchase-success": "Purchased on {{count}} account(s)",
   "purchase-error": "Purchase failed on some accounts ({{error}})",
-  "gift-error": "Gift failed on some accounts ({{error}})",
-  "owned-vbucks": "{{name}}: {{amount}} V"
+  "gift-error": "The gift wasn't sent ({{error}})",
+  "owned-vbucks": "{{name}}: {{amount}} V",
+  "can-afford_one": "{{count}} account can pay",
+  "can-afford_other": "{{count}} accounts can pay",
+  "pick-sender": "Pay with",
+  "pick-buyers": "Buy on",
+  "gift-summary": "From {{from}} to {{to}}",
+  "buy-summary_one": "On {{count}} account",
+  "buy-summary_other": "On {{count}} accounts"
 }

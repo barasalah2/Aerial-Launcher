@@ -28,7 +28,7 @@ export function DeviceAuthPage() {
     <Form {...form}>
       <form
         onSubmit={form.handleSubmit(onSubmit)}
-        className="max-w-sm w-full"
+        className="max-w-md w-full"
       >
         <Card className="w-full">
           <CardContent className="grid gap-4 pt-6">

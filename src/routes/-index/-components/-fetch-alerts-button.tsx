@@ -11,7 +11,7 @@ import {
 import { cn } from '../../../lib/utils'
 
 export function FetchAlertsButton() {
-  const { t } = useTranslation(['alerts'])
+  const { t } = useTranslation(['alerts', 'general'])
 
   const { hasError, isFetching, isReloading } = useWorldInfo()
   const { updateWorldInfoLoading } = useWorldInfoActions()
@@ -22,16 +22,13 @@ export function FetchAlertsButton() {
   }
 
   return (
-    <div className="flex gap-3 items-center ml-auto">
-      {hasError && (
-        <span className="text-destructive text-sm">
-          {t('results.fetch-error')}
-        </span>
-      )}
+    <>
       <Button
+        className="ml-auto"
         variant="secondary"
         onClick={fetchAlerts}
         disabled={isFetching || isReloading}
+        aria-label={t('actions.update', { ns: 'general' })}
       >
         <span
           className={cn({
@@ -41,6 +38,11 @@ export function FetchAlertsButton() {
           <UpdateIcon className="size-4" />
         </span>
       </Button>
-    </div>
+      {hasError && (
+        <p className="text-destructive text-sm w-full">
+          {t('results.fetch-error')}
+        </p>
+      )}
+    </>
   )
 }

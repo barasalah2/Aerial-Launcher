@@ -1,5 +1,5 @@
 import { UpdateIcon } from '@radix-ui/react-icons'
-import { createRoute } from '@tanstack/react-router'
+import { createRoute, useNavigate } from '@tanstack/react-router'
 import {
   PackageOpen,
   ShoppingBag,
@@ -9,17 +9,10 @@ import { useTranslation } from 'react-i18next'
 
 import { Route as RootRoute } from '../../__root'
 
-import { HomeBreadcrumb } from '../../../components/navigations/breadcrumb/home'
+import { PageTitle } from '../../../components/page-title'
 import { AccountSelectors } from '../../../components/selectors/accounts'
 import { GoToTop } from '../../../components/go-to-top'
 import { RewardIcon } from '../../../components/reward-icon'
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from '../../../components/ui/breadcrumb'
 import { Button } from '../../../components/ui/button'
 import {
   Card,
@@ -65,34 +58,34 @@ import type {
   LlamaManagerShopOffer,
 } from '../../../types/llama-manager'
 
+const tabs = ['manager', 'auto'] as const
+
 export const Route = createRoute({
   getParentRoute: () => RootRoute,
   path: '/stw-operations/llama-manager',
+  validateSearch: ({ tab }: { tab?: string }) => ({
+    tab: tabs.find((value) => value === tab) ?? 'manager',
+  }),
   component: () => {
     const { t } = useTranslation(['sidebar'])
 
+    const navigate = useNavigate()
+    const { tab } = Route.useSearch()
+
     return (
       <>
-        <Breadcrumb>
-          <BreadcrumbList>
-            <HomeBreadcrumb />
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>{t('stw-operations.title')}</BreadcrumbPage>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>
-                {t('stw-operations.options.llama-manager')}
-              </BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
+        <PageTitle>{t('stw-operations.options.llama-manager')}</PageTitle>
         <Tabs
-          defaultValue="manager"
+          value={tab}
+          onValueChange={(value) =>
+            navigate({
+              to: Route.fullPath,
+              search: { tab: value as typeof tab },
+            })
+          }
           className="flex flex-grow flex-col"
         >
-          <div className="flex justify-center px-2">
+          <div className="flex">
             <TabsList>
               <TabsTrigger value="manager">
                 {t('stw-operations.options.llama-manager')}
@@ -176,18 +169,12 @@ function Content() {
   return (
     <>
       <div className="flex flex-grow">
-        <div className="flex flex-col gap-5 items-center justify-center w-full px-2">
+        <div className="flex flex-col gap-5 items-start w-full">
           <Card
             className="max-w-3xl w-full shadow-sm"
             id="llama-manager-card"
           >
             <CardHeader className="border-b space-y-2">
-              <CardTitle className="flex gap-2 items-center text-lg">
-                <span className="bg-primary/10 flex p-1.5 rounded-md">
-                  <PackageOpen className="size-5 text-primary" />
-                </span>
-                {t('llama-manager.title')}
-              </CardTitle>
               <CardDescription className="text-sm leading-relaxed">
                 {t('llama-manager.description')}
               </CardDescription>

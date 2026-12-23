@@ -53,7 +53,7 @@ export function EmptySection({
   const isDefault = message?.isDefault ?? false
 
   return (
-    <div className="border-2 border-muted-foreground/5 flex gap-2 items-center justify-center px-5 py-4 rounded-lg text-center text-muted-foreground">
+    <div className="flex gap-2 items-center text-muted-foreground text-sm">
       {isVBucks && message
         ? message.author
           ? `${isDefault ? t(message.text) : message.text} 一 ${message.author}`

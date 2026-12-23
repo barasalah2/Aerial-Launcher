@@ -38,8 +38,8 @@
     },
     "multi": {
       "select": {
+        "all": "Tutti gli account ({{total}})",
         "accounts": "Seleziona alcuni account",
-        "tags": "Seleziona alcuni tag",
         "bulk-note": "Bulk tag selezionati, tutti gli account del launcher verranno utilizzati."
       }
     },

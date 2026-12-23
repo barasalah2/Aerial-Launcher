@@ -1,6 +1,6 @@
 import type { ItemShopSort } from './-sort'
 
-import { ArrowUpDown, Heart } from 'lucide-react'
+import { ArrowUpDown, Heart, Sparkles } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import { Button } from '../../../components/ui/button'
@@ -21,6 +21,8 @@ import {
 import { itemShopSorts } from './-sort'
 
 export function OfferFilters({
+  newCount,
+  onlyNew,
   onlyReminders,
   remindersCount,
   search,
@@ -31,6 +33,7 @@ export function OfferFilters({
   sort,
   total,
   typeOptions,
+  onChangeOnlyNew,
   onChangeOnlyReminders,
   onChangeSearch,
   onChangeSection,
@@ -38,6 +41,8 @@ export function OfferFilters({
   onChangeTypes,
   onClear,
 }: {
+  newCount: number
+  onlyNew: boolean
   onlyReminders: boolean
   remindersCount: number
   search: string
@@ -48,6 +53,7 @@ export function OfferFilters({
   sort: ItemShopSort
   total: number
   typeOptions: Array<{ type: string; count: number }>
+  onChangeOnlyNew: (value: boolean) => void
   onChangeOnlyReminders: (value: boolean) => void
   onChangeSearch: (value: string) => void
   onChangeSection: (value: string) => void
@@ -57,6 +63,7 @@ export function OfferFilters({
 }) {
   const { t } = useTranslation(['stw-operations'])
   const isFiltered =
+    onlyNew ||
     onlyReminders ||
     search.trim() !== '' ||
     section !== 'all' ||
@@ -145,18 +152,32 @@ export function OfferFilters({
             {t('item-shop.clear-filters')}
           </Button>
         )}
-        {remindersCount > 0 && (
-          <Toggle
-            className="gap-1.5 h-7 ml-auto px-3 rounded-full text-foreground text-xs data-[state=on]:bg-rose-500 data-[state=on]:text-white"
-            variant="outline"
-            pressed={onlyReminders}
-            onPressedChange={onChangeOnlyReminders}
-          >
-            <Heart className="size-3.5" />
-            {t('item-shop.gift-reminders.filter')}
-            <span className="opacity-60 tabular-nums">{remindersCount}</span>
-          </Toggle>
-        )}
+        <div className="flex gap-1.5 ml-auto">
+          {newCount > 0 && (
+            <Toggle
+              className="gap-1.5 h-7 px-3 rounded-full text-foreground text-xs data-[state=on]:bg-emerald-600 data-[state=on]:text-white"
+              variant="outline"
+              pressed={onlyNew}
+              onPressedChange={onChangeOnlyNew}
+            >
+              <Sparkles className="size-3.5" />
+              {t('item-shop.new-today')}
+              <span className="opacity-60 tabular-nums">{newCount}</span>
+            </Toggle>
+          )}
+          {remindersCount > 0 && (
+            <Toggle
+              className="gap-1.5 h-7 px-3 rounded-full text-foreground text-xs data-[state=on]:bg-rose-500 data-[state=on]:text-white"
+              variant="outline"
+              pressed={onlyReminders}
+              onPressedChange={onChangeOnlyReminders}
+            >
+              <Heart className="size-3.5" />
+              {t('item-shop.gift-reminders.filter')}
+              <span className="opacity-60 tabular-nums">{remindersCount}</span>
+            </Toggle>
+          )}
+        </div>
       </div>
     </div>
   )

@@ -22,11 +22,7 @@ import { useCloudStorageStore } from '../../../state/stw-operations/cloud-storag
 import { useAccountExportStore } from '../../../state/account-management/account-export'
 import { useBanStatusStore } from '../../../state/account-management/ban-status'
 import { useAlertsDoneCheckStore } from '../../../state/alerts/alerts-done-check'
-import {
-  useClaimRewardsSelectorStore,
-  useKickAllPartySelectorStore,
-  useLeavePartySelectorStore,
-} from '../../../state/stw-operations/party'
+import { usePartyActionsStore } from '../../../state/stw-operations/party'
 import { useXPBoostsFormStore } from '../../../state/stw-operations/xpboosts/forms/consume-personal'
 
 import { toast } from '../../../lib/notifications'
@@ -93,6 +89,12 @@ function useClearForms() {
       updateAccounts: state.updateAccounts,
     }))
   )
+  const partyActionsForm = usePartyActionsStore(
+    useShallow((state) => ({
+      accounts: state.accounts,
+      updateAccounts: state.updateAccounts,
+    }))
+  )
   const xpBoostsForm = useXPBoostsFormStore(
     useShallow((state) => ({
       accounts: state.accounts,
@@ -111,31 +113,9 @@ function useClearForms() {
     banStatusForm,
     alertsDoneCheckForm,
     partyStatusForm,
+    partyActionsForm,
     xpBoostsForm,
   ]
-}
-
-function useClearPartySelectors() {
-  const kickAllPartySelector = useKickAllPartySelectorStore(
-    useShallow((state) => ({
-      accounts: state.value,
-      updateAccounts: state.setValue,
-    }))
-  )
-  const claimRewardsSelector = useClaimRewardsSelectorStore(
-    useShallow((state) => ({
-      accounts: state.value,
-      updateAccounts: state.setValue,
-    }))
-  )
-  const leavePartySelector = useLeavePartySelectorStore(
-    useShallow((state) => ({
-      accounts: state.value,
-      updateAccounts: state.setValue,
-    }))
-  )
-
-  return [kickAllPartySelector, claimRewardsSelector, leavePartySelector]
 }
 
 export function useHandleRemove() {
@@ -150,7 +130,6 @@ export function useHandleRemove() {
   const { groupList, registerGroups } = useGetGroups()
 
   // Clear forms
-  const clearPartySelectors = useClearPartySelectors()
   const clearForms = useClearForms()
   const { removeAccount: removeAccountFromAutoKick } =
     useGetAutomationActions()
@@ -173,13 +152,6 @@ export function useHandleRemove() {
       {} as GroupRecord
     )
 
-    clearPartySelectors.forEach((currentForm) => {
-      currentForm.updateAccounts(
-        currentForm.accounts.filter(
-          (option) => option.value !== selected.accountId
-        )
-      )
-    })
     clearForms.forEach((currentForm) => {
       currentForm.updateAccounts(
         currentForm.accounts.filter(

@@ -24,7 +24,10 @@ export const Route = createRoute({
   getParentRoute: () => RootRoute,
   path: '/stw-operations/unlock',
   beforeLoad: () => {
-    throw redirect({ to: '/stw-operations/storm-shields' })
+    throw redirect({
+      to: '/stw-operations/storm-shields',
+      search: { tab: 'unlock' },
+    })
   },
   component: () => null,
 })
@@ -50,8 +53,8 @@ export function Content() {
   return (
     <>
       <div className="flex flex-grow">
-        <div className="flex flex-col gap-5 items-center justify-center w-full">
-          <Card className="max-w-lg w-full">
+        <div className="flex flex-col gap-5 items-start w-full">
+          <Card className="max-w-2xl w-full">
             <CardHeader
               className="border-b"
               id="ssd-card-header"
@@ -94,7 +97,7 @@ export function Content() {
           </Card>
 
           {data.length > 0 && (
-            <section className="flex flex-col gap-2 max-w-lg mb-10 w-full">
+            <section className="flex flex-col gap-2 max-w-2xl mb-10 w-full">
               {data.map((account) => {
                 const currentStatus = currentStatuses[account.accountId]
 

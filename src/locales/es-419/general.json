@@ -38,8 +38,8 @@
     },
     "multi": {
       "select": {
+        "all": "Todas las cuentas ({{total}})",
         "accounts": "Seleccionar algunas cuentas",
-        "tags": "Seleccionar algunas etiquetas",
         "bulk-note": "Etiqueta masiva seleccionada, todas las cuentas de Aerial serán usadas."
       }
     },

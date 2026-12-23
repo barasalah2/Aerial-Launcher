@@ -4,15 +4,8 @@ import { useTranslation } from 'react-i18next'
 
 import { Route as RootRoute } from '../../__root'
 
-import { HomeBreadcrumb } from '../../../components/navigations/breadcrumb/home'
+import { PageTitle } from '../../../components/page-title'
 import { AccountSelectors } from '../../../components/selectors/accounts'
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from '../../../components/ui/breadcrumb'
 import { Button } from '../../../components/ui/button'
 import {
   Card,
@@ -41,19 +34,7 @@ export const Route = createRoute({
 
     return (
       <>
-        <Breadcrumb>
-          <BreadcrumbList>
-            <HomeBreadcrumb />
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>{t('title')}</BreadcrumbPage>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>{t('options.ban-status')}</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
+        <PageTitle>{t('options.ban-status')}</PageTitle>
         <Content />
       </>
     )
@@ -82,8 +63,8 @@ function Content() {
   return (
     <>
       <div className="flex flex-grow">
-        <div className="flex items-center justify-center w-full">
-          <div className="max-w-lg space-y-4 w-full">
+        <div className="flex items-start w-full">
+          <div className="max-w-2xl space-y-4 w-full">
             <Card className="w-full" id="ban-status-card">
               <CardHeader className="border-b">
                 <CardDescription>{t('description')}</CardDescription>

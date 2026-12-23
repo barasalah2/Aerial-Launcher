@@ -122,10 +122,9 @@ export function PartyStatusCard() {
 
   return (
     <Card className="w-full">
-      <div className="flex items-center gap-2 p-2">
+      <div className="flex items-start gap-2 p-2">
         <AccountSelectors
           hideTags
-          layout="row"
           accountsPlaceholder={t('form.accounts.select', {
             ns: 'general',
           })}
@@ -141,7 +140,7 @@ export function PartyStatusCard() {
           onUpdateTags={partyStatusUpdateTags}
         />
         <Button
-          className="h-8 shrink-0 px-3"
+          className="shrink-0"
           size="sm"
           onClick={handleFetch}
           disabled={fetchButtonIsDisabled}

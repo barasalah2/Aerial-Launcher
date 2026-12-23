@@ -1,6 +1,7 @@
 import type {
   ItemShopAccountInfo,
   ItemShopCatalogResponse,
+  ItemShopCheckout,
   ItemShopGiftHistoryEntry,
 } from '../../types/item-shop'
 
@@ -10,18 +11,18 @@ export type ItemShopState = {
   accounts: Array<string>
   tags: Array<string>
   catalog: ItemShopCatalogResponse
+  checkout: ItemShopCheckout | null
   accountInfo: Record<string, ItemShopAccountInfo>
   isLoadingCatalog: boolean
-  isLoadingAccounts: boolean
   isActing: boolean
   gifts: Array<ItemShopGiftHistoryEntry>
 
   updateAccounts: (accountIds: Array<string>) => void
   updateTags: (tags: Array<string>) => void
   setCatalog: (catalog: ItemShopCatalogResponse) => void
+  setCheckout: (checkout: ItemShopCheckout | null) => void
   setAccountInfo: (info: ItemShopAccountInfo) => void
   setLoadingCatalog: (value: boolean) => void
-  setLoadingAccounts: (value: boolean) => void
   setActing: (value: boolean) => void
   setGifts: (gifts: Array<ItemShopGiftHistoryEntry>) => void
   prependGifts: (gifts: Array<ItemShopGiftHistoryEntry>) => void
@@ -38,15 +39,16 @@ export const useItemShopStore = create<ItemShopState>()((set) => ({
     offers: [],
     sections: [],
   },
+  checkout: null,
   accountInfo: {},
   isLoadingCatalog: false,
-  isLoadingAccounts: false,
   isActing: false,
   gifts: [],
 
   updateAccounts: (accounts) => set({ accounts: [...new Set(accounts)] }),
   updateTags: (tags) => set({ tags: [...new Set(tags)] }),
   setCatalog: (catalog) => set({ catalog, isLoadingCatalog: false }),
+  setCheckout: (checkout) => set({ checkout }),
   setAccountInfo: (info) =>
     set((state) => ({
       accountInfo: {
@@ -55,7 +57,6 @@ export const useItemShopStore = create<ItemShopState>()((set) => ({
       },
     })),
   setLoadingCatalog: (isLoadingCatalog) => set({ isLoadingCatalog }),
-  setLoadingAccounts: (isLoadingAccounts) => set({ isLoadingAccounts }),
   setActing: (isActing) => set({ isActing }),
   setGifts: (gifts) => set({ gifts }),
   prependGifts: (gifts) =>
