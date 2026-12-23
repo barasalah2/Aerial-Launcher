@@ -65,8 +65,33 @@ Left out on purpose: Mission swap, the custom proxy launch option, the copy-laun
 A Windows desktop application (based on Potato Launcher) to manage things on Fortnite STW.
 
 <p align="center">
-  <img src="./app-preview.png" />
+  <img src="./app-preview.png" alt="Current Alerts with today's rewards, items to gift/buy and V-Bucks missions" width="800" />
 </p>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="./docs/screenshots/item-shop.png" alt="Item Shop" />
+      <p align="center"><b>Item Shop</b><br />Filter by type or section, or show only what's new today</p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="./docs/screenshots/gift.png" alt="Gifting" />
+      <p align="center"><b>Gifting</b><br />Pick the account that pays and see its balance after the gift</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="./docs/screenshots/daily-quests.png" alt="Daily Quests" />
+      <p align="center"><b>Daily Quests</b><br />V-Bucks now and after the quests are done</p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="./docs/screenshots/quick-search.png" alt="Quick search (Ctrl+K)" />
+      <p align="center"><b>Quick search (Ctrl+K)</b><br />Jump to a page or switch account</p>
+    </td>
+  </tr>
+</table>
+
+The accounts and missions in these screenshots are examples.
 
 ## Development Motivation (Lore)
 
