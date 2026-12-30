@@ -34,11 +34,15 @@ export class DevicesAuthManager {
   static async getList(
     account: AccountData,
   ): Promise<Array<DeviceAuthInfoWithStates>> {
+    const credentials = AccountsManager.getCredentials(account.accountId)
+
+    if (!credentials) {
+      return []
+    }
+
     try {
       const deviceAccessToken = await getAccessTokenUsingDeviceAuth({
-        accountId: account.accountId,
-        deviceId: account.deviceId,
-        secret: account.secret,
+        ...credentials,
         token_type: 'eg1',
       })
 

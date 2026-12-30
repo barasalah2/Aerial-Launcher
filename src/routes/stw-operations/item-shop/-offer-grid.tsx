@@ -1,6 +1,7 @@
 import type { ItemShopOffer } from '../../../types/item-shop'
+import type { OfferOwnership } from './-ownership'
 
-import { Gift, Heart } from 'lucide-react'
+import { Circle, CircleCheck, Gift, Heart } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -10,6 +11,7 @@ import { Button } from '../../../components/ui/button'
 import { VBucks } from '../../../components/vbucks'
 
 import { OfferContents } from './-offer-contents'
+import { offerOwnership } from './-ownership'
 
 import { useGiftRemindersStore } from '../../../state/stw-operations/gift-reminders'
 import { useItemShopStore } from '../../../state/stw-operations/item-shop'
@@ -53,9 +55,11 @@ function remainingLabel(outDate: string | null | undefined, now: number) {
 export function OfferGrid({
   offers,
   catalogExpiration,
+  ownedIds,
 }: {
   offers: Array<ItemShopOffer>
   catalogExpiration: string | null
+  ownedIds: Set<string> | null
 }) {
   const [now, setNow] = useState(() => Date.now())
 
@@ -75,6 +79,7 @@ export function OfferGrid({
         <OfferCard
           key={offer.offerId}
           offer={offer}
+          ownership={ownedIds && offerOwnership(offer, ownedIds)}
           remaining={remainingLabel(offer.outDate || catalogExpiration, now)}
         />
       ))}
@@ -84,12 +89,15 @@ export function OfferGrid({
 
 function OfferCard({
   offer,
+  ownership,
   remaining,
 }: {
   offer: ItemShopOffer
+  ownership: OfferOwnership | null
   remaining: string | null
 }) {
   const { t } = useTranslation(['stw-operations'])
+  const OwnershipIcon = ownership === 'not-owned' ? Circle : CircleCheck
   const isActing = useItemShopStore((state) => state.isActing)
   const setCheckout = useItemShopStore((state) => state.setCheckout)
   const payers = useItemShopStore(
@@ -164,6 +172,18 @@ function OfferCard({
         <div className="text-[11px] text-muted-foreground truncate">
           {offer.type} · {offer.section}
         </div>
+        {ownership && (
+          <div
+            className={cn('flex gap-1 items-center text-xs', {
+              'text-emerald-400': ownership === 'owned',
+              'text-amber-400': ownership === 'partly-owned',
+              'text-muted-foreground': ownership === 'not-owned',
+            })}
+          >
+            <OwnershipIcon className="shrink-0 size-3.5" />
+            {t(`item-shop.main-account.${ownership}`)}
+          </div>
+        )}
         {offer.items && <OfferContents items={offer.items} />}
         <div className="flex flex-wrap gap-x-1.5 items-center mt-auto pt-1 text-sm">
           <VBucks

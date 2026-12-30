@@ -1,0 +1,9 @@
+{
+  "search": "Search {{name}}'s locker",
+  "types": "Item types",
+  "results": "{{shown}} of {{total}} items",
+  "empty": "No items match this filter.",
+  "error": "Couldn't load this account's locker.",
+  "retry": "Try again",
+  "no-account": "Select an account at the top to see its locker."
+}

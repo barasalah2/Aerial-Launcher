@@ -10,6 +10,7 @@ import { useGetAccounts } from '../../../hooks/accounts'
 import { useGiftRemindersStore } from '../../../state/stw-operations/gift-reminders'
 import { useItemShopStore } from '../../../state/stw-operations/item-shop'
 
+import { offerOwnership } from './-ownership'
 import { sortOffers } from './-sort'
 
 const DAY_IN_MS = 24 * 60 * 60 * 1000
@@ -38,7 +39,7 @@ function countByType(offers: Array<ItemShopOffer>) {
   return counts
 }
 
-export function useItemShopPage() {
+export function useItemShopPage(ownedIds: Set<string> | null) {
   const { item } = useSearch({ from: '/stw-operations/item-shop' })
   const { accountsArray } = useGetAccounts()
   const accounts = useItemShopStore((state) => state.accounts)
@@ -72,6 +73,7 @@ export function useItemShopPage() {
   const [selectedTypes, setSelectedTypes] = useState<Array<string>>([])
   const [onlyNew, setOnlyNew] = useState(false)
   const [onlyReminders, setOnlyReminders] = useState(false)
+  const [onlyNotOwned, setOnlyNotOwned] = useState(false)
   const [sort, setSort] = useState<ItemShopSort>('section')
   const [creatorCode, setCreatorCode] = useState('')
 
@@ -88,6 +90,14 @@ export function useItemShopPage() {
       if (
         onlyReminders &&
         !reminders.some((item) => item.offerId === offer.offerId)
+      ) {
+        return false
+      }
+
+      if (
+        onlyNotOwned &&
+        ownedIds &&
+        offerOwnership(offer, ownedIds) !== 'not-owned'
       ) {
         return false
       }
@@ -126,7 +136,9 @@ export function useItemShopPage() {
     catalog.expiration,
     catalog.offers,
     onlyNew,
+    onlyNotOwned,
     onlyReminders,
+    ownedIds,
     reminders,
     search,
     section,
@@ -190,6 +202,7 @@ export function useItemShopPage() {
     setSection('all')
     setSelectedTypes([])
     setOnlyNew(false)
+    setOnlyNotOwned(false)
     setOnlyReminders(false)
   }
 
@@ -216,6 +229,7 @@ export function useItemShopPage() {
     newCount,
     offers,
     onlyNew,
+    onlyNotOwned,
     onlyReminders,
     parsedSelectedAccounts,
     parsedSelectedTags,
@@ -233,6 +247,7 @@ export function useItemShopPage() {
     handleLoad,
     setCreatorCode,
     setOnlyNew,
+    setOnlyNotOwned,
     setOnlyReminders,
     setSearch,
     setSection,

@@ -1,6 +1,6 @@
 import type { ItemShopSort } from './-sort'
 
-import { ArrowUpDown, Heart, Sparkles } from 'lucide-react'
+import { ArrowUpDown, Circle, Heart, Sparkles } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import { Button } from '../../../components/ui/button'
@@ -23,9 +23,11 @@ import { itemShopSorts } from './-sort'
 export function OfferFilters({
   newCount,
   onlyNew,
+  onlyNotOwned,
   onlyReminders,
   remindersCount,
   search,
+  showNotOwned,
   section,
   sections,
   selectedTypes,
@@ -34,6 +36,7 @@ export function OfferFilters({
   total,
   typeOptions,
   onChangeOnlyNew,
+  onChangeOnlyNotOwned,
   onChangeOnlyReminders,
   onChangeSearch,
   onChangeSection,
@@ -43,9 +46,11 @@ export function OfferFilters({
 }: {
   newCount: number
   onlyNew: boolean
+  onlyNotOwned: boolean
   onlyReminders: boolean
   remindersCount: number
   search: string
+  showNotOwned: boolean
   section: string
   sections: Array<string>
   selectedTypes: Array<string>
@@ -54,6 +59,7 @@ export function OfferFilters({
   total: number
   typeOptions: Array<{ type: string; count: number }>
   onChangeOnlyNew: (value: boolean) => void
+  onChangeOnlyNotOwned: (value: boolean) => void
   onChangeOnlyReminders: (value: boolean) => void
   onChangeSearch: (value: string) => void
   onChangeSection: (value: string) => void
@@ -64,6 +70,7 @@ export function OfferFilters({
   const { t } = useTranslation(['stw-operations'])
   const isFiltered =
     onlyNew ||
+    (onlyNotOwned && showNotOwned) ||
     onlyReminders ||
     search.trim() !== '' ||
     section !== 'all' ||
@@ -153,6 +160,17 @@ export function OfferFilters({
           </Button>
         )}
         <div className="flex gap-1.5 ml-auto">
+          {showNotOwned && (
+            <Toggle
+              className="gap-1.5 h-7 px-3 rounded-full text-foreground text-xs data-[state=on]:bg-primary data-[state=on]:text-primary-foreground"
+              variant="outline"
+              pressed={onlyNotOwned}
+              onPressedChange={onChangeOnlyNotOwned}
+            >
+              <Circle className="size-3.5" />
+              {t('item-shop.main-account.not-owned')}
+            </Toggle>
+          )}
           {newCount > 0 && (
             <Toggle
               className="gap-1.5 h-7 px-3 rounded-full text-foreground text-xs data-[state=on]:bg-emerald-600 data-[state=on]:text-white"

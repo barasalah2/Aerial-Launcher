@@ -3,10 +3,7 @@ import type {
   CSSProperties,
   FormEventHandler,
 } from 'react'
-import type {
-  AccountBasicInfo,
-  AccountData,
-} from '../../../types/accounts'
+import type { AccountData } from '../../../types/accounts'
 import type { SelectOption } from '../../../components/ui/third-party/extended/input-tags'
 
 import { useSortable } from '@dnd-kit/sortable'
@@ -129,7 +126,7 @@ export function useActions() {
     isPendingSubmitCustomDisplayName,
     setIsPendingSubmitCustomDisplayName,
   ] = useState(false)
-  const _tmpAccount = useRef<AccountBasicInfo | null>(null)
+  const _tmpAccount = useRef<AccountData | null>(null)
 
   useEffect(() => {
     const listener = window.electronAPI.responseCustomDisplayName(
@@ -151,8 +148,7 @@ export function useActions() {
 
   const onSubmitCustomDisplayName =
     ({
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      account: { provider, accessToken: token, ...account },
+      account,
       value,
     }: {
       account: AccountData
@@ -165,13 +161,15 @@ export function useActions() {
         return
       }
 
-      _tmpAccount.current = {
-        ...account,
-        customDisplayName: value.trim(),
-      }
+      const customDisplayName = value.trim()
+
+      _tmpAccount.current = { ...account, customDisplayName }
 
       setIsPendingSubmitCustomDisplayName(true)
-      window.electronAPI.updateCustomDisplayName(_tmpAccount.current)
+      window.electronAPI.updateCustomDisplayName(
+        account.accountId,
+        customDisplayName
+      )
     }
 
   return {

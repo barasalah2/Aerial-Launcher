@@ -28,6 +28,7 @@ import {
   Settings,
   Shield,
   ShieldAlert,
+  Shirt,
   ShoppingBag,
   Sparkles,
   Store,
@@ -220,6 +221,13 @@ export const menuSections: Record<
         key: 'accountExport',
         label: 'account-management.options.account-export',
         link: linkOptions({ to: '/account-management/account-export' }),
+      },
+      {
+        icon: Shirt,
+        key: 'locker',
+        label: 'account-management.options.locker',
+        link: linkOptions({ to: '/account-management/locker' }),
+        needsAccounts: true,
       },
       {
         icon: ShieldAlert,

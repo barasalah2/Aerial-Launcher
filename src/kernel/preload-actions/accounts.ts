@@ -1,9 +1,5 @@
 import type { IpcRendererEvent } from 'electron'
-import type {
-  AccountBasicInfo,
-  AccountDataRecord,
-  SyncAccountDataResponse,
-} from '../../types/accounts'
+import type { SyncAccountDataResponse } from '../../types/accounts'
 
 import { ipcRenderer } from 'electron'
 
@@ -15,12 +11,19 @@ import { EULAAccountStatus } from '../../state/accounts/eula'
  * Accounts
  */
 
-export function updateCustomDisplayName(account: AccountBasicInfo) {
-  ipcRenderer.send(ElectronAPIEventKeys.UpdateAccountBasicInfo, account)
+export function updateCustomDisplayName(
+  accountId: string,
+  customDisplayName: string
+) {
+  ipcRenderer.send(
+    ElectronAPIEventKeys.UpdateAccountBasicInfo,
+    accountId,
+    customDisplayName
+  )
 }
 
-export function syncAccountsOrdering(accounts: AccountDataRecord) {
-  ipcRenderer.send(ElectronAPIEventKeys.AccountsOrderingSync, accounts)
+export function syncAccountsOrdering(accountIds: Array<string>) {
+  ipcRenderer.send(ElectronAPIEventKeys.AccountsOrderingSync, accountIds)
 }
 
 export function responseCustomDisplayName(callback: () => Promise<void>) {

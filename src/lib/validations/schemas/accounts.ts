@@ -23,4 +23,3 @@ export const accountListSchema = z
   .transform<
     Array<AccountBasicInfo>
   >((value) => value.filter((item) => accountBasicInformationSchema.safeParse(item).success))
-export const accountDataListSchema = z.array(accountDataSchema)

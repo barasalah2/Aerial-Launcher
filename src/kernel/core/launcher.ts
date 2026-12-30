@@ -116,6 +116,13 @@ export class FortniteLauncher {
         return
       }
 
+      // The command goes through cmd.exe
+      if (!/^\w+$/.test(account.accountId)) {
+        sendError('auth')
+
+        return
+      }
+
       const command = [
         'start',
         '""',

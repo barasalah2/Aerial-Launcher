@@ -79,6 +79,7 @@ export const customizableMenuSettingsSchema = z
     cloudStorage: z.boolean().default(true),
     accountExport: z.boolean().default(true),
     banStatus: z.boolean().default(true),
+    locker: z.boolean().default(true),
     redeemCodes: z.boolean().default(true),
     devicesAuth: z.boolean().default(true),
     epicGamesSettings: z.boolean().default(true),

@@ -358,6 +358,13 @@ export enum ElectronAPIEventKeys {
   ItemShopGiftRemindersSave = 'item-shop:gift-reminders:save',
 
   /**
+   * Locker
+   */
+
+  LockerLoadItems = 'locker:items:load',
+  LockerLoadOwnedIds = 'locker:owned-ids:load',
+
+  /**
    * Collection Book Manager
    */
 

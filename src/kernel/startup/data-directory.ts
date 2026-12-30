@@ -39,6 +39,12 @@ import {
 import { tagsSchema } from '../../lib/validations/schemas/tags'
 import { taxiServiceFileSchema } from '../../lib/validations/schemas/taxi-service'
 
+import {
+  decryptSecret,
+  encryptSecret,
+  isEncryptedSecret,
+} from './secret-storage'
+
 export class DataDirectory {
   private static devPrefix = 'dev-'
 
@@ -210,7 +216,7 @@ export class DataDirectory {
   static async createDataResources() {
     await DataDirectory.checkOrCreateDataDirectory()
     await DataDirectory.checkOrCreateWorldInfoDirectory()
-    await DataDirectory.getOrCreateAccountsJsonFile()
+    await DataDirectory.encryptPlainTextSecrets()
     await DataDirectory.getOrCreateSettingsJsonFile()
     await DataDirectory.getOrCreateCustomizableMenuSettingsJsonFile()
     await DataDirectory.getOrCreateTagsJsonFile()
@@ -229,6 +235,32 @@ export class DataDirectory {
    * Get data from accounts.json
    */
   static async getAccountsFile(): Promise<{ accounts: AccountList }> {
+    const { accounts } = await DataDirectory.getStoredAccounts()
+
+    return {
+      accounts: await Promise.all(
+        accounts.map(async (account) => ({
+          ...account,
+          secret: await decryptSecret(account.secret),
+        })),
+      ),
+    }
+  }
+
+  /**
+   * Older versions saved the secrets as plain text
+   */
+  private static async encryptPlainTextSecrets() {
+    const { accounts } = await DataDirectory.getStoredAccounts()
+
+    if (accounts.some(({ secret }) => !isEncryptedSecret(secret))) {
+      await DataDirectory.updateAccountsFile(accounts)
+    }
+  }
+
+  private static async getStoredAccounts(): Promise<{
+    accounts: AccountList
+  }> {
     const result = await DataDirectory.getOrCreateAccountsJsonFile()
 
     try {
@@ -586,7 +618,12 @@ export class DataDirectory {
   static async updateAccountsFile(data: AccountList) {
     await DataDirectory.updateJsonFile(
       DataDirectory.accountsFilePath,
-      data,
+      await Promise.all(
+        data.map(async (account) => ({
+          ...account,
+          secret: await encryptSecret(account.secret),
+        })),
+      ),
     )
   }
 

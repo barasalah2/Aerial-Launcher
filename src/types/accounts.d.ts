@@ -2,7 +2,6 @@ import { z } from 'zod'
 
 import {
   accountBasicInformationSchema,
-  accountDataListSchema,
   accountDataSchema,
   accountListSchema,
 } from '../lib/validations/schemas/accounts'
@@ -10,9 +9,17 @@ import {
 export type AccountBasicInfo = z.infer<
   typeof accountBasicInformationSchema
 >
-export type AccountData = z.infer<typeof accountDataSchema>
+/** Safe to send to the renderer, the credentials stay in the main process */
+export type AccountData = Omit<
+  z.infer<typeof accountDataSchema>,
+  'accessToken' | 'secret'
+>
+export type AccountCredentials = Pick<
+  z.infer<typeof accountDataSchema>,
+  'accessToken' | 'accountId' | 'deviceId' | 'secret'
+>
 export type AccountList = z.infer<typeof accountListSchema>
-export type AccountDataList = z.infer<typeof accountDataListSchema>
+export type AccountDataList = Array<AccountData>
 export type AccountDataRecord = Record<string, AccountData>
 
 export type SyncAccountDataResponse = {

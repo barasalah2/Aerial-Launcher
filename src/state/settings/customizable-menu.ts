@@ -61,6 +61,7 @@ export const customizableMenuSettingsRelations: Record<
     'cloudStorage',
     'accountExport',
     'banStatus',
+    'locker',
     'redeemCodes',
     'devicesAuth',
     'epicGamesSettings',

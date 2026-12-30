@@ -33,6 +33,7 @@ import enUS_accountManagement_RedeemCodes from './en-US/account-management/redee
 import enUS_accountManagement_DevicesAuth from './en-US/account-management/devices-auth.json'
 import enUS_accountManagement_EpicSettings from './en-US/account-management/epic-settings.json'
 import enUS_accountManagement_AccountExport from './en-US/account-management/account-export.json'
+import enUS_accountManagement_Locker from './en-US/account-management/locker.json'
 import enUS_accountManagement_BanStatus from './en-US/account-management/ban-status.json'
 import plPL_accountManagement_BanStatus from './pl-PL/account-management/ban-status.json'
 import enUS_advancedMode_MatchmakingTrack from './en-US/advanced-mode/matchmaking-track.json'
@@ -75,6 +76,7 @@ const enUS = {
     unlock: enUS_stwOperations_Unlock,
   },
   'account-management': {
+    locker: enUS_accountManagement_Locker,
     'vbucks-information': enUS_accountManagement_VBucksInformation,
     'redeem-codes': enUS_accountManagement_RedeemCodes,
     'devices-auth': enUS_accountManagement_DevicesAuth,
@@ -158,6 +160,7 @@ const es419 = {
     unlock: es419_stwOperations_Unlock,
   },
   'account-management': {
+    locker: enUS_accountManagement_Locker,
     'vbucks-information': es419_accountManagement_VBucksInformation,
     'redeem-codes': es419_accountManagement_RedeemCodes,
     'devices-auth': es419_accountManagement_DevicesAuth,
@@ -241,6 +244,7 @@ const zhCN = {
     unlock: zhCN_stwOperations_Unlock,
   },
   'account-management': {
+    locker: enUS_accountManagement_Locker,
     'vbucks-information': zhCN_accountManagement_VBucksInformation,
     'redeem-codes': zhCN_accountManagement_RedeemCodes,
     'devices-auth': zhCN_accountManagement_DevicesAuth,
@@ -324,6 +328,7 @@ const ruRU = {
     unlock: ruRU_stwOperations_Unlock,
   },
   'account-management': {
+    locker: enUS_accountManagement_Locker,
     'vbucks-information': ruRU_accountManagement_VBucksInformation,
     'redeem-codes': ruRU_accountManagement_RedeemCodes,
     'devices-auth': ruRU_accountManagement_DevicesAuth,
@@ -407,6 +412,7 @@ const ptBR = {
     unlock: ptBR_stwOperations_Unlock,
   },
   'account-management': {
+    locker: enUS_accountManagement_Locker,
     'vbucks-information': ptBR_accountManagement_VBucksInformation,
     'redeem-codes': ptBR_accountManagement_RedeemCodes,
     'devices-auth': ptBR_accountManagement_DevicesAuth,
@@ -493,6 +499,7 @@ const plPL = {
     unlock: plPL_stwOperations_Unlock,
   },
   'account-management': {
+    locker: enUS_accountManagement_Locker,
     'vbucks-information': plPL_accountManagement_VBucksInformation,
     'redeem-codes': plPL_accountManagement_RedeemCodes,
     'devices-auth': plPL_accountManagement_DevicesAuth,
@@ -576,6 +583,7 @@ const itIT = {
     unlock: itIT_stwOperations_Unlock,
   },
   'account-management': {
+    locker: enUS_accountManagement_Locker,
     'vbucks-information': itIT_accountManagement_VBucksInformation,
     'redeem-codes': itIT_accountManagement_RedeemCodes,
     'devices-auth': itIT_accountManagement_DevicesAuth,
@@ -658,6 +666,7 @@ const jaJP = {
     unlock: jaJP_stwOperations_Unlock,
   },
   'account-management': {
+    locker: enUS_accountManagement_Locker,
     'vbucks-information': jaJP_accountManagement_VBucksInformation,
     'redeem-codes': jaJP_accountManagement_RedeemCodes,
     'devices-auth': jaJP_accountManagement_DevicesAuth,

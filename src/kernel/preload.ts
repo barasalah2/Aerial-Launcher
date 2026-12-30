@@ -23,6 +23,7 @@ import * as launcherActions from './preload-actions/launcher'
 import * as itemShopActions from './preload-actions/item-shop'
 import * as stwShopActions from './preload-actions/stw-shop'
 import * as llamaManagerActions from './preload-actions/llama-manager'
+import * as lockerActions from './preload-actions/locker'
 import * as matchmakingActions from './preload-actions/matchmaking'
 import * as mcpActions from './preload-actions/mcp'
 import * as partyActions from './preload-actions/party'
@@ -56,6 +57,7 @@ export const availableElectronAPIs = {
   ...itemShopActions,
   ...stwShopActions,
   ...llamaManagerActions,
+  ...lockerActions,
   ...partyActions,
   ...redeemCodesActions,
   ...matchmakingActions,

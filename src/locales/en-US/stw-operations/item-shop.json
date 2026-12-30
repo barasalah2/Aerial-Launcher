@@ -39,6 +39,14 @@
     "error": "Could not apply the creator code",
     "error-detail": "Could not apply the creator code ({{error}})"
   },
+  "main-account": {
+    "label": "Show items owned by",
+    "none": "No account",
+    "owned": "Owned",
+    "partly-owned": "Partly owned",
+    "not-owned": "Not owned",
+    "error": "Couldn't load this account's locker. Refresh the shop to try again."
+  },
   "buy": "Buy",
   "gift": "Gift",
   "confirm-buy": "Buy {{name}}",

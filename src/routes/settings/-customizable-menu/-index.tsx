@@ -423,6 +423,19 @@ function AccountManagementSection() {
         <div className="item">
           <Label
             className="title"
+            htmlFor="locker"
+          >
+            {t('account-management.options.locker')}
+          </Label>
+          <Switch
+            id="locker"
+            checked={getMenuOptionVisibility('locker')}
+            onCheckedChange={updateMenuOption('locker')}
+          />
+        </div>
+        <div className="item">
+          <Label
+            className="title"
             htmlFor="ban-status"
           >
             {t('account-management.options.ban-status')}

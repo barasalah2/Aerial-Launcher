@@ -337,7 +337,7 @@ export class TaxiService {
           deviceAuth: {
             accountId: account.accountId,
             deviceId: account.deviceId,
-            secret: account.secret,
+            secret: AccountsManager.getCredentials(data.accountId)!.secret,
           },
           authClient: 'fortniteAndroidGameClient',
           createLauncherSession: false,

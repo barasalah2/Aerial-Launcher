@@ -3,10 +3,8 @@ import type {
   WorldInfoFileData,
 } from '../types/data/advanced-mode/world-info'
 import type {
-  AccountBasicInfo,
   AccountData,
   AccountDataList,
-  AccountDataRecord,
   AccountList,
 } from '../types/accounts'
 import type { AlertsDoneSearchPlayerConfig } from '../types/alerts'
@@ -83,6 +81,7 @@ import {
   registerItemShopScheme,
 } from './core/item-shop-protocol'
 import { LlamaManager } from './core/llama-manager'
+import { Locker } from './core/locker'
 import { StwShop } from './core/stw-shop'
 import {
   AutoDailyQuests,
@@ -168,6 +167,14 @@ void (() => {
         preload: path.join(__dirname, 'preload.cjs'),
         spellcheck: false,
       },
+    })
+
+    // The window only shows the app, links open in the browser
+    mainWindow.webContents.setWindowOpenHandler(() => ({ action: 'deny' }))
+    mainWindow.webContents.on('will-navigate', (event) => {
+      if (event.url !== mainWindow.webContents.getURL()) {
+        event.preventDefault()
+      }
     })
 
     const manifest = Manifest.getData()
@@ -312,8 +319,8 @@ void (() => {
 
     ipcMain.on(
       ElectronAPIEventKeys.AccountsOrderingSync,
-      async (_, accounts: AccountDataRecord) => {
-        await AccountsManager.reorder(accounts)
+      async (_, accountIds: Array<string>) => {
+        await AccountsManager.reorder(accountIds)
       },
     )
 
@@ -351,7 +358,10 @@ void (() => {
      */
 
     ipcMain.on(ElectronAPIEventKeys.OpenExternalURL, (_, url: string) => {
-      shell.openExternal(url)
+      // Other protocols can start programs
+      if (url.startsWith('https://')) {
+        shell.openExternal(url)
+      }
     })
 
     ipcMain.on(ElectronAPIEventKeys.CloseWindow, () => {
@@ -1227,6 +1237,24 @@ void (() => {
     )
 
     /**
+     * Locker
+     */
+
+    ipcMain.handle(
+      ElectronAPIEventKeys.LockerLoadItems,
+      (_, account: AccountData) => {
+        return Locker.loadItems(account)
+      },
+    )
+
+    ipcMain.handle(
+      ElectronAPIEventKeys.LockerLoadOwnedIds,
+      (_, account: AccountData) => {
+        return Locker.loadOwnedIds(account)
+      },
+    )
+
+    /**
      * Collection Book Manager
      */
 
@@ -1286,8 +1314,11 @@ void (() => {
 
     ipcMain.on(
       ElectronAPIEventKeys.UpdateAccountBasicInfo,
-      async (_, account: AccountBasicInfo) => {
-        await AccountsManager.add(account)
+      async (_, accountId: string, customDisplayName: string) => {
+        await AccountsManager.updateCustomDisplayName(
+          accountId,
+          customDisplayName,
+        )
         MainWindow.instance.webContents.send(
           ElectronAPIEventKeys.ResponseUpdateAccountBasicInfo,
         )

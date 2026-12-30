@@ -73,7 +73,7 @@ export function useRegisterAccounts() {
       }, {} as AccountDataRecord)
 
       registerAccounts(newRecord, true)
-      window.electronAPI.syncAccountsOrdering(newRecord)
+      window.electronAPI.syncAccountsOrdering(newOrderIds)
     }
   }
 

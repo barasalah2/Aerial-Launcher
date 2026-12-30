@@ -31,6 +31,18 @@ import { getWorldInfoData } from '../../services/endpoints/advanced-mode/world-i
 
 import { localeCompareForSorting } from '../../lib/utils'
 
+/** File names come from the renderer: keep them inside the world info folder */
+function worldInfoFilePath(filename: string) {
+  if (path.basename(filename) !== filename) {
+    throw new Error('Invalid world info file name')
+  }
+
+  return path.join(
+    DataDirectory.getWorldInfoDirectoryPath(),
+    `${filename}.json`
+  )
+}
+
 export class WorldInfoManager {
   static async requestForHome() {
     MainWindow.instance.webContents.send(
@@ -52,10 +64,7 @@ export class WorldInfoManager {
     try {
       await DataDirectory.checkOrCreateWorldInfoDirectory()
       await writeFile(
-        path.join(
-          DataDirectory.getWorldInfoDirectoryPath(),
-          `${value.filename}.json`
-        ),
+        worldInfoFilePath(value.filename),
         JSON.stringify(value.data, null, 2),
         {
           encoding: 'utf8',
@@ -150,12 +159,7 @@ export class WorldInfoManager {
     }
 
     try {
-      await rm(
-        path.join(
-          DataDirectory.getWorldInfoDirectoryPath(),
-          `${data.filename}.json`
-        )
-      )
+      await rm(worldInfoFilePath(data.filename))
 
       response.status = true
 
@@ -198,8 +202,7 @@ export class WorldInfoManager {
       }
 
       try {
-        const basePath = DataDirectory.getWorldInfoDirectoryPath()
-        const filePath = path.join(basePath, `${value.filename}.json`)
+        const filePath = worldInfoFilePath(value.filename)
 
         const file = await readFile(filePath, {
           encoding: 'utf8',
@@ -248,12 +251,7 @@ export class WorldInfoManager {
     }
 
     try {
-      await shell.openPath(
-        path.join(
-          DataDirectory.getWorldInfoDirectoryPath(),
-          `${filename}.json`
-        )
-      )
+      await shell.openPath(worldInfoFilePath(filename))
 
       response.status = true
 
@@ -272,14 +270,8 @@ export class WorldInfoManager {
     let status = false
 
     try {
-      const baseFilePath = path.join(
-        DataDirectory.getWorldInfoDirectoryPath(),
-        `${data.filename}.json`
-      )
-      const newFilePath = path.join(
-        DataDirectory.getWorldInfoDirectoryPath(),
-        `${newFilename}.json`
-      )
+      const baseFilePath = worldInfoFilePath(data.filename)
+      const newFilePath = worldInfoFilePath(newFilename)
 
       try {
         await readFile(newFilePath, {

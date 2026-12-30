@@ -87,6 +87,32 @@ export type FortniteApiShopResponse = {
   }
 }
 
+export type FortniteApiCosmetic = {
+  id: string
+  name?: string
+  /** Jam tracks have a title and an album art */
+  title?: string
+  albumArt?: string
+  type?: {
+    backendValue: string
+    displayValue: string
+  }
+  images?: {
+    icon?: string | null
+    small?: string | null
+    smallIcon?: string | null
+  }
+}
+
+export function fetchCosmetics() {
+  return fortniteApiService.get<{
+    data: Record<
+      'br' | 'cars' | 'instruments' | 'legoKits' | 'tracks',
+      Array<FortniteApiCosmetic>
+    >
+  }>('/v2/cosmetics', { timeout: 60_000 })
+}
+
 export function fetchPublicItemShop(language?: string) {
   return fortniteApiService.get<FortniteApiShopResponse>('/v2/shop', {
     params: language ? { language } : undefined,

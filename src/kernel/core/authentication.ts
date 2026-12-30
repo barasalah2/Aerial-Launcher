@@ -1,7 +1,6 @@
 import type { CommonErrorResponse } from '../../types/services/errors'
 import type {
   AccountData,
-  AccountDataRecord,
   SyncAccountDataResponse,
 } from '../../types/accounts'
 import type { AuthenticationByDeviceProperties } from '../../types/authentication'
@@ -14,7 +13,6 @@ import { ElectronAPIEventKeys } from '../../config/constants/main-process'
 
 import { MainWindow } from '../startup/windows/main'
 import { AccountsManager } from '../startup/accounts'
-import { DataDirectory } from '../startup/data-directory'
 import { Unlock } from './unlock'
 
 import {
@@ -78,7 +76,6 @@ export class Authentication {
     MainWindow.instance.webContents.send(
       ElectronAPIEventKeys.ResponseAuthWithAuthorization,
       {
-        accessToken: null,
         data: null,
         error: LauncherAuthError.login,
       }
@@ -165,7 +162,6 @@ export class Authentication {
     MainWindow.instance.webContents.send(
       ElectronAPIEventKeys.ResponseAuthWithExchange,
       {
-        accessToken: null,
         data: null,
         error: LauncherAuthError.login,
       }
@@ -265,30 +261,34 @@ export class Authentication {
   }
 
   static async verifyAccessToken(account: AccountData) {
-    const currentAccount =
-      AccountsManager.getAccountById(account.accountId) ?? account
+    const { accountId } = account
+    const credentials = AccountsManager.getCredentials(accountId)
+
+    if (!credentials) {
+      return null
+    }
 
     const syncAccessToken = (data: {
       accessToken: string | null
       displayName: string
     }) => {
       const newData = {
-        ...data,
-        displayName: data.displayName ?? currentAccount.displayName,
+        displayName: data.displayName ?? account.displayName,
       }
 
-      AccountsManager.syncAccount(currentAccount.accountId, newData)
+      AccountsManager.setAccessToken(accountId, data.accessToken)
+      AccountsManager.syncAccount(accountId, newData)
 
       MainWindow.instance.webContents.send(
         ElectronAPIEventKeys.SyncAccessToken,
         {
           data: newData,
-          accountId: currentAccount.accountId,
+          accountId,
         } as SyncAccountDataResponse
       )
     }
     const generateAccessToken = async () => {
-      const response = await getAccessTokenUsingDeviceAuth(currentAccount)
+      const response = await getAccessTokenUsingDeviceAuth(credentials)
       const accessToken = response.data.access_token ?? null
 
       syncAccessToken({
@@ -300,13 +300,13 @@ export class Authentication {
     }
 
     try {
-      if (!currentAccount.accessToken) {
+      if (!credentials.accessToken) {
         const response = await generateAccessToken()
 
         return response
       }
 
-      const response = await oauthVerify(currentAccount.accessToken)
+      const response = await oauthVerify(credentials.accessToken)
       const accessToken = response.data.token ?? null
 
       syncAccessToken({
@@ -354,7 +354,6 @@ export class Authentication {
   private static async registerAccount(
     eventKey: ElectronAPIEventKeys,
     data: {
-      accessToken: string
       accountId: string
       deviceId: string
       displayName: string
@@ -362,14 +361,6 @@ export class Authentication {
     }
   ) {
     const { accountId, deviceId, displayName, secret } = data
-    const newData: AccountData = {
-      accountId,
-      deviceId,
-      displayName,
-      secret,
-      provider: undefined,
-      accessToken: undefined,
-    }
 
     await AccountsManager.add({
       accountId,
@@ -378,19 +369,13 @@ export class Authentication {
       secret,
     })
 
-    const { accounts } = await DataDirectory.getAccountsFile()
-    const accountList = accounts.reduce((accumulator, current) => {
-      accumulator[current.accountId] = current
-
-      return accumulator
-    }, {} as AccountDataRecord)
+    const accounts = AccountsManager.getAccountsRecord()
 
     MainWindow.instance.webContents.send(eventKey, {
       data: {
-        currentAccount: newData,
-        accounts: accountList,
+        currentAccount: accounts[accountId],
+        accounts,
       },
-      accessToken: data.accessToken,
       error: null,
     })
   }
@@ -431,7 +416,6 @@ export class Authentication {
     key: ElectronAPIEventKeys
   }) {
     MainWindow.instance.webContents.send(key, {
-      accessToken: null,
       data: null,
       error:
         (error.response?.data as CommonErrorResponse)?.errorMessage ??

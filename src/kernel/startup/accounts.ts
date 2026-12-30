@@ -1,7 +1,7 @@
 import type {
   AccountBasicInfo,
+  AccountCredentials,
   AccountData,
-  AccountDataList,
   AccountDataRecord,
   AccountList,
 } from '../../types/accounts'
@@ -17,8 +17,10 @@ import { DataDirectory } from './data-directory'
 export class AccountsManager {
   private static _accounts: Collection<string, AccountData> =
     new Collection()
+  private static _credentials: Collection<string, AccountCredentials> =
+    new Collection()
   private static _loaded = false
-  private static _loadPromise: Promise<AccountDataRecord> | null = null
+  private static _loadPromise: Promise<void> | null = null
   private static _waiters: Array<() => void> = []
 
   static waitUntilLoaded(): Promise<void> {
@@ -37,39 +39,21 @@ export class AccountsManager {
     waiters.forEach((resolve) => resolve())
   }
 
-  static async loadFromDisk(): Promise<AccountDataRecord> {
+  static async loadFromDisk(): Promise<void> {
     if (AccountsManager._loadPromise) {
       return AccountsManager._loadPromise
     }
 
     AccountsManager._loadPromise = (async () => {
       const result = await DataDirectory.getAccountsFile()
-      const accounts: AccountDataList = result.accounts.map((account) => {
-        const data: AccountData = {
-          ...account,
-          accessToken: undefined,
-          customDisplayName: account.customDisplayName ?? '',
-          provider: undefined,
-        }
 
-        return data
-      })
-
-      const accountsRecord = accounts.reduce((accumulator, current) => {
-        accumulator[current.accountId] = current
-
-        AccountsManager._accounts.set(current.accountId, current)
-
-        return accumulator
-      }, {} as AccountDataRecord)
+      result.accounts.forEach(AccountsManager.register)
 
       AccountsManager.markLoaded()
-
-      return accountsRecord
     })()
 
     try {
-      return await AccountsManager._loadPromise
+      await AccountsManager._loadPromise
     } catch (error) {
       AccountsManager._loadPromise = null
       AccountsManager.markLoaded()
@@ -77,12 +61,27 @@ export class AccountsManager {
     }
   }
 
+  private static register({ secret, ...account }: AccountBasicInfo) {
+    const { accountId, deviceId } = account
+
+    AccountsManager._accounts.set(accountId, {
+      ...account,
+      customDisplayName: account.customDisplayName ?? '',
+      provider: undefined,
+    })
+    AccountsManager._credentials.set(accountId, {
+      accountId,
+      deviceId,
+      secret,
+    })
+  }
+
   static async load() {
-    const accountsRecord = await AccountsManager.loadFromDisk()
+    await AccountsManager.loadFromDisk()
 
     MainWindow.instance.webContents.send(
       ElectronAPIEventKeys.OnAccountsLoaded,
-      accountsRecord
+      AccountsManager.getAccountsRecord()
     )
   }
 
@@ -107,14 +106,26 @@ export class AccountsManager {
       accounts.push(data)
     }
 
-    AccountsManager._accounts.set(data.accountId, {
-      ...data,
-      accessToken: undefined,
-      customDisplayName: data.customDisplayName ?? '',
-      provider: undefined,
-    })
+    AccountsManager.register(current ?? data)
 
     await DataDirectory.updateAccountsFile(accounts)
+  }
+
+  static async updateCustomDisplayName(
+    accountId: string,
+    customDisplayName: string
+  ) {
+    const { accounts } = await DataDirectory.getAccountsFile()
+
+    AccountsManager.syncAccount(accountId, { customDisplayName })
+
+    await DataDirectory.updateAccountsFile(
+      accounts.map((account) =>
+        account.accountId === accountId
+          ? { ...account, customDisplayName }
+          : account
+      )
+    )
   }
 
   static async remove(accountId: string) {
@@ -124,6 +135,7 @@ export class AccountsManager {
     )
 
     AccountsManager._accounts.delete(accountId)
+    AccountsManager._credentials.delete(accountId)
     Automation.removeAccount(accountId)
 
     await DataDirectory.updateAccountsFile(accounts)
@@ -135,6 +147,22 @@ export class AccountsManager {
 
   static getAccountById(accountId: string): AccountData | undefined {
     return AccountsManager._accounts.get(accountId)
+  }
+
+  static getAccountsRecord(): AccountDataRecord {
+    return Object.fromEntries(AccountsManager._accounts)
+  }
+
+  static getCredentials(accountId: string): AccountCredentials | undefined {
+    return AccountsManager._credentials.get(accountId)
+  }
+
+  static setAccessToken(accountId: string, accessToken: string | null) {
+    const credentials = AccountsManager._credentials.get(accountId)
+
+    if (credentials) {
+      credentials.accessToken = accessToken
+    }
   }
 
   static syncAccount(accountId: string, data: Partial<AccountData>) {
@@ -150,23 +178,14 @@ export class AccountsManager {
     })
   }
 
-  static async reorder(accounts: AccountDataRecord) {
-    const removeExtraProperties = Object.values(accounts).map(
-      ({
-        accountId,
-        deviceId,
-        displayName,
-        secret,
-        customDisplayName,
-      }) => ({
-        accountId,
-        deviceId,
-        displayName,
-        secret,
-        customDisplayName,
-      })
-    )
+  static async reorder(accountIds: Array<string>) {
+    const { accounts } = await DataDirectory.getAccountsFile()
 
-    await DataDirectory.updateAccountsFile(removeExtraProperties)
+    await DataDirectory.updateAccountsFile(
+      accounts.toSorted(
+        (a, b) =>
+          accountIds.indexOf(a.accountId) - accountIds.indexOf(b.accountId)
+      )
+    )
   }
 }

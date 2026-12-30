@@ -15,7 +15,9 @@ import { Toggle } from '../../../components/ui/toggle'
 
 import { OfferFilters } from './-filters'
 import { useItemShopPage } from './-hooks'
+import { MainAccountSelect } from './-main-account-select'
 import { OfferGrid } from './-offer-grid'
+import { useMainAccount } from './-ownership'
 
 import { relativeTime } from '../../../lib/dates'
 import { numberWithCommaSeparator } from '../../../lib/parsers/numbers'
@@ -32,6 +34,7 @@ export const Route = createRoute({
 function Content() {
   const { t } = useTranslation(['stw-operations', 'general'])
   const [showCreatorCode, setShowCreatorCode] = useState(false)
+  const { mainAccount, ownedIds, setAccountId, status } = useMainAccount()
   const {
     accountInfo,
     accountOptions,
@@ -43,6 +46,7 @@ function Content() {
     newCount,
     offers,
     onlyNew,
+    onlyNotOwned,
     onlyReminders,
     parsedSelectedAccounts,
     parsedSelectedTags,
@@ -60,6 +64,7 @@ function Content() {
     handleLoad,
     setCreatorCode,
     setOnlyNew,
+    setOnlyNotOwned,
     setOnlyReminders,
     setSearch,
     setSection,
@@ -67,7 +72,7 @@ function Content() {
     setSort,
     updateAccounts,
     updateTags,
-  } = useItemShopPage()
+  } = useItemShopPage(ownedIds)
 
   return (
     <div className="flex flex-col gap-4 pb-6">
@@ -175,13 +180,21 @@ function Content() {
         </section>
       )}
 
+      <MainAccountSelect
+        mainAccount={mainAccount}
+        status={status}
+        onChange={setAccountId}
+      />
+
       {catalog.offers.length > 0 && (
         <OfferFilters
           newCount={newCount}
           onlyNew={onlyNew}
+          onlyNotOwned={onlyNotOwned}
           onlyReminders={onlyReminders}
           remindersCount={reminders.length}
           search={search}
+          showNotOwned={ownedIds !== null}
           section={section}
           sections={catalog.sections}
           selectedTypes={selectedTypes}
@@ -190,6 +203,7 @@ function Content() {
           total={catalog.offers.length}
           typeOptions={typeOptions}
           onChangeOnlyNew={setOnlyNew}
+          onChangeOnlyNotOwned={setOnlyNotOwned}
           onChangeOnlyReminders={setOnlyReminders}
           onChangeSearch={setSearch}
           onChangeSection={setSection}
@@ -203,6 +217,7 @@ function Content() {
         <OfferGrid
           offers={offers}
           catalogExpiration={catalog.expiration}
+          ownedIds={ownedIds}
         />
       ) : isLoadingCatalog ? (
         <div className="gap-3 grid grid-cols-[repeat(auto-fill,minmax(10.5rem,1fr))]">

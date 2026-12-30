@@ -5,6 +5,7 @@ import type { AntiCheatProviderCallbackResponseParam } from '../../types/preload
 import { ElectronAPIEventKeys } from '../../config/constants/main-process'
 
 import { MainWindow } from '../startup/windows/main'
+import { AccountsManager } from '../startup/accounts'
 
 import { getAntiCheatProvider } from '../../services/endpoints/caldera'
 import {
@@ -20,7 +21,6 @@ export class AntiCheatProvider {
         {
           account,
           data: {
-            accessToken: undefined,
             displayName: account.displayName,
             provider: undefined,
           },
@@ -48,7 +48,9 @@ export class AntiCheatProvider {
     account: AccountData
   ): Promise<AntiCheatProviderCallbackResponseParam> {
     try {
-      const responseDevice = await getAccessTokenUsingDeviceAuth(account)
+      const responseDevice = await getAccessTokenUsingDeviceAuth(
+        AccountsManager.getCredentials(account.accountId)!
+      )
       const responseExchange = await getExchangeCodeUsingAccessToken(
         responseDevice.data.access_token
       )
@@ -60,7 +62,6 @@ export class AntiCheatProvider {
       return {
         account,
         data: {
-          accessToken: responseDevice.data.access_token,
           displayName: responseDevice.data.displayName,
           provider: responseACProvider.data.provider ?? null,
         },

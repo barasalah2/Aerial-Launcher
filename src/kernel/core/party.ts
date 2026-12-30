@@ -1,9 +1,5 @@
 import type { PartyData } from '../../types/services/party'
-import type {
-  AccountBasicInfo,
-  AccountData,
-  AccountDataList,
-} from '../../types/accounts'
+import type { AccountData, AccountDataList } from '../../types/accounts'
 import type { FriendRecord } from '../../types/friends'
 import type {
   AddNewFriendNotification,
@@ -386,7 +382,7 @@ export class Party {
         return tmpValues
       },
       [] as Array<{
-        account: AccountBasicInfo
+        account: AccountData
         party: PartyData
       }>
     )
@@ -1436,30 +1432,21 @@ export class Party {
       return false
     }
 
-    const useNewAccessToken =
-      !currentAccount.accessToken || generateNewAccessToken
-    let newAccessToken: string | null = null
+    const savedAccessToken = AccountsManager.getCredentials(
+      account.accountId
+    )?.accessToken
+    const accessToken =
+      savedAccessToken && !generateNewAccessToken
+        ? savedAccessToken
+        : await Authentication.verifyAccessToken(currentAccount)
 
-    if (useNewAccessToken) {
-      try {
-        newAccessToken =
-          await Authentication.verifyAccessToken(currentAccount)
-
-        // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      } catch (error) {
-        //
-      }
-
-      if (!newAccessToken) {
-        return false
-      }
+    if (!accessToken) {
+      return false
     }
 
     await kick({
       partyId: party.id,
-      accessToken: (useNewAccessToken
-        ? newAccessToken ?? currentAccount.accessToken
-        : currentAccount.accessToken) as string,
+      accessToken,
       accountId: accountIdToKick,
     })
 
