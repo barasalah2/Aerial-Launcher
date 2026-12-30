@@ -5,12 +5,12 @@ import { Circle, CircleCheck, Gift, Heart } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { ShopOfferImage } from '../../../components/item-shop/offer-image'
 import { Badge } from '../../../components/ui/badge'
 import { Button } from '../../../components/ui/button'
 import { VBucks } from '../../../components/vbucks'
 
 import { OfferContents } from './-offer-contents'
+import { OfferPhotos } from './-offer-photos'
 import { offerOwnership } from './-ownership'
 
 import { useGiftRemindersStore } from '../../../state/stw-operations/gift-reminders'
@@ -116,8 +116,8 @@ function OfferCard({
 
   return (
     <article className="bg-muted/20 border flex flex-col overflow-hidden relative rounded-xl transition-colors hover:border-muted-foreground/40">
-      <ShopOfferImage
-        src={offer.imageUrl}
+      <OfferPhotos
+        offer={offer}
         className={cn(
           'aspect-[4/3] bg-gradient-to-b from-transparent',
           rarityGradient(offer.rarity)

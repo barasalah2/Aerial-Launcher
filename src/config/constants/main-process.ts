@@ -48,6 +48,7 @@ export enum ElectronAPIEventKeys {
 
   CloseWindow = 'window:close',
   MinimizeWindow = 'window:minimize',
+  ToggleMaximizeWindow = 'window:toggle-maximize',
 
   /**
    * Events

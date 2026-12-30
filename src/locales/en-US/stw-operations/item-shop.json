@@ -5,6 +5,7 @@
   "section-all": "All sections",
   "types": "Item types",
   "bundle": "Bundle",
+  "view-photo": "View bigger photo",
   "includes": "Includes {{total}} items",
   "results": "{{shown}} of {{total}} items",
   "clear-filters": "Clear filters",

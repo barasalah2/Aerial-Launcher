@@ -40,6 +40,7 @@ export type FortniteApiShopItem = {
     smallIcon?: string
     icon?: string
     featured?: string
+    large?: string
   }
   albumArt?: string
 }

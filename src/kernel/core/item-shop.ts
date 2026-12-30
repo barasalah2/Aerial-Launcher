@@ -11,6 +11,7 @@ import type {
   ItemShopGiftRequest,
   ItemShopGiftResultPayload,
   ItemShopOffer,
+  ItemShopPhoto,
   ItemShopPurchaseRequest,
 } from '../../types/item-shop'
 
@@ -318,6 +319,22 @@ function publicEntryItems(entry: FortniteApiShopEntry) {
     }))
 }
 
+function publicEntryPhotos(entry: FortniteApiShopEntry) {
+  const items = entryItemLists(entry).flatMap((list) => list ?? [])
+
+  return [
+    { name: entry.bundle?.name ?? '', url: entry.bundle?.image },
+    ...items.map((item) => ({
+      name: itemDisplayName(item),
+      url:
+        item.images?.featured ??
+        item.images?.large ??
+        item.images?.icon ??
+        item.albumArt,
+    })),
+  ].filter((photo): photo is ItemShopPhoto => Boolean(photo.url))
+}
+
 function collectEntrySearchNames(entry: FortniteApiShopEntry) {
   const names: Array<string> = []
 
@@ -530,6 +547,7 @@ function offersFromPublicShop(
       type: publicItemType(entry, first),
       rarity: first?.rarity?.value ?? first?.rarity?.displayValue ?? 'common',
       imageUrl: entryIconUrl(entry),
+      photos: publicEntryPhotos(entry),
       searchNames: collectEntrySearchNames(entry),
       price: entry.finalPrice ?? 0,
       regularPrice: entry.regularPrice ?? entry.finalPrice ?? 0,

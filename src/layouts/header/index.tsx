@@ -8,6 +8,7 @@ import {
   Minus,
   Rocket,
   Settings,
+  Square,
   X,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
@@ -49,6 +50,7 @@ export function Header() {
     handleLaunch,
     handleMinimizeWindow,
     handleOpenSTWNewsProfile,
+    handleToggleMaximizeWindow,
   } = useHandlers()
   const { isMinWith } = useWindowEvents()
 
@@ -178,6 +180,15 @@ export function Header() {
             >
               <Minus />
               <span className="sr-only">minimize application</span>
+            </Button>
+            <Button
+              className="not-draggable-region"
+              size="icon"
+              variant="ghost"
+              onClick={handleToggleMaximizeWindow}
+            >
+              <Square className="size-4" />
+              <span className="sr-only">maximize application</span>
             </Button>
             <Button
               className="not-draggable-region"

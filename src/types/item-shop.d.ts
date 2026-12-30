@@ -6,6 +6,11 @@ export type ItemShopOfferItem = {
   imageUrl: string | null
 }
 
+export type ItemShopPhoto = {
+  name: string
+  url: string
+}
+
 export type ItemShopOffer = {
   offerId: string
   title: string
@@ -15,6 +20,8 @@ export type ItemShopOffer = {
   type: string
   rarity: string
   imageUrl: string | null
+  /** Full size photos of the bundle and its items */
+  photos?: Array<ItemShopPhoto>
   searchNames?: Array<string>
   price: number
   regularPrice: number

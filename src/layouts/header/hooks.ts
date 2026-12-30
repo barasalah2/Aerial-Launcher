@@ -82,12 +82,17 @@ export function useHandlers() {
     window.electronAPI.minimizeWindow()
   }
 
+  const handleToggleMaximizeWindow = () => {
+    window.electronAPI.toggleMaximizeWindow()
+  }
+
   return {
     handleCloseWindow,
     handleKillProcess,
     handleLaunch,
     handleMinimizeWindow,
     handleOpenSTWNewsProfile,
+    handleToggleMaximizeWindow,
   }
 }
 

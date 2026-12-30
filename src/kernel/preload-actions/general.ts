@@ -96,3 +96,7 @@ export function closeWindow() {
 export function minimizeWindow() {
   ipcRenderer.send(ElectronAPIEventKeys.MinimizeWindow)
 }
+
+export function toggleMaximizeWindow() {
+  ipcRenderer.send(ElectronAPIEventKeys.ToggleMaximizeWindow)
+}

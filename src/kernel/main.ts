@@ -380,6 +380,14 @@ void (() => {
       }
     })
 
+    ipcMain.on(ElectronAPIEventKeys.ToggleMaximizeWindow, () => {
+      if (MainWindow.instance.isMaximized()) {
+        MainWindow.instance.unmaximize()
+      } else {
+        MainWindow.instance.maximize()
+      }
+    })
+
     /**
      * Events
      */
