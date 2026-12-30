@@ -13,7 +13,10 @@
 
 This is [barasalah2/Aerial-Launcher](https://github.com/barasalah2/Aerial-Launcher), a fork of [Ciensprog/Aerial-Launcher](https://github.com/Ciensprog/Aerial-Launcher) 1.12.3. It fixes what broke with the Epic Games Launcher v2 update (October 2026) and adds features from [Mikro900ytpl's fork](https://github.com/Mikro900ytpl/Aerial-Launcher), which were reviewed and hardened before merging.
 
-**Download:** `Aerial.Launcher-1.19.0.Setup.exe` from this fork's [releases](https://github.com/barasalah2/Aerial-Launcher/releases). It uses the same data folder as the original (`%APPDATA%\aerial-launcher-data`), so your accounts and settings carry over.
+**Download:** `Aerial.Launcher-1.20.0.Setup.exe` from this fork's [releases](https://github.com/barasalah2/Aerial-Launcher/releases). It uses the same data folder as the original (`%APPDATA%\aerial-launcher-data`), so your accounts and settings carry over.
+
+> [!WARNING]
+> Since 1.20.0 your saved logins are encrypted. Older versions and the original Aerial can't log in with them afterwards. The key is in `%APPDATA%\Aerial Launcher`: if you delete that folder or move to another PC, add your accounts again.
 
 > [!IMPORTANT]
 > Keep **Epic Games Launcher running** when you launch Fortnite from Aerial. With EGL v2 the game needs it, and Aerial tells you if it isn't running.
@@ -31,7 +34,8 @@ This is [barasalah2/Aerial-Launcher](https://github.com/barasalah2/Aerial-Launch
 
 - **Llama Manager:** per-account llama shop, opening packs and choice packs, plus bulk Mini and Upgrade llama purchases across accounts. Every purchase asks for confirmation with the total cost. V-Bucks offers can't be bought here.
 - **Collection Book:** level heroes, schematics, defenders and survivors to a target level, and slot items into the Collection Book. Slotting is permanent, so it always asks first, and favorited items are never slotted.
-- **Item Shop:** browse the Battle Royale shop, filter it by type (outfits, emotes, bundles and more), show only what's new today, sort by leave date, newest, price or name, and see what each bundle includes. Set a creator code, buy and gift items. Buying and gifting show each account's balance and only let you pick accounts that can pay; a gift is sent from one account. The Gift window checks with Epic first and says if the player already owns the item or can't receive it. Heart items to remember to gift them: Aerial reminds you when it opens and lists them on the Alerts page, and each one leaves the list once you gift it. Every offer is checked against Epic's own catalog and price before anything is sent.
+- **Item Shop:** browse the Battle Royale shop, filter it by type (outfits, emotes, bundles and more), show only what's new today, sort by leave date, newest, price or name, see what each bundle includes, and click a photo to see it full size. Pick a main account to mark every item as owned, partly owned or not owned, and show only the ones it doesn't own. Set a creator code, buy and gift items. Buying and gifting show each account's balance and only let you pick accounts that can pay; a gift is sent from one account. The Gift window checks with Epic first and says if the player already owns the item or can't receive it. Heart items to remember to gift them: Aerial reminds you when it opens and lists them on the Alerts page, and each one leaves the list once you gift it. Every offer is checked against Epic's own catalog and price before anything is sent.
+- **Locker:** see every cosmetic an account owns, with search and type filters.
 - **Party friend requests:** look up players (Epic, PSN, Xbox, Nintendo, Steam) and send or accept friend requests per account.
 - **Games Launcher:** launch your other installed Epic games with a selected account, with each game's icon. Fortnite and Unreal Engine are excluded.
 - **Free Games:** see Epic's weekly free games and which of your accounts have claimed them, also on the Alerts page. Claim opens the game's store page signed in as that account (you click Get and Place Order), and a notification lists the accounts that haven't claimed a new free game.
@@ -54,7 +58,7 @@ Left out on purpose: Mission swap, the custom proxy launch option, the copy-laun
 
 - Aerial talks to Epic's own servers (`*.epicgames.com`).
 - It also reads Epic's public free games list and each account's Epic library (both on Epic's servers).
-- It also contacts [fortnite-api.com](https://fortnite-api.com) for the public Item Shop list and item icons, a public shop snapshot on GitHub when fortnite-api.com is down, `api.miadsc.xyz` for STW item images, and this fork on GitHub for update checks. No account data, tokens or names are sent to any of them.
+- It also contacts [fortnite-api.com](https://fortnite-api.com) for the public Item Shop list, the cosmetics list and item icons, a public shop snapshot on GitHub when fortnite-api.com is down, `api.miadsc.xyz` for STW item images, and this fork on GitHub for update checks. No account data, tokens or names are sent to any of them.
 - Everything Aerial saves stays in `%APPDATA%\aerial-launcher-data`, except files you export or download yourself (Account Export, Cloud Storage, World Info), which go where you choose.
 
 > [!NOTE]
