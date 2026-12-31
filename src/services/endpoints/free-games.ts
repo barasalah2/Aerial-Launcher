@@ -6,12 +6,22 @@ import type {
 import {
   freeGamesPromotionsService,
   libraryService,
+  storeContentService,
 } from '../config/free-games'
 
 export function getFreeGamesPromotions() {
   return freeGamesPromotionsService.get<FreeGamesPromotionsResponse>(
     '/freeGamesPromotions',
     { params: { locale: 'en-US' } },
+  )
+}
+
+/**
+ * Game namespace -> store page slug
+ */
+export function getProductMapping() {
+  return storeContentService.get<Record<string, string>>(
+    '/content/productmapping',
   )
 }
 

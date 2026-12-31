@@ -12,6 +12,14 @@ export const freeGamesPromotionsService = axios.create({
 })
 
 /**
+ * Epic's public store page content (no sign-in needed)
+ */
+export const storeContentService = axios.create({
+  timeout: 30_000,
+  baseURL: 'https://store-content.ak.epicgames.com/api',
+})
+
+/**
  * The account's Epic library, read with a launcher token like Epic Games
  * Launcher does
  */
@@ -21,7 +29,11 @@ export const libraryService = axios.create({
     'https://library-service.live.use1a.on.epicgames.com/library/api/public',
 })
 
-for (const service of [freeGamesPromotionsService, libraryService]) {
+for (const service of [
+  freeGamesPromotionsService,
+  storeContentService,
+  libraryService,
+]) {
   service.interceptors.request.use(async (config) => {
     config.headers.setUserAgent(await Manifest.getUserAgent())
 

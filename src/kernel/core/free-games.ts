@@ -21,22 +21,12 @@ import { parseCustomDisplayName } from '../../lib/utils'
 import {
   getFreeGamesPromotions,
   getLibraryItems,
+  getProductMapping,
 } from '../../services/endpoints/free-games'
 import { getExchangeCodeUsingAccessToken } from '../../services/endpoints/oauth'
 
 const reminderFile = 'free-games.json'
 const reminderInterval = 60 * 60_000
-
-/**
- * Epic's CDN keeps offer images under the offer's namespace
- * (cdn1.epicgames.com/offer/<namespace>/...). For a revealed mystery game
- * that's the only place the list shows the real game
- */
-function imageNamespace(keyImages?: Array<{ url: string }>) {
-  return keyImages
-    ?.map((image) => image.url.match(/\/offer\/([0-9a-f]{32})\//)?.[1])
-    .find(Boolean)
-}
 
 function findFreeOffer(groups?: Array<PromotionalOfferGroup>) {
   return groups
@@ -49,7 +39,11 @@ export class FreeGames {
    * Games free now or announced as free next, from Epic's public list
    */
   static async list(): Promise<Array<FreeGame>> {
-    const response = await getFreeGamesPromotions()
+    const [response, productMapping] = await Promise.all([
+      getFreeGamesPromotions(),
+      getProductMapping(),
+    ])
+    const productNamespaces = Object.entries(productMapping.data)
 
     return response.data.data.Catalog.searchStore.elements.flatMap(
       (element) => {
@@ -65,17 +59,20 @@ export class FreeGames {
         const image =
           element.keyImages?.find((item) => item.type === 'OfferImageWide') ??
           element.keyImages?.[0]
-        const realNamespace = imageNamespace(element.keyImages)
+        const pageSlug =
+          typeof element.productSlug === 'string' && element.productSlug
+            ? element.productSlug
+            : null
+        const realNamespace = productNamespaces.find(
+          ([, slug]) => slug === pageSlug,
+        )?.[0]
 
         return [
           {
             offerId: element.id,
             title: element.title,
             imageUrl: image?.url ?? null,
-            pageSlug:
-              typeof element.productSlug === 'string' && element.productSlug
-                ? element.productSlug
-                : null,
+            pageSlug,
             itemIds: (element.items ?? []).map((item) => item.id),
             gameNamespace:
               realNamespace && realNamespace !== element.namespace
