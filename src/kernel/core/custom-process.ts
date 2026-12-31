@@ -6,6 +6,7 @@ import { MainWindow } from '../startup/windows/main'
 
 export class CustomProcess {
   private static id: number | null = null
+  private static launcherId: number | null = null
   private static name: string | null = null
   private static isRunning = false
 
@@ -20,10 +21,10 @@ export class CustomProcess {
       )
       const isRunning = filtered !== undefined
 
-      if (filtered?.id !== undefined) {
-        CustomProcess.id = filtered.id
-      }
-
+      CustomProcess.id = filtered?.id ?? null
+      CustomProcess.launcherId =
+        list.find((item) => item.name === 'FortniteLauncher.exe')?.id ??
+        null
       CustomProcess.isRunning = isRunning
 
       MainWindow.instance.webContents.send(
@@ -34,11 +35,15 @@ export class CustomProcess {
   }
 
   static kill() {
-    if (typeof CustomProcess.id !== 'number') {
+    // When Easy Anti-Cheat fails, the game never starts: only the launcher
+    // and its anti-cheat error window (a child process) are running
+    const id = CustomProcess.id ?? CustomProcess.launcherId
+
+    if (id === null) {
       return
     }
 
-    node_process_watcher.kill_process(CustomProcess.id, true)
+    node_process_watcher.kill_process(id, true)
   }
 
   static setName(value: string, restart?: boolean) {
@@ -56,6 +61,7 @@ export class CustomProcess {
 
   static destroy() {
     CustomProcess.id = null
+    CustomProcess.launcherId = null
     CustomProcess.name = null
     CustomProcess.isRunning = false
     node_process_watcher.close('custom-process')
